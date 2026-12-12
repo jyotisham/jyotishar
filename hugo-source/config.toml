@@ -1,0 +1,23 @@
+baseURL = "https://jyotisham.github.io/jyotishar/"
+languageCode = "en-us"
+title = "ज्योतिषम् rs"
+theme = "sanskrit-documentation-theme-hugo"
+publishDir = "build_github"
+disablePathToLower = true
+
+[params]
+githubEditMePathBase = "https://github.com/jyotisham/jyotishar/edit/generated-output/"
+contactLink = "https://github.com/jyotisham/jyotishar/issues/new"
+env = "production"
+disqusShortcode = "snaskrit-coders-site"
+
+[outputs]
+home = ["HTML", "RSS", "JSON", "CSV"]
+section = ["HTML", "RSS", "JSON"]
+
+# Keep index.xml small despite 6000+ generated calendar pages.
+[services.rss]
+  limit = 100
+
+[markup.goldmark.renderer]
+unsafe= true

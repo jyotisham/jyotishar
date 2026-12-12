@@ -13,8 +13,11 @@ pub mod daily;
 pub mod ephemeris;
 pub mod festival;
 pub mod kernel;
+pub mod names_dev;
 pub mod serve;
+pub mod table;
 pub mod time;
+pub mod translit;
 pub mod zodiac;
 
 pub use ephemeris::{Body, Ephemeris};

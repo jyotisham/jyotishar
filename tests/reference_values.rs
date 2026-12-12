@@ -346,7 +346,10 @@ fn rule_lookup_chennai_2019_q1() {
     assert_eq!(resp["ok"], true, "serve range failed: {resp}");
     let festivals = resp["festivals"].as_object().expect("festivals object");
     let total: usize = festivals.values().map(|d| d.as_object().map_or(0, |m| m.len())).sum();
-    assert_eq!(total, 366, "Q1 instance count");
+    // 364 (not the full-year subset's 366): with 32d posterior the
+    // replace-previous pass sees April occurrences, exactly as
+    // Python's truncated Q1 panchaanga does.
+    assert_eq!(total, 364, "Q1 instance count");
     assert!(festivals["2019-02-13"].get("tai_kiruttikai").is_some());
     assert!(festivals["2019-01-17"].get("tai_kiruttikai").is_none());
     assert!(festivals["2019-03-06"].get("mAgha-mAsa-samApanam").is_some());
@@ -505,6 +508,36 @@ fn nirnaya_upakarma_chennai_2019() {
         .is_some());
     assert!(festivals["2019-08-05"].get("zukla-yajurvEda-upAkarma").is_some());
     assert!(festivals["2019-09-01"].get("sAmavEda-upAkarma").is_some());
+}
+
+#[test]
+fn table_conversion_anchors() {
+    use jyotishar::table::*;
+    // convertdate anchors (TSV spec §3).
+    let jd = |y, m, d| gregorian_to_jd(y, m, d, 0.0);
+    assert_eq!(islamic_from_jd(jd(2026, 4, 14)), (1447, 10, 26));
+    assert_eq!(islamic_from_jd(jd(622, 7, 19)), (1, 1, 1));
+    assert_eq!(julian_from_jd(jd(2026, 4, 14)), (2026, 4, 1));
+    assert_eq!(julian_from_jd(jd(1582, 10, 15)), (1582, 10, 5));
+    assert_eq!(julian_from_jd(jd(2000, 1, 1)), (1999, 12, 19));
+    assert_eq!(indian_civil_from_jd(jd(2026, 4, 14)), (1948, 1, 24));
+    assert_eq!(indian_civil_from_jd(jd(2024, 2, 29)), (1945, 12, 10));
+    assert_eq!(indian_civil_from_jd(jd(2000, 1, 1)), (1921, 10, 11));
+    // Bārhaspatya anchors (jyotisha_tests test_barhaspatya).
+    assert_eq!(barhaspatya_index(233, "surya"), 58);
+    assert_eq!(barhaspatya_index(230, "arya"), 55);
+    assert_eq!(barhaspatya_index(1436, "surya_bija"), 15);
+    assert_eq!(barhaspatya_index(1778, "auto"), 1);
+    assert_eq!(barhaspatya_kshaya_expunged(1778), Some(2));
+    assert_eq!(barhaspatya_index(1779, "auto"), 3);
+    assert_eq!(barhaspatya_index(1893, "surya_bija"), 58);
+    assert_eq!(barhaspatya_index(1948, "arya"), 54);
+    assert_eq!(barhaspatya_index(1948, "surya_bija"), 53);
+    // Hour formats.
+    assert_eq!(hour_to_string(0.0, HourFmt::Bang), "00:00");
+    assert_eq!(hour_to_string(6.5, HourFmt::Bang), "06:30");
+    assert_eq!(hour_to_string(24.5, HourFmt::Bang), "24:30!");
+    assert_eq!(hour_to_string(24.5, HourFmt::Plain), "00:30*");
 }
 
 /// Vaara festival assigner parity with Python's VaraFestivalAssigner

@@ -806,7 +806,7 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
             }
             let in_core_range = *date >= start && *date <= end;
             let mut inner = Map::new();
-            for (id, inst) in day_map {
+            for (id, inst) in day_map.iter() {
                 if !in_core_range {
                     // Only post-clear ecliptic events may land outside
                     // the requested range (touched in that phase).

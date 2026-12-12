@@ -85,10 +85,13 @@ pub fn delta_t_seconds(jd_utc: f64) -> f64 {
             return off;
         }
     }
-    let (year, _, _, hour) = jd_to_gregorian(jd_utc);
-    let y_frac = year as f64 + (hour - 12.0) / 8766.0;
-    let u = (y_frac - 1820.0) / 100.0;
-    -20.0 + 32.0 * u * u
+    // Before 1972-07: ΔT = 0.  This deliberately matches astropy's
+    // behaviour (its bundled IERS ΔT table starts ~1972 and silently
+    // extrapolates 0 outside), which is what every Python-generated
+    // calendar (DE430, builtin and slim tiers alike) has always used.
+    // True ΔT reaches ~1.5h by 500 CE; matching Python keeps
+    // regenerated historical calendars continuous with published ones.
+    0.0
 }
 
 pub fn utc_jd_to_tdb_jd(jd_utc: f64) -> f64 {

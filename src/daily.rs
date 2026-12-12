@@ -56,6 +56,8 @@ impl DayAngas {
 
 #[derive(Debug, Clone)]
 pub struct DailyPanchaanga {
+    /// Civil (Gregorian) date of this day in the requested timezone frame.
+    pub date: (i64, i64, i64),
     pub julian_day_start: f64,
     pub jd_sunrise: f64,
     pub jd_sunset: f64,
@@ -77,6 +79,10 @@ pub struct DailyPanchaanga {
     /// Lunar date: month index (x.5 = adhika month) and tithi index at sunrise.
     pub lunar_month_index: f64,
     pub lunar_tithi_index: i32,
+    /// Lunar day number as reckoned by the assigner (Python
+    /// `lunar_date.index`): tithi-at-sunrise for multi-phase systems,
+    /// the kauṇḍinyāyana noon-based day for SolsticePostDark10.
+    pub lunar_day_index: i32,
     pub periods: DayLengthBasedPeriods,
     /// (lagna index 1..12, lagna end JD) starting with the lagna at sunrise.
     pub lagna_data: Vec<(i32, f64)>,
@@ -548,7 +554,7 @@ impl DailyPanchaanga {
             .first()
             .map(|s| s.index)
             .unwrap_or(1);
-        let lunar_month_index = compute_lunar_month(
+        let (lunar_month_index, lunar_day_index) = compute_lunar_month(
             eph,
             &sunrise_day_angas,
             jd_sunrise,
@@ -573,6 +579,7 @@ impl DailyPanchaanga {
         let hora_data = compute_hora_data(eph, julian_day_start, weekday)?;
 
         Ok(Self {
+            date,
             julian_day_start,
             jd_sunrise,
             jd_sunset,
@@ -589,6 +596,7 @@ impl DailyPanchaanga {
             tropical_month_transition_jd: tropical_transition,
             lunar_month_index,
             lunar_tithi_index: tithi_at_sunrise,
+            lunar_day_index,
             periods,
             lagna_data,
             hora_data,
@@ -856,7 +864,7 @@ fn compute_lunar_month(
     ayanamsha: Ayanamsha,
     assigner: LunarAssigner,
     previous: Option<&DailyPanchaanga>,
-) -> Result<f64, String> {
+) -> Result<(f64, i32), String> {
     if assigner == LunarAssigner::SolsticePostDark10 {
         return solstice_lunar_month_index(
             eph,
@@ -885,7 +893,7 @@ fn compute_lunar_month(
         let cond2 = det_span.map_or(false, |s| s.jd_end.is_some())
             || prev_tithi_at_sunrise == adhika_det_tithi;
         if !cond1 && !cond2 {
-            return Ok(*prev_month);
+            return Ok((*prev_month, tithi_at_sunrise));
         }
     }
     let _ = day_angas;
@@ -930,7 +938,7 @@ fn compute_lunar_month(
         // Python: Anga + 0.5 with % num_angas wrap on the float index.
         month_id = (month_id + 0.5) % 12.0;
     }
-    Ok(month_id)
+    Ok((month_id, tithi_at_sunrise))
 }
 
 /// Anga.__add__ for 12-anga types with float offsets (angas.py):
@@ -1030,11 +1038,12 @@ fn solstice_lunar_month_index(
     latitude: f64,
     longitude: f64,
     previous: Option<&DailyPanchaanga>,
-) -> Result<f64, String> {
+) -> Result<(f64, i32), String> {
     let jd_noon = 0.5 * (jd_sunrise + jd_sunset);
     let noon_tithi =
         NakshatraDivision::new(jd_noon, Ayanamsha::AshviniStarting0).get_anga(eph, TITHI)?;
-    let day_is_one = if noon_tithi == 1 || noon_tithi == 2 {
+    // Full _get_day port (month/__init__.py:222).
+    let day: i32 = if noon_tithi == 1 || noon_tithi == 2 {
         // get_jd_prev_day_noon, incl. its literal fallback (previous
         // sunset to next-rise after jd_next_sunrise-1.2).
         let jd_prev_day_noon = match previous {
@@ -1051,19 +1060,38 @@ fn solstice_lunar_month_index(
         };
         let finder = AngaSpanFinder::new(Ayanamsha::AshviniStarting0, TITHI);
         match finder.find(eph, jd_prev_day_noon, jd_noon, 1)? {
-            Some(span) => span.jd_start.map_or(false, |s| s > jd_prev_day_noon),
-            None => false,
+            Some(span) if span.jd_start.map_or(false, |s| s > jd_prev_day_noon) => 1,
+            _ => 2,
+        }
+    } else if noon_tithi < 29 {
+        match previous {
+            Some(p) => p.lunar_day_index + 1,
+            None => noon_tithi,
         }
     } else {
-        false
+        // noon_tithi in {29, 30}: get_jd_next_day_noon uses rising
+        // time after jd_next_sunrise (Python's literal code).
+        let rise_next = eph
+            .find_rise(Body::Sun, jd_next_sunrise, longitude, latitude, 0.0)?
+            .0;
+        if rise_next == 0.0 {
+            return Err("no sunrise found for next-day-noon".to_string());
+        }
+        let jd_next_day_noon = 0.5 * (jd_next_sunrise + rise_next);
+        let finder = AngaSpanFinder::new(Ayanamsha::AshviniStarting0, TITHI);
+        match finder.find(eph, jd_noon, jd_next_day_noon, 1)? {
+            None => 29,
+            Some(_) => 30,
+        }
     };
-    if day_is_one {
-        solstice_get_month(eph, jd_noon + 2.0)
+    let month = if day == 1 {
+        solstice_get_month(eph, jd_noon + 2.0)?
     } else if let Some(p) = previous {
-        Ok(p.lunar_month_index)
+        p.lunar_month_index
     } else {
-        solstice_get_month(eph, jd_noon)
-    }
+        solstice_get_month(eph, jd_noon)?
+    };
+    Ok((month, day))
 }
 
 fn bisect_sign_change<F: Fn(f64) -> Result<f64, String>>(
@@ -1191,4 +1219,57 @@ fn compute_hora_data(
         result.push((graha_idx, hora_grahas[graha_idx], end));
     }
     Ok(result)
+}
+
+impl DailyPanchaanga {
+    /// Mauḍhya/amauḍhya grahas for this day (port of
+    /// DailyPanchaanga.set_mauDhyas).  `lopa_measures` maps graha ->
+    /// conjunction gap in degrees; missing entries fall back to the
+    /// mean of the two angular diameters (Python default).  Returns
+    /// (mauDhyas, amauDhyas) as (graha, [diff@sunrise, diff@next_sunrise])
+    /// in Mercury,Venus,Mars,Jupiter,Saturn order; diffs are signed
+    /// wrapped (sun - graha) tropical longitude differences.
+    pub fn mauDhyas(
+        &self,
+        eph: &Ephemeris,
+        lopa_measures: &[(Body, f64)],
+    ) -> Result<(Vec<(Body, [f64; 2])>, Vec<(Body, [f64; 2])>), String> {
+        const ANG_DIA_DEG: [(Body, f64); 6] = [
+            (Body::Sun, 0.53),
+            (Body::Jupiter, 0.0147222),
+            (Body::Venus, 0.0183333),
+            (Body::Saturn, 0.005583),
+            (Body::Mars, 0.006972),
+            (Body::Mercury, 0.00361111),
+        ];
+        let dia = |b: Body| -> f64 {
+            ANG_DIA_DEG.iter().find(|(x, _)| *x == b).map(|(_, v)| *v).unwrap_or(0.0)
+        };
+        let diff = |jd: f64, graha: Body| -> Result<f64, String> {
+            let d = crate::time::degnorm(
+                eph.longitude(Body::Sun, jd)? - eph.longitude(graha, jd)? + 180.0,
+            ) - 180.0;
+            Ok(d)
+        };
+        let mut mau = Vec::new();
+        let mut amau = Vec::new();
+        for graha in [Body::Mercury, Body::Venus, Body::Mars, Body::Jupiter, Body::Saturn] {
+            let gap = lopa_measures
+                .iter()
+                .find(|(b, _)| *b == graha)
+                .map(|(_, v)| *v)
+                .unwrap_or_else(|| (dia(Body::Sun) + dia(graha)) / 2.0);
+            let d0 = diff(self.jd_sunrise, graha)?;
+            let d1 = diff(self.jd_next_sunrise, graha)?;
+            let sign = |x: f64| if x < 0.0 { -1 } else if x > 0.0 { 1 } else { 0 };
+            let crossover = sign(d0) != sign(d1) && d0.abs() < 90.0;
+            let conj = d0.abs() < gap || d1.abs() < gap || crossover;
+            if conj {
+                mau.push((graha, [d0, d1]));
+            } else {
+                amau.push((graha, [d0, d1]));
+            }
+        }
+        Ok((mau, amau))
+    }
 }

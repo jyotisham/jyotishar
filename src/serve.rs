@@ -10,7 +10,9 @@
 //!
 //!   {"op":"range","start":"2019-01-01","end":"2019-03-31", ...geo...,
 //!    "rules_dir":"<adyatithi data dir>","festivals":true,
-//!    "seed_festivals":{"2019-03-04":["mahAzivarAtriH"]}}
+//!    "seed_festivals":{"2019-03-04":["mahAzivarAtriH"]},
+//!    "festivals_solar":true}   (also run the Solar assigner; vaara runs
+//!                              whenever festivals:true, solar on top of it)
 //!     -> {"ok":true,"days":[...],"festivals":{"2019-01-01":{"id":[s,e]}}}
 //!     Range runs the two prior-padding days Python uses, chains each
 //!     day off its predecessor, and (if requested) runs the ported
@@ -317,6 +319,9 @@ fn day_json(day: &DailyPanchaanga, date: CivilDate) -> Value {
         "solar_month_at_sunset": day.solar_month_at_sunset,
         "solar_day_at_sunset": day.solar_day_at_sunset,
         "solar_month_transition_jd": opt_jd(day.solar_month_transition_jd),
+        "tropical_month_at_sunset": day.tropical_month_at_sunset,
+        "tropical_day_at_sunset": day.tropical_day_at_sunset,
+        "tropical_month_transition_jd": opt_jd(day.tropical_month_transition_jd),
         "lagna_data": day.lagna_data.iter().map(|(i, e)| json!([i, e])).collect::<Vec<_>>(),
         "hora_data": day.hora_data.iter().map(|(gi, b, e)| json!([gi, body_name(*b), e])).collect::<Vec<_>>(),
         "periods": {
@@ -394,6 +399,7 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
     let ayanamsha = parse_ayanamsha(req);
     let lunar = parse_lunar(req)?;
     let want_festivals = req.get("festivals").and_then(|v| v.as_bool()).unwrap_or(false);
+    let want_solar = req.get("festivals_solar").and_then(|v| v.as_bool()).unwrap_or(false);
 
     // Two prior-padding days (as in Python's Panchaanga) + one posterior
     // day so look-ahead assigners (vishesha mahashivaratri) have d+1.
@@ -421,7 +427,7 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
         .collect();
 
     let mut festivals_json = Map::new();
-    if want_festivals {
+    if want_festivals || want_solar {
         // rules_dir: a single directory, or a list of directories whose
         // rule names are unioned (Python passes its RulesRepos here).
         let dirs: Vec<String> = match req.get("rules_dir") {
@@ -440,6 +446,10 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
             return Err(format!("no festival rules found under {dirs:?}"));
         }
         let mut collection = FestivalCollection::new();
+        // Seed instances untouched by the assigners are omitted from
+        // the response (the Python caller already has them, with
+        // their original intervals).
+        let mut seed_echo: Vec<(CivilDate, String, Option<f64>, Option<f64>)> = Vec::new();
         if let Some(seed) = req.get("seed_festivals").and_then(|v| v.as_object()) {
             for (ds, ids) in seed {
                 let date = parse_date(ds)?;
@@ -452,6 +462,10 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                 if let Some(arr) = ids.as_array() {
                     for id in arr {
                         if let Some(id) = id.as_str() {
+                            // Python's add_festival_instance cleans ids;
+                            // mirror that for the echo comparison.
+                            let cleaned = festival::clean_id(id);
+                            seed_echo.push((date, cleaned.clone(), s, e));
                             collection.add_instance(
                                 FestivalInstance { name: id.to_string(), jd_start: s, jd_end: e },
                                 date,
@@ -461,22 +475,51 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                 }
             }
         }
-        // Core days only (skip the 2 prior-padding days), matching
-        // Python's assigner index ranges; the posterior day is included
-        // for look-ahead and filtered out of the response below.
-        festival::assign_vaara(eph, &dailies[2..], &dates[2..], &mut collection, &rule_names, ayanamsha)?;
+        // Solar assigner (full prepared sequence incl. prior padding,
+        // core = indices 2..2+core_len), then Vaara on core days only
+        // (skip the 2 prior-padding days), matching Python's assigner
+        // index ranges and pipeline order; the posterior day is
+        // included for look-ahead and filtered out below.
+        if want_solar {
+            let core_len = days.len();
+            let pancha_jd_start = crate::time::gregorian_to_jd(start.0, start.1, start.2, 0.0);
+            let pancha_jd_end = crate::time::gregorian_to_jd(end.0, end.1, end.2, 0.0);
+            festival::assign_solar(
+                eph,
+                &dailies,
+                &dates,
+                2,
+                2 + core_len,
+                &mut collection,
+                &rule_names,
+                ayanamsha,
+                pancha_jd_start,
+                pancha_jd_end,
+            )?;
+        }
+        if want_festivals {
+            festival::assign_vaara(eph, &dailies[2..], &dates[2..], &mut collection, &rule_names, ayanamsha)?;
+        }
         for (date, day_map) in &collection.instances_by_date {
             if *date < start || *date > end || day_map.is_empty() {
                 continue;
             }
             let mut inner = Map::new();
             for (id, inst) in day_map {
+                if seed_echo
+                    .iter()
+                    .any(|(d, sid, ss, se)| d == date && sid == id && *ss == inst.jd_start && *se == inst.jd_end)
+                {
+                    continue;
+                }
                 inner.insert(
                     id.clone(),
                     json!([opt_jd(inst.jd_start), opt_jd(inst.jd_end)]),
                 );
             }
-            festivals_json.insert(fmt_date(*date), Value::Object(inner));
+            if !inner.is_empty() {
+                festivals_json.insert(fmt_date(*date), Value::Object(inner));
+            }
         }
     }
 

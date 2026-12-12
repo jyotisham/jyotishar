@@ -24,21 +24,30 @@ Ported and tested against the Python implementation:
 - **Lagna/hora & day-length periods**: lagna spans, 24 horas,
   eight-fold (rāhukāla/yama/gulika…) and fifteen-fold
   (muhūrta/durmuhurta/sandhyā…) divisions.
+- **Eclipses & phenomena**: solar/lunar eclipse search (contacts,
+  visibility, shadow radii) and elongation/diameter/magnitude
+  (Mallama–Hilton), validated against Swiss references.
 - **Festivals**: festival collection model + rules-name loading from
-  adyatithi data, and the Vaara assigner (bhṛguvara, amṛta-siddhi and
-  naktavrata yogas, pātārka, budhāṣṭamī, viśeṣa-mahāśivarātri) —
-  verified value-for-value against Python's assigner.
+  adyatithi data, the generic anga-intersection machinery, the Vaara
+  assigner (bhṛguvara, amṛta-siddhi and naktavrata yogas, pātārka,
+  budhāṣṭamī, viśeṣa-mahāśivarātri — verified value-for-value against
+  Python) and the Solar assigner (saṅkramaṇa-puṇyakāla, mahodaya/
+  ardhodaya, agni-nakṣatra, garbhōttama, padmaka, vārūṇī, mahāmāgha,
+  kāradaiyān, kuchela, uṣaḥkāla periods, meṣa-saṅkrānti — IDs/dates
+  exact vs Python; sidereal-crossing times within ~0.006 d from the
+  rotation's nutation-free ayanāṁśa).
 - **CLI**: `jyotishar daily YYYY-MM-DD --lat … --lon … --tz-offset …`
 - **Serve protocol**: `jyotishar serve` speaks JSON-lines on
   stdin/stdout (`daily`, `range`, `ecliptic`, `equatorial`, `altaz`,
-  `rise`, `set`, `ascendant`, `ping`). Python jyotisha delegates to it
-  when `JYOTISHA_USE_RUST=1` (ephemeris hot paths + Vaara assigner;
-  pure-Python fallbacks otherwise) — see `jyotisha/rust_client.py`.
+  `rise`, `set`, `ascendant`, `phenomena`, `solar_eclipse`,
+  `lunar_eclipse`, `ping`). Python jyotisha delegates to it
+  when `JYOTISHA_USE_RUST=1` (ephemeris hot paths, eclipses, Vaara +
+  Solar assigners; pure-Python fallbacks otherwise) — see
+  `jyotisha/rust_client.py`.
 
 Not yet ported (roadmap): remaining festival assigners
-(tithi/solar/ecliptic/nirnaya/rule-lookup), pāñca-pakṣi, eclipses,
-phenomena op, solstice lunar assigner, TeX/MD/ICS writers,
-transliteration, WASM/UniFFI packaging.
+(tithi/ecliptic/nirnaya/rule-lookup), pāñca-pakṣi, solstice lunar
+assigner, TeX/MD/ICS writers, transliteration, WASM/UniFFI packaging.
 
 ## Building and running
 

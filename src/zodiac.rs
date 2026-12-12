@@ -62,6 +62,19 @@ pub const RASHI: AngaType = AngaType {
     mean_period_days: 27.321661,
 };
 
+/// Solar nakṣatra pāda (108), sun-only.
+pub const SOLAR_NAKSH_PADA: AngaType = AngaType {
+    num_angas: 108,
+    body_weights: &[(Body::Sun, 1.0)],
+    mean_period_days: 365.242 / 108.0,
+};
+/// Yoga pāda (108), sun+moon.
+pub const YOGA_PADA: AngaType = AngaType {
+    num_angas: 108,
+    body_weights: &[(Body::Sun, 1.0), (Body::Moon, 1.0)],
+    mean_period_days: 29.541 / 4.0,
+};
+
 pub fn graha_rashi(body: Body) -> AngaType {
     let mean_period_days = match body {
         Body::Sun => 365.242,

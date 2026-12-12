@@ -67,6 +67,13 @@ pub struct DailyPanchaanga {
     pub solar_month_at_sunset: i32,
     pub solar_day_at_sunset: i32,
     pub solar_month_transition_jd: Option<f64>,
+    /// Tropical (Ashvini-0) solar date at sunset, port of Python's
+    /// set_tropical_date_sunset.  Month numbering is offset by one
+    /// rāśi vs the tropical longitude (month = rāśi % 12 + 1), exactly
+    /// as in Python.
+    pub tropical_month_at_sunset: i32,
+    pub tropical_day_at_sunset: i32,
+    pub tropical_month_transition_jd: Option<f64>,
     /// Lunar date: month index (x.5 = adhika month) and tithi index at sunrise.
     pub lunar_month_index: f64,
     pub lunar_tithi_index: i32,
@@ -487,6 +494,51 @@ impl DailyPanchaanga {
             }
         };
 
+        // Tropical date at sunset, port of set_tropical_date_sunset.
+        let tropical_rashi = NakshatraDivision::new(jd_sunset, Ayanamsha::AshviniStarting0)
+            .get_anga(eph, graha_rashi(Body::Sun))?;
+        let (tropical_month, tropical_day, tropical_transition) = match previous {
+            Some(p) if p.tropical_day_at_sunset <= 28 => {
+                (p.tropical_month_at_sunset, p.tropical_day_at_sunset + 1, None)
+            }
+            _ => {
+                let month = tropical_rashi % 12 + 1;
+                let finder =
+                    AngaSpanFinder::new(Ayanamsha::AshviniStarting0, graha_rashi(Body::Sun));
+                let span = finder.find(eph, jd_sunset - 32.0, jd_sunset + 5.0, tropical_rashi)?;
+                match span {
+                    Some(span) => {
+                        let start = span.jd_start.unwrap_or(jd_sunset - 32.0);
+                        if let Some(s) = span.jd_start {
+                            if s > jd_previous_sunset && s <= jd_sunset {
+                                (month, 1, Some(s))
+                            } else {
+                                // Count sunsets in [start, sunset + 1/48].
+                                let mut count = 0;
+                                let mut jd = start;
+                                let jd_end = jd_sunset + 1.0 / 48.0;
+                                while jd < jd_end {
+                                    let jd_set =
+                                        eph.find_set(Body::Sun, jd, longitude, latitude, 0.0)?.0;
+                                    if jd_set == 0.0 || jd_set <= jd {
+                                        break;
+                                    }
+                                    if jd_set < jd_end {
+                                        count += 1;
+                                    }
+                                    jd = jd_set + 1.0 / 48.0;
+                                }
+                                (month, count, None)
+                            }
+                        } else {
+                            (month, 1, None)
+                        }
+                    }
+                    None => (month, 1, None),
+                }
+            }
+        };
+
         let weekday = weekday_from_civil(date.0, date.1, date.2);
         let periods = DayLengthBasedPeriods::new(
             jd_previous_sunset,
@@ -531,6 +583,9 @@ impl DailyPanchaanga {
             solar_month_at_sunset: solar_month,
             solar_day_at_sunset: solar_day,
             solar_month_transition_jd: solar_transition,
+            tropical_month_at_sunset: tropical_month,
+            tropical_day_at_sunset: tropical_day,
+            tropical_month_transition_jd: tropical_transition,
             lunar_month_index,
             lunar_tithi_index: tithi_at_sunrise,
             periods,

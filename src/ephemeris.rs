@@ -913,3 +913,377 @@ impl Ephemeris {
         Ok(None)
     }
 }
+
+/// Oblique ascension (degrees): RA - asin(tan(dec) tan(lat)).
+pub fn oblique_ascension(ra_deg: f64, dec_deg: f64, latitude_deg: f64) -> f64 {
+    let x = (dec_deg.to_radians().tan() * latitude_deg.to_radians().tan()).clamp(-1.0, 1.0);
+    degnorm(ra_deg - x.asin().to_degrees())
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct Transit {
+    pub jd: f64,
+    pub value_1: i32,
+    pub value_2: i32,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct ConjunctionInterval {
+    pub t_start: f64,
+    pub t_zero: f64,
+    pub t_end: f64,
+    pub start_clamped: bool,
+    pub end_clamped: bool,
+}
+
+#[derive(Debug, Clone)]
+pub struct GrahaPairDetail {
+    pub body: Body,
+    pub longitude: f64,
+    pub latitude: f64,
+    pub speed: f64,
+    pub diameter: f64,
+    pub diameter_next: f64,
+    pub magnitude: f64,
+    pub elongation: f64,
+    pub elong_diff: f64,
+    pub nakshatra_index: i32,
+    pub pada: i32,
+    pub rashi_index: i32,
+}
+
+fn wrap180(x: f64) -> f64 {
+    degnorm(x + 180.0) - 180.0
+}
+
+impl Ephemeris {
+    /// Sidereal longitude (tropical minus ayanāṁśa offset), degnormed.
+    pub fn sidereal_longitude(
+        &self,
+        body: Body,
+        jd: f64,
+        ayanamsha: crate::zodiac::Ayanamsha,
+    ) -> Result<f64, String> {
+        Ok(degnorm(
+            self.longitude(body, jd)? - ayanamsha.offset(self, jd),
+        ))
+    }
+
+    /// Topocentric sidereal longitude/latitude.
+    pub fn topocentric_sidereal_lon_lat(
+        &self,
+        body: Body,
+        jd: f64,
+        lon_deg: f64,
+        lat_deg: f64,
+        ayanamsha: crate::zodiac::Ayanamsha,
+    ) -> Result<(f64, f64), String> {
+        let (lon, lat, _) = self.ecliptic_lon_lat_dist(body, jd, Some((lon_deg, lat_deg, 0.0)))?;
+        Ok((degnorm(lon - ayanamsha.offset(self, jd)), lat))
+    }
+
+    /// Finite-difference speed (deg/day), tropical (port of
+    /// Graha.get_speed: unwrapped raw difference, ±0.0001 d).
+    pub fn speed_deg_per_day(&self, body: Body, jd: f64) -> Result<f64, String> {
+        let delta = 0.0001;
+        Ok((self.longitude(body, jd + delta)? - self.longitude(body, jd - delta)?)
+            / (2.0 * delta))
+    }
+
+    /// Rāśi transits (port of Graha.get_transits with 30° arc): scan in
+    /// min(1, span)-day brackets, bisect each division crossing.
+    pub fn get_transits(
+        &self,
+        body: Body,
+        jd_start: f64,
+        jd_end: f64,
+        ayanamsha: crate::zodiac::Ayanamsha,
+    ) -> Result<Vec<Transit>, String> {
+        let arc = 30.0f64;
+        let jump = (jd_end - jd_start).min(1.0);
+        let mut transits = Vec::new();
+        let division = |jd: f64| -> Result<i32, String> {
+            Ok((self.sidereal_longitude(body, jd, ayanamsha)? / arc).floor() as i32 + 1)
+        };
+        let mut curr_l = jd_start;
+        let mut curr_r = jd_start + jump;
+        while curr_r <= jd_end {
+            let l_div = division(curr_l)?;
+            let r_div = division(curr_r)?;
+            if l_div == r_div {
+                curr_r += jump;
+            } else {
+                let target = if l_div < r_div { r_div } else { l_div };
+                let f = |jd: f64| -> f64 {
+                    self.sidereal_longitude(body, jd, ayanamsha)
+                        .map(|lon| lon + (-target as f64 + 1.0) * arc)
+                        .unwrap_or(f64::NAN)
+                };
+                let (flo, fhi) = (f(curr_l), f(curr_r));
+                if !(flo.is_finite() && fhi.is_finite() && flo * fhi < 0.0) {
+                    return Err("could not bracket transit".to_string());
+                }
+                let jd_transit = bisect_root(&f, curr_l, curr_r);
+                transits.push(Transit {
+                    jd: jd_transit,
+                    value_1: l_div,
+                    value_2: r_div,
+                });
+                curr_r += jump;
+                curr_l = jd_transit + jump;
+            }
+        }
+        Ok(transits)
+    }
+
+    fn ra_dec(&self, body: Body, jd: f64) -> Result<(f64, f64), String> {
+        let (lon, lat, _) = self.ecliptic_lon_lat_dist(body, jd, None)?;
+        Ok(equatorial_ra_dec_from_ecliptic_lon_lat(lon, lat, jd))
+    }
+
+    /// Conjunction intervals (port of compute_conjunction_intervals):
+    /// separation = |longitude diff|, or |OA diff| when use_latitude.
+    /// t_zero is always the longitude-equality moment.
+    #[allow(clippy::too_many_arguments)]
+    pub fn conjunction_intervals(
+        &self,
+        g1: Body,
+        g2: Body,
+        jd_start: f64,
+        jd_end: f64,
+        delta: f64,
+        step: f64,
+        use_latitude: bool,
+        observer_lat: f64,
+        ayanamsha: crate::zodiac::Ayanamsha,
+    ) -> Result<Vec<ConjunctionInterval>, String> {
+        let lon_diff = |jd: f64| -> Result<f64, String> {
+            Ok(wrap180(
+                self.sidereal_longitude(g1, jd, ayanamsha)?
+                    - self.sidereal_longitude(g2, jd, ayanamsha)?,
+            ))
+        };
+        let separation = |jd: f64| -> Result<f64, String> {
+            if !use_latitude {
+                return Ok(lon_diff(jd)?.abs());
+            }
+            let (ra1, dec1) = self.ra_dec(g1, jd)?;
+            let (ra2, dec2) = self.ra_dec(g2, jd)?;
+            let oa1 = oblique_ascension(ra1, dec1, observer_lat);
+            let oa2 = oblique_ascension(ra2, dec2, observer_lat);
+            Ok(wrap180(oa1 - oa2).abs())
+        };
+        let sep_of = |jd: f64| separation(jd).unwrap_or(f64::NAN);
+        let bracket = |lo: f64, hi: f64, level: f64| -> Option<f64> {
+            let flo = sep_of(lo) - level;
+            let fhi = sep_of(hi) - level;
+            if flo == 0.0 {
+                Some(lo)
+            } else if flo.is_finite() && fhi.is_finite() && flo * fhi < 0.0 {
+                Some(bisect_root(&|x| sep_of(x) - level, lo, hi))
+            } else {
+                None
+            }
+        };
+        let find_zero = |lo: f64, hi: f64| -> Option<f64> {
+            let flo = lon_diff(lo).ok()?;
+            let fhi = lon_diff(hi).ok()?;
+            if flo == 0.0 {
+                return Some(lo);
+            }
+            if flo * fhi < 0.0 {
+                Some(bisect_root(
+                    &|x| lon_diff(x).unwrap_or(f64::NAN),
+                    lo,
+                    hi,
+                ))
+            } else {
+                None
+            }
+        };
+        let mut intervals = Vec::new();
+        let mut inside = false;
+        let mut start_clamped = false;
+        let mut t_start: Option<f64> = None;
+        if separation(jd_start)? < delta {
+            inside = true;
+            start_clamped = true;
+            t_start = Some(jd_start);
+        }
+        let mut jd = jd_start;
+        while jd <= jd_end {
+            let sep = sep_of(jd);
+            if !inside && sep < delta {
+                if let Some(ts) = bracket(jd - step, jd, delta) {
+                    t_start = Some(ts);
+                    inside = true;
+                    start_clamped = false;
+                }
+            } else if inside && sep > delta {
+                if let Some(te) = bracket(jd - step, jd, delta) {
+                    if let (Some(ts), Some(tz)) = (t_start, find_zero(t_start.unwrap_or(jd), te)) {
+                        intervals.push(ConjunctionInterval {
+                            t_start: ts,
+                            t_zero: tz,
+                            t_end: te,
+                            start_clamped,
+                            end_clamped: false,
+                        });
+                    }
+                }
+                inside = false;
+            }
+            jd += step;
+        }
+        if inside {
+            if let (Some(ts), Some(tz)) = (t_start, find_zero(t_start.unwrap_or(jd_end), jd_end)) {
+                intervals.push(ConjunctionInterval {
+                    t_start: ts,
+                    t_zero: tz,
+                    t_end: jd_end,
+                    start_clamped,
+                    end_clamped: true,
+                });
+            }
+        }
+        Ok(intervals)
+    }
+
+    fn angular_separation_topo(
+        &self,
+        g1: Body,
+        g2: Body,
+        jd: f64,
+        geo_lon: f64,
+        geo_lat: f64,
+        ayanamsha: crate::zodiac::Ayanamsha,
+    ) -> Result<f64, String> {
+        let (lon1, lat1) = self.topocentric_sidereal_lon_lat(g1, jd, geo_lon, geo_lat, ayanamsha)?;
+        let (lon2, lat2) = self.topocentric_sidereal_lon_lat(g2, jd, geo_lon, geo_lat, ayanamsha)?;
+        let dlon = wrap180(lon1 - lon2);
+        let dlat = lat1 - lat2;
+        Ok((dlon * dlon + dlat * dlat).sqrt())
+    }
+
+    /// Graha-yuddha intervals (port of compute_yuddha_intervals).
+    #[allow(clippy::too_many_arguments)]
+    pub fn yuddha_intervals(
+        &self,
+        g1: Body,
+        g2: Body,
+        geo_lon: f64,
+        geo_lat: f64,
+        jd_start: f64,
+        jd_end: f64,
+        delta: f64,
+        step: f64,
+        ayanamsha: crate::zodiac::Ayanamsha,
+    ) -> Result<Vec<(f64, f64, f64)>, String> {
+        let sep = |jd: f64| {
+            self.angular_separation_topo(g1, g2, jd, geo_lon, geo_lat, ayanamsha)
+                .unwrap_or(f64::NAN)
+        };
+        let lon_diff = |jd: f64| -> Result<f64, String> {
+            let (lon1, _) = self.topocentric_sidereal_lon_lat(g1, jd, geo_lon, geo_lat, ayanamsha)?;
+            let (lon2, _) = self.topocentric_sidereal_lon_lat(g2, jd, geo_lon, geo_lat, ayanamsha)?;
+            Ok(wrap180(lon1 - lon2))
+        };
+        let find_t_zero = |ts: f64, te: f64| -> f64 {
+            let flo = lon_diff(ts).unwrap_or(f64::NAN);
+            let fhi = lon_diff(te).unwrap_or(f64::NAN);
+            if flo.is_finite() && fhi.is_finite() && flo * fhi < 0.0 {
+                bisect_root(&|x| lon_diff(x).unwrap_or(f64::NAN), ts, te)
+            } else {
+                minimize_over_window(&sep, ts, te).0
+            }
+        };
+        let bracket = |lo: f64, hi: f64| -> Option<f64> {
+            let flo = sep(lo) - delta;
+            let fhi = sep(hi) - delta;
+            if flo == 0.0 {
+                Some(lo)
+            } else if flo.is_finite() && fhi.is_finite() && flo * fhi < 0.0 {
+                Some(bisect_root(&|x| sep(x) - delta, lo, hi))
+            } else {
+                None
+            }
+        };
+        let mut intervals = Vec::new();
+        let mut inside = false;
+        let mut t_start: Option<f64> = None;
+        if sep(jd_start) < delta {
+            inside = true;
+            t_start = Some(jd_start);
+        }
+        let mut jd = jd_start;
+        while jd <= jd_end {
+            let d = sep(jd);
+            if !inside && d < delta {
+                if let Some(ts) = bracket(jd - step, jd) {
+                    t_start = Some(ts);
+                    inside = true;
+                }
+            } else if inside && d > delta {
+                if let Some(te) = bracket(jd - step, jd) {
+                    let ts = t_start.unwrap();
+                    intervals.push((ts, find_t_zero(ts, te), te));
+                }
+                inside = false;
+            }
+            jd += step;
+        }
+        if inside {
+            let ts = t_start.unwrap();
+            intervals.push((ts, find_t_zero(ts, jd_end), jd_end));
+        }
+        Ok(intervals)
+    }
+
+    /// Pair details at jd (port of get_graha_yuddha_details):
+    /// (separation, disc_separation, winner_is_first, [detail_g1, detail_g2]).
+    #[allow(clippy::too_many_arguments)]
+    pub fn graha_pair_details(
+        &self,
+        g1: Body,
+        g2: Body,
+        jd: f64,
+        geo_lon: f64,
+        geo_lat: f64,
+        ayanamsha: crate::zodiac::Ayanamsha,
+    ) -> Result<(f64, f64, bool, [GrahaPairDetail; 2]), String> {
+        let separation = self.angular_separation_topo(g1, g2, jd, geo_lon, geo_lat, ayanamsha)?;
+        let (sun_lon, _) =
+            self.topocentric_sidereal_lon_lat(Body::Sun, jd, geo_lon, geo_lat, ayanamsha)?;
+        let mut details = Vec::new();
+        for g in [g1, g2] {
+            let (lon, lat) =
+                self.topocentric_sidereal_lon_lat(g, jd, geo_lon, geo_lat, ayanamsha)?;
+            let topo = Some((geo_lon, geo_lat, 0.0));
+            let (elongation, diameter, magnitude) = self.phenomena(g, jd, topo)?;
+            let (_, diameter_next, _) = self.phenomena(g, jd + 0.01, topo)?;
+            let nak_arc = 360.0 / 27.0;
+            details.push(GrahaPairDetail {
+                body: g,
+                longitude: lon,
+                latitude: lat,
+                speed: self.speed_deg_per_day(g, jd)?,
+                diameter,
+                diameter_next,
+                magnitude,
+                elongation,
+                elong_diff: wrap180(lon - sun_lon),
+                nakshatra_index: (lon / nak_arc).floor() as i32 + 1,
+                pada: ((lon % nak_arc) / (nak_arc / 4.0)).floor() as i32 + 1,
+                rashi_index: (lon / 30.0).floor() as i32 + 1,
+            });
+        }
+        let disc = separation - (details[0].diameter + details[1].diameter) / 2.0;
+        let winner_is_first = details[0].diameter >= details[1].diameter;
+        Ok((
+            separation,
+            disc,
+            winner_is_first,
+            [details[0].clone(), details[1].clone()],
+        ))
+    }
+}

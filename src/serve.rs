@@ -419,6 +419,48 @@ fn day_json(day: &DailyPanchaanga, date: CivilDate) -> Value {
     })
 }
 
+fn detail_json(d: &festival::GrahaDetailExtra) -> Value {
+    json!({
+        "body": d.body, "longitude": d.longitude, "latitude": d.latitude,
+        "speed": d.speed, "diameter": d.diameter, "diameter_trend": d.diameter_trend,
+        "magnitude": d.magnitude, "elongation": d.elongation, "elong_dir": d.elong_dir,
+        "nakshatra_index": d.nakshatra_index, "pada": d.pada, "rashi_index": d.rashi_index,
+    })
+}
+
+fn extra_json(extra: &festival::EclipticExtra) -> Value {
+    use festival::EclipticExtra::*;
+    match extra {
+        SolarEclipse { grasta, suff, is_cudamani, magnitude, retflag, eclipse_type, greatest_jd, jd_contact_start, jd_contact_end, nakshatra_index, rashi_index, niyama_start_jd }
+        | LunarEclipse { grasta, suff, is_cudamani, magnitude, retflag, eclipse_type, greatest_jd, jd_contact_start, jd_contact_end, nakshatra_index, rashi_index, niyama_start_jd } => {
+            let kind = if matches!(extra, SolarEclipse { .. }) { "solar_eclipse" } else { "lunar_eclipse" };
+            json!({
+                "kind": kind, "grasta": grasta, "suff": suff, "is_cudamani": is_cudamani,
+                "magnitude": magnitude, "retflag": retflag, "eclipse_type": eclipse_type,
+                "greatest_jd": greatest_jd, "jd_contact_start": jd_contact_start,
+                "jd_contact_end": jd_contact_end, "nakshatra_index": nakshatra_index,
+                "rashi_index": rashi_index, "niyama_start_jd": opt_jd(*niyama_start_jd),
+            })
+        }
+        GrahaYuddha { graha1, graha2, winner, loser, separation, disc_separation, details } => json!({
+            "kind": "graha_yuddha", "graha1": graha1, "graha2": graha2,
+            "winner": winner, "loser": loser, "separation": separation,
+            "disc_separation": disc_separation,
+            "details": [detail_json(&details[0]), detail_json(&details[1])],
+        }),
+        Maudhya { kind, graha, direction_sa, days, detail } => json!({
+            "kind": "maudhya", "maudhya_kind": kind, "graha": graha,
+            "direction_sa": direction_sa, "days": days, "detail": detail_json(detail),
+        }),
+        Transition { rashi1, rashi2 } => json!({
+            "kind": "transition", "rashi1": rashi1, "rashi2": rashi2,
+        }),
+        Pushkara { rashi_index, role, stage } => json!({
+            "kind": "pushkara", "rashi_index": rashi_index, "role": role, "stage": stage,
+        }),
+    }
+}
+
 fn handle_daily(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
     let date = parse_date(req.get("date").and_then(|v| v.as_str()).unwrap_or(""))?;
     let geo = parse_geo(req);
@@ -451,15 +493,28 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
         .get("festivals_tithi")
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
+    let want_ecliptic = req
+        .get("festivals_ecliptic")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+    let want_ecliptic_post = req
+        .get("festivals_ecliptic_post_clear")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
 
     // Two prior-padding days (as in Python's Panchaanga) + posterior
     // days so look-ahead assigners have d+1/d+2 (vishesha mahashivaratri,
-    // month-anga look-ahead, ekadashi d+2).
+    // month-anga look-ahead, ekadashi d+2); the ecliptic assigner
+    // prepares ~30 posterior days in Python (pushkara/transit windows).
     let compute_start = festival::date_add_days(start, -2);
-    let compute_end = festival::date_add_days(
-        end,
-        if want_rule_lookup || want_tithi { 2 } else { 1 },
-    );
+    let posterior_extra = if want_ecliptic || want_ecliptic_post {
+        30
+    } else if want_rule_lookup || want_tithi {
+        2
+    } else {
+        1
+    };
+    let compute_end = festival::date_add_days(end, posterior_extra);
     let n = (festival::date_diff_days(compute_end, compute_start) + 1) as usize;
 
     // Cache the computed daily chain: the Python shell issues one
@@ -510,7 +565,7 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
 
     let mut festivals_json = Map::new();
     let mut deleted_festivals_json: Vec<Value> = Vec::new();
-    if want_festivals || want_solar || want_rule_lookup || want_tithi {
+    if want_festivals || want_solar || want_rule_lookup || want_tithi || want_ecliptic || want_ecliptic_post {
         // rules_dir: a single directory, or a list of directories whose
         // rule names are unioned (Python passes its RulesRepos here).
         let dirs: Vec<String> = match req.get("rules_dir") {
@@ -591,9 +646,31 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                 &opts,
             )?;
         }
+        // Ecliptic assigner (assign_all phase).
+        if want_ecliptic {
+            let tropical_month_start = req
+                .get("tropical_month_start")
+                .and_then(|v| v.as_str())
+                .unwrap_or("mAdhava_at_equinox");
+            festival::assign_ecliptic(
+                eph,
+                &dailies,
+                &dates,
+                2,
+                2 + days.len(),
+                &mut collection,
+                &rule_names,
+                ayanamsha,
+                pancha_jd_start,
+                pancha_jd_end,
+                (geo.lon, geo.lat, geo.tz_offset),
+                tropical_month_start,
+            )?;
+        }
         // Tithi assigner (after rule-lookup/ecliptic seeds, before
         // solar/vaara, as in Python's pipeline).
         let mut pre_tithi_present: HashSet<(CivilDate, String)> = HashSet::new();
+        let mut tithi_touched: HashSet<(CivilDate, String)> = HashSet::new();
         if want_tithi {
             pre_tithi_present = collection.present_pairs();
             collection.clear_touched();
@@ -610,6 +687,7 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                 pancha_jd_end,
                 &opts,
             )?;
+            tithi_touched = collection.touched.clone();
             let after_pairs = collection.present_pairs();
             let mut deleted: Vec<(CivilDate, String)> = pre_tithi_present
                 .difference(&after_pairs)
@@ -647,12 +725,37 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
         if want_festivals {
             festival::assign_vaara(eph, &dailies[2..], &dates[2..], &mut collection, &rule_names, ayanamsha)?;
         }
+        // Post-clear ecliptic events (māudhya/bālya/vārdhakya): run
+        // last, like Python after clear_padding_day_festivals.
+        if want_ecliptic_post {
+            collection.clear_touched();
+            festival::assign_ecliptic_post_clear(
+                eph,
+                &dailies,
+                &dates,
+                &mut collection,
+                ayanamsha,
+                pancha_jd_start,
+                pancha_jd_end,
+                (geo.lon, geo.lat, geo.tz_offset),
+            )?;
+        }
         for (date, day_map) in &collection.instances_by_date {
-            if *date < start || *date > end || day_map.is_empty() {
+            if day_map.is_empty() {
                 continue;
             }
+            let in_core_range = *date >= start && *date <= end;
             let mut inner = Map::new();
             for (id, inst) in day_map {
+                if !in_core_range {
+                    // Only post-clear ecliptic events may land outside
+                    // the requested range (touched in that phase).
+                    if !(want_ecliptic_post
+                        && collection.touched.contains(&(*date, id.clone())))
+                    {
+                        continue;
+                    }
+                }
                 if seed_echo
                     .iter()
                     .any(|(d, sid, ss, se)| d == date && sid == id && *ss == inst.jd_start && *se == inst.jd_end)
@@ -663,14 +766,16 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                 // (e.g. rule-lookup results from an earlier phase).
                 if want_tithi
                     && pre_tithi_present.contains(&(*date, id.clone()))
-                    && !collection.touched.contains(&(*date, id.clone()))
+                    && !tithi_touched.contains(&(*date, id.clone()))
                 {
                     continue;
                 }
-                inner.insert(
-                    id.clone(),
-                    json!([opt_jd(inst.jd_start), opt_jd(inst.jd_end)]),
-                );
+                let interval_json = json!([opt_jd(inst.jd_start), opt_jd(inst.jd_end)]);
+                let entry = match collection.extras.get(&(*date, id.clone())) {
+                    Some(extra) => json!({"interval": interval_json, "extra": extra_json(extra)}),
+                    None => interval_json,
+                };
+                inner.insert(id.clone(), entry);
             }
             if !inner.is_empty() {
                 festivals_json.insert(fmt_date(*date), Value::Object(inner));

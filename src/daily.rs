@@ -1,15 +1,16 @@
-//! Daily panchaanga core: sunrise/sunset, graha rise/set, and the
-//! sunrise-day anga spans (tithi, nakshatra, yoga, karana, rashi and
-//! graha rashi spans).  Port of the corresponding parts of
-//! jyotisha's spatio_temporal/daily.py + temporal/time.py.
+//! Daily panchaanga core: sunrise/sunset, graha rise/set, sunrise-day
+//! anga spans (tithi, nakshatra, yoga, karana, rashi and graha rashi),
+//! lunar date (multi-lunar-phase assigners), lagna, hora, and
+//! day-length periods.  Port of jyotisha's spatio_temporal/daily.py,
+//! temporal/month and temporal/interval.
 //!
-//! Festival assignment, lunar-month determination, lagna/hora and
-//! day-length periods are not yet ported (see README roadmap).
+//! Festival assignment is in crate::festival (vaara assigner ported;
+//! other assigners pending - see README roadmap).
 
 use std::collections::HashMap;
 
-use crate::ephemeris::{Body, Ephemeris};
-use crate::time::gregorian_to_jd;
+use crate::ephemeris::{ascendant_longitude, Body, Ephemeris};
+use crate::time::{gregorian_to_jd, weekday_from_civil};
 use crate::zodiac::{
     graha_rashi, AngaSpan, AngaSpanFinder, AngaType, Ayanamsha, NakshatraDivision, KARANA,
     NAKSHATRA, RASHI, TITHI, YOGA,
@@ -66,7 +67,300 @@ pub struct DailyPanchaanga {
     pub solar_month_at_sunset: i32,
     pub solar_day_at_sunset: i32,
     pub solar_month_transition_jd: Option<f64>,
+    /// Lunar date: month index (x.5 = adhika month) and tithi index at sunrise.
+    pub lunar_month_index: f64,
+    pub lunar_tithi_index: i32,
+    pub periods: DayLengthBasedPeriods,
+    /// (lagna index 1..12, lagna end JD) starting with the lagna at sunrise.
+    pub lagna_data: Vec<(i32, f64)>,
+    /// (hora graha, hora end JD) for the 24 horas from sunrise.
+    pub hora_data: Vec<(usize, Body, f64)>,
 }
+
+/// Lunar month assignment systems (port of temporal/month assigners).
+/// SolsticePostDark10 (kauṇḍinyāyana) is not yet ported.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LunarAssigner {
+    AmaantaNewMoon,
+    PurnimantaNewMoon,
+    FullMoonSidereal,
+    SolsticePostDark10,
+}
+
+impl LunarAssigner {
+    fn params(&self) -> Result<(i32, i32), String> {
+        // (month_end_tithi, adhika_maasa_det_tithi)
+        Ok(match self {
+            LunarAssigner::AmaantaNewMoon => (30, 30),
+            LunarAssigner::PurnimantaNewMoon => (15, 30),
+            LunarAssigner::FullMoonSidereal => (15, 15),
+            LunarAssigner::SolsticePostDark10 => {
+                return Err(
+                    "SolsticePostDark10 (kauṇḍinyāyana) lunar assigner not yet ported".to_string()
+                )
+            }
+        })
+    }
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct Interval {
+    pub jd_start: f64,
+    pub jd_end: f64,
+}
+
+/// Fraction-of-span interval (port of temporal/interval.get_interval):
+/// the sub-interval covering parts lo..=hi (1-based part indices in the
+/// Python call are converted by callers to inclusive 0-based lo..hi).
+pub fn interval_part(start_jd: f64, end_jd: f64, lo: i32, hi: i32, num_parts: i32) -> Interval {
+    Interval {
+        jd_start: start_jd + (end_jd - start_jd) * (lo as f64 / num_parts as f64),
+        jd_end: start_jd + (end_jd - start_jd) * ((hi + 1) as f64 / num_parts as f64),
+    }
+}
+
+pub fn interval_one(start_jd: f64, end_jd: f64, part: i32, num_parts: i32) -> Interval {
+    interval_part(start_jd, end_jd, part, part, num_parts)
+}
+
+#[derive(Debug, Clone)]
+pub struct TbMuhurta {
+    pub jd_start: f64,
+    pub jd_end: f64,
+    pub muhurta_id: i32,
+    /// Python TbSayanaMuhuurta.is_nirviirya (faithful port, incl. the
+    /// inverted VIRILE_MUHUURTA_INDICES naming in the original).
+    pub is_nirviirya: bool,
+}
+
+pub const VIRILE_MUHUURTA_INDICES: [i32; 8] = [2, 3, 5, 6, 8, 9, 11, 12];
+
+#[derive(Debug, Clone)]
+pub struct FifteenFold {
+    pub preceding_arunodaya: Interval,
+    pub braahma: Interval,
+    pub praatah: Interval,
+    pub saangava: Interval,
+    pub madhyaahna: Interval,
+    pub aparaahna: Interval,
+    pub saayaahna: Interval,
+    pub puurvaahna3: Interval,
+    pub madhyaahna3: Interval,
+    pub aparaahna3: Interval,
+    pub puurvaraatri3: Interval,
+    pub praatas_sandhyaa: Interval,
+    pub maadhyaahnika_sandhyaa: Interval,
+    pub saayam_sandhyaa: Interval,
+    pub pradosha: Interval,
+    pub madhyaraatri: Interval,
+    pub nishiitha: Interval,
+    pub shraaddhaarambha_mukhya: Interval,
+    pub shraaddhaarambha_gauna: Interval,
+    pub shraaddha_kaala: Interval,
+    pub raudra: Interval,
+    pub chaitra: Interval,
+    pub maitra: Interval,
+    pub saalakata: Interval,
+    pub saavitra: Interval,
+    pub jayanta: Interval,
+    pub gaandharva: Interval,
+    pub kutapa: Interval,
+    pub rauhina: Interval,
+    pub virinchi: Interval,
+    pub vijaya: Interval,
+    pub nairrita: Interval,
+    pub mahendra: Interval,
+    pub varuna: Interval,
+    pub bodha: Interval,
+    pub shankara: Interval,
+    pub ajapaat: Interval,
+    pub ahirbudhnya: Interval,
+    pub puushaka: Interval,
+    pub aashvina: Interval,
+    pub yaamyava: Interval,
+    pub aahneya: Interval,
+    pub vaidhaatra: Interval,
+    pub chaandra: Interval,
+    pub aaditeya: Interval,
+    pub jaiva: Interval,
+    pub vaishnava: Interval,
+    pub saura: Interval,
+    pub succeeding_braahma: Interval,
+    pub naabhasvata: Interval,
+    pub durmuhurta1: Option<Interval>,
+    pub durmuhurta2: Option<Interval>,
+    pub tb_muhuurtas: Vec<TbMuhurta>,
+}
+
+#[derive(Debug, Clone)]
+pub struct EightFold {
+    pub raahu: Interval,
+    pub yama: Interval,
+    pub gulika: Interval,
+    pub raatri_gulika: Interval,
+    pub raatri_yama: Interval,
+    pub raatri_yaama: [Interval; 4],
+    pub ahar_yaama: [Interval; 4],
+    pub shayana: Interval,
+    pub dinaanta: Interval,
+    pub praatah: Interval,
+    pub saangava: Interval,
+    pub madhyaahna: Interval,
+    pub aparaahna: Interval,
+    pub saayaahna: Interval,
+}
+
+#[derive(Debug, Clone)]
+pub struct DayLengthBasedPeriods {
+    pub dinamaana: Interval,
+    pub puurvaahna: Interval,
+    pub aparaahna: Interval,
+    pub raatrimaana: Interval,
+    pub eight_fold_division: EightFold,
+    pub fifteen_fold_division: FifteenFold,
+}
+
+impl DayLengthBasedPeriods {
+    pub fn new(
+        jd_previous_sunset: f64,
+        jd_sunrise: f64,
+        jd_sunset: f64,
+        jd_next_sunrise: f64,
+        weekday: i32,
+    ) -> Self {
+        let day_span = (jd_sunrise, jd_sunset);
+        let night_span = (jd_sunset, jd_next_sunrise);
+        let prev_night = (jd_previous_sunset, jd_sunrise);
+        let fifteen = {
+            let mut tb = Vec::new();
+            for id in 0..15 {
+                let iv = interval_one(day_span.0, day_span.1, id, 15);
+                tb.push(TbMuhurta {
+                    jd_start: iv.jd_start,
+                    jd_end: iv.jd_end,
+                    muhurta_id: id,
+                    is_nirviirya: VIRILE_MUHUURTA_INDICES.contains(&id),
+                });
+            }
+            const DURMUHURTA1: [i32; 7] = [13, 8, 3, 7, 5, 3, 0];
+            const DURMUHURTA2: [i32; 7] = [-1, 11, 21, -1, 11, 8, 1];
+            let durmuhurta2 = match DURMUHURTA2[weekday as usize] {
+                -1 => None,
+                p if p >= 15 => Some(interval_one(night_span.0, night_span.1, p - 15, 15)),
+                p => Some(interval_one(day_span.0, day_span.1, p, 15)),
+            };
+            FifteenFold {
+                preceding_arunodaya: interval_part(prev_night.0, prev_night.1, 13, 14, 15),
+                braahma: interval_one(prev_night.0, prev_night.1, 13, 15),
+                praatah: interval_one(day_span.0, day_span.1, 0, 5),
+                saangava: interval_one(day_span.0, day_span.1, 1, 5),
+                madhyaahna: interval_one(day_span.0, day_span.1, 2, 5),
+                aparaahna: interval_one(day_span.0, day_span.1, 3, 5),
+                saayaahna: interval_one(day_span.0, day_span.1, 4, 5),
+                puurvaahna3: interval_one(day_span.0, day_span.1, 0, 3),
+                madhyaahna3: interval_one(day_span.0, day_span.1, 1, 3),
+                aparaahna3: interval_one(day_span.0, day_span.1, 2, 3),
+                puurvaraatri3: interval_one(night_span.0, night_span.1, 0, 3),
+                praatas_sandhyaa: Interval {
+                    jd_start: interval_one(prev_night.0, prev_night.1, 14, 15).jd_start,
+                    jd_end: interval_part(day_span.0, day_span.1, 0, 3, 15).jd_end,
+                },
+                maadhyaahnika_sandhyaa: interval_part(day_span.0, day_span.1, 5, 12, 15),
+                saayam_sandhyaa: Interval {
+                    jd_start: interval_one(day_span.0, day_span.1, 14, 15).jd_start,
+                    jd_end: interval_one(night_span.0, night_span.1, 0, 15).jd_end,
+                },
+                pradosha: interval_one(night_span.0, night_span.1, 0, 8),
+                madhyaraatri: interval_one(night_span.0, night_span.1, 2, 5),
+                nishiitha: interval_one(night_span.0, night_span.1, 7, 15),
+                shraaddhaarambha_mukhya: interval_one(day_span.0, day_span.1, 7, 15),
+                shraaddhaarambha_gauna: interval_one(day_span.0, day_span.1, 6, 15),
+                shraaddha_kaala: interval_part(day_span.0, day_span.1, 7, 11, 15),
+                raudra: interval_one(day_span.0, day_span.1, 0, 15),
+                chaitra: interval_one(day_span.0, day_span.1, 1, 15),
+                maitra: interval_one(day_span.0, day_span.1, 2, 15),
+                saalakata: interval_one(day_span.0, day_span.1, 3, 15),
+                saavitra: interval_one(day_span.0, day_span.1, 4, 15),
+                jayanta: interval_one(day_span.0, day_span.1, 5, 15),
+                gaandharva: interval_one(day_span.0, day_span.1, 6, 15),
+                kutapa: interval_one(day_span.0, day_span.1, 7, 15),
+                rauhina: interval_one(day_span.0, day_span.1, 8, 15),
+                virinchi: interval_one(day_span.0, day_span.1, 9, 15),
+                vijaya: interval_one(day_span.0, day_span.1, 10, 15),
+                nairrita: interval_one(day_span.0, day_span.1, 11, 15),
+                mahendra: interval_one(day_span.0, day_span.1, 12, 15),
+                varuna: interval_one(day_span.0, day_span.1, 13, 15),
+                bodha: interval_one(day_span.0, day_span.1, 14, 15),
+                shankara: interval_one(night_span.0, night_span.1, 0, 15),
+                ajapaat: interval_one(night_span.0, night_span.1, 1, 15),
+                ahirbudhnya: interval_one(night_span.0, night_span.1, 2, 15),
+                puushaka: interval_one(night_span.0, night_span.1, 3, 15),
+                aashvina: interval_one(night_span.0, night_span.1, 4, 15),
+                yaamyava: interval_one(night_span.0, night_span.1, 5, 15),
+                aahneya: interval_one(night_span.0, night_span.1, 6, 15),
+                vaidhaatra: interval_one(night_span.0, night_span.1, 7, 15),
+                chaandra: interval_one(night_span.0, night_span.1, 8, 15),
+                aaditeya: interval_one(night_span.0, night_span.1, 9, 15),
+                jaiva: interval_one(night_span.0, night_span.1, 10, 15),
+                vaishnava: interval_one(night_span.0, night_span.1, 11, 15),
+                saura: interval_one(night_span.0, night_span.1, 12, 15),
+                succeeding_braahma: interval_one(night_span.0, night_span.1, 13, 15),
+                naabhasvata: interval_one(night_span.0, night_span.1, 14, 15),
+                durmuhurta1: Some(interval_one(
+                    day_span.0,
+                    day_span.1,
+                    DURMUHURTA1[weekday as usize],
+                    15,
+                )),
+                durmuhurta2,
+                tb_muhuurtas: tb,
+            }
+        };
+        let eight = {
+            const RAHUKALA: [i32; 7] = [7, 1, 6, 4, 5, 3, 2];
+            const YAMAGHANTA: [i32; 7] = [4, 3, 2, 1, 0, 6, 5];
+            const YAMAGHANTA_NIGHT: [i32; 7] = [0, 6, 5, 4, 3, 2, 1];
+            const GULIKAKALA: [i32; 7] = [6, 5, 4, 3, 2, 1, 0];
+            const GULIKAKALA_NIGHT: [i32; 7] = [2, 1, 0, 6, 5, 4, 3];
+            let w = weekday as usize;
+            EightFold {
+                raahu: interval_one(day_span.0, day_span.1, RAHUKALA[w], 8),
+                yama: interval_one(day_span.0, day_span.1, YAMAGHANTA[w], 8),
+                gulika: interval_one(day_span.0, day_span.1, GULIKAKALA[w], 8),
+                raatri_gulika: interval_one(night_span.0, night_span.1, GULIKAKALA_NIGHT[w], 8),
+                raatri_yama: interval_one(night_span.0, night_span.1, YAMAGHANTA_NIGHT[w], 8),
+                raatri_yaama: [
+                    interval_one(night_span.0, night_span.1, 0, 4),
+                    interval_one(night_span.0, night_span.1, 1, 4),
+                    interval_one(night_span.0, night_span.1, 2, 4),
+                    interval_one(night_span.0, night_span.1, 3, 4),
+                ],
+                ahar_yaama: [
+                    interval_one(day_span.0, day_span.1, 0, 4),
+                    interval_one(day_span.0, day_span.1, 1, 4),
+                    interval_one(day_span.0, day_span.1, 2, 4),
+                    interval_one(day_span.0, day_span.1, 3, 4),
+                ],
+                shayana: interval_one(night_span.0, night_span.1, 3, 8),
+                dinaanta: interval_one(night_span.0, night_span.1, 5, 8),
+                praatah: interval_one(day_span.0, day_span.1, 0, 8),
+                saangava: interval_one(day_span.0, day_span.1, 2, 8),
+                madhyaahna: interval_one(day_span.0, day_span.1, 4, 8),
+                aparaahna: interval_one(day_span.0, day_span.1, 6, 8),
+                saayaahna: interval_one(night_span.0, night_span.1, 0, 8),
+            }
+        };
+        Self {
+            dinamaana: interval_one(day_span.0, day_span.1, 0, 1),
+            puurvaahna: interval_one(day_span.0, day_span.1, 0, 2),
+            aparaahna: interval_one(day_span.0, day_span.1, 1, 2),
+            raatrimaana: interval_one(night_span.0, night_span.1, 0, 1),
+            eight_fold_division: eight,
+            fifteen_fold_division: fifteen,
+        }
+    }
+}
+
 
 const GRAHA_RASHI_BODIES: [Body; 8] = [
     Body::Mercury,
@@ -87,6 +381,7 @@ impl DailyPanchaanga {
         utc_offset_hours: f64,
         date: (i64, i64, i64),
         ayanamsha: Ayanamsha,
+        lunar_assigner: LunarAssigner,
         previous: Option<&DailyPanchaanga>,
     ) -> Result<Self, String> {
         let julian_day_start =
@@ -192,6 +487,38 @@ impl DailyPanchaanga {
             }
         };
 
+        let weekday = weekday_from_civil(date.0, date.1, date.2);
+        let periods = DayLengthBasedPeriods::new(
+            jd_previous_sunset,
+            jd_sunrise,
+            jd_sunset,
+            jd_next_sunrise,
+            weekday,
+        );
+        let tithi_at_sunrise = sunrise_day_angas
+            .tithis
+            .first()
+            .map(|s| s.index)
+            .unwrap_or(1);
+        let lunar_month_index = compute_lunar_month(
+            eph,
+            &sunrise_day_angas,
+            jd_sunrise,
+            tithi_at_sunrise,
+            ayanamsha,
+            lunar_assigner,
+            previous.map(|p| (p.lunar_month_index, p.sunrise_day_angas.tithis.clone())),
+        )?;
+        let lagna_data = compute_lagna_data(
+            eph,
+            jd_sunrise,
+            jd_next_sunrise,
+            latitude,
+            longitude,
+            ayanamsha,
+        )?;
+        let hora_data = compute_hora_data(eph, julian_day_start, weekday)?;
+
         Ok(Self {
             julian_day_start,
             jd_sunrise,
@@ -204,6 +531,213 @@ impl DailyPanchaanga {
             solar_month_at_sunset: solar_month,
             solar_day_at_sunset: solar_day,
             solar_month_transition_jd: solar_transition,
+            lunar_month_index,
+            lunar_tithi_index: tithi_at_sunrise,
+            periods,
+            lagna_data,
+            hora_data,
         })
     }
+}
+
+/// Port of MultiLunarPhaseSolarMonthAdhikaAssigner._get_month + set_date
+/// shortcut logic.  `previous` is (previous lunar month index, previous
+/// day tithi spans) when available.
+fn compute_lunar_month(
+    eph: &Ephemeris,
+    day_angas: &DayAngas,
+    jd_sunrise: f64,
+    tithi_at_sunrise: i32,
+    ayanamsha: Ayanamsha,
+    assigner: LunarAssigner,
+    previous: Option<(f64, Vec<AngaSpan>)>,
+) -> Result<f64, String> {
+    let (month_end_tithi, adhika_det_tithi) = assigner.params()?;
+    let month_start_tithi = (month_end_tithi + 1) % 30;
+    if let Some((prev_month, prev_tithis)) = &previous {
+        let prev_tithi_at_sunrise = prev_tithis.first().map(|s| s.index).unwrap_or(0);
+        let month_start_span = prev_tithis.iter().find(|s| s.index == month_start_tithi);
+        let det_span = if adhika_det_tithi != month_end_tithi {
+            prev_tithis.iter().find(|s| s.index == adhika_det_tithi)
+        } else {
+            None
+        };
+        let cond1 = month_start_span.map_or(false, |s| s.jd_start.is_some())
+            || prev_tithi_at_sunrise == month_start_tithi;
+        let cond2 = det_span.map_or(false, |s| s.jd_end.is_some())
+            || prev_tithi_at_sunrise == adhika_det_tithi;
+        if !cond1 && !cond2 {
+            return Ok(*prev_month);
+        }
+    }
+    let _ = day_angas;
+    let finder = AngaSpanFinder::new(Ayanamsha::AshviniStarting0, TITHI);
+    let approx_days = if adhika_det_tithi < tithi_at_sunrise {
+        (tithi_at_sunrise - adhika_det_tithi) as f64
+    } else {
+        (30 - (adhika_det_tithi - tithi_at_sunrise)) as f64
+    };
+    let prev_det = finder
+        .find(
+            eph,
+            jd_sunrise - approx_days - 3.0,
+            jd_sunrise - approx_days + 3.0,
+            adhika_det_tithi,
+        )?
+        .ok_or("previous det tithi span not found")?;
+    let prev_rashi = NakshatraDivision::new(prev_det.jd_end.unwrap(), ayanamsha)
+        .get_anga(eph, graha_rashi(Body::Sun))?;
+    let next_det = finder
+        .find(
+            eph,
+            prev_det.jd_start.unwrap() + 24.0,
+            prev_det.jd_start.unwrap() + 32.0,
+            adhika_det_tithi,
+        )?
+        .ok_or("next det tithi span not found")?;
+    let next_rashi = NakshatraDivision::new(next_det.jd_end.unwrap(), ayanamsha)
+        .get_anga(eph, graha_rashi(Body::Sun))?;
+    let is_adhika = prev_rashi == next_rashi;
+    let mut month_id: f64 = if month_end_tithi == adhika_det_tithi {
+        next_rashi as f64
+    } else if is_adhika {
+        next_rashi as f64
+    } else if tithi_at_sunrise >= month_end_tithi && tithi_at_sunrise <= adhika_det_tithi {
+        // Anga.__add__(1) wraps modulo 12.
+        ((next_rashi - 1 + 1).rem_euclid(12) + 1) as f64
+    } else {
+        next_rashi as f64
+    };
+    if is_adhika {
+        // Python: Anga + 0.5 with % num_angas wrap on the float index.
+        month_id = (month_id + 0.5) % 12.0;
+    }
+    Ok(month_id)
+}
+
+fn bisect_sign_change<F: Fn(f64) -> Result<f64, String>>(
+    f: &F,
+    mut lo: f64,
+    mut hi: f64,
+) -> Result<Option<f64>, String> {
+    let mut flo = f(lo)?;
+    let fhi = f(hi)?;
+    if flo == 0.0 {
+        return Ok(Some(lo));
+    }
+    if flo * fhi > 0.0 {
+        return Ok(None);
+    }
+    for _ in 0..100 {
+        let mid = 0.5 * (lo + hi);
+        let fm = f(mid)?;
+        if fm == 0.0 || hi - lo < 1e-10 {
+            return Ok(Some(mid));
+        }
+        if (flo < 0.0) == (fm < 0.0) {
+            lo = mid;
+            flo = fm;
+        } else {
+            hi = mid;
+        }
+    }
+    Ok(Some(0.5 * (lo + hi)))
+}
+
+/// Port of City.get_lagna_float (spatio_temporal/__init__.py).
+pub fn lagna_float(
+    eph: &Ephemeris,
+    jd: f64,
+    latitude: f64,
+    longitude: f64,
+    offset: i32,
+    ayanamsha: Ayanamsha,
+) -> Result<f64, String> {
+    let asc = ascendant_longitude(jd, latitude, longitude);
+    let lcalc = crate::time::degnorm(asc - ayanamsha.offset(eph, jd));
+    let base = lcalc / 30.0;
+    if offset == 0 {
+        Ok(base)
+    } else if base + offset as f64 >= 3.0 {
+        Ok(base + offset as f64 - 12.0)
+    } else if base + offset as f64 <= -3.0 {
+        Ok(base)
+    } else {
+        Ok(base + offset as f64)
+    }
+}
+
+fn compute_lagna_data(
+    eph: &Ephemeris,
+    jd_sunrise: f64,
+    jd_next_sunrise: f64,
+    latitude: f64,
+    longitude: f64,
+    ayanamsha: Ayanamsha,
+) -> Result<Vec<(i32, f64)>, String> {
+    let lagna_sunrise = 1 + lagna_float(eph, jd_sunrise, latitude, longitude, 0, ayanamsha)?.floor() as i32;
+    let mut result = Vec::new();
+    let mut lbrack = jd_sunrise;
+    let mut rbrack = jd_sunrise + 3.0 / 24.0;
+    for x in 0..13 {
+        let lagna = (x + lagna_sunrise - 1) % 12 + 1;
+        let func = |jd: f64| lagna_float(eph, jd, latitude, longitude, -lagna, ayanamsha);
+        match bisect_sign_change(&func, lbrack, rbrack)? {
+            Some(end) => {
+                lbrack = end + 1.0 / 24.0;
+                rbrack = end + 3.0 / 24.0;
+                if end < jd_next_sunrise {
+                    result.push((lagna, end));
+                }
+            }
+            None => {
+                lbrack += 1.0 / 24.0;
+                rbrack += 1.0 / 24.0;
+            }
+        }
+    }
+    Ok(result)
+}
+
+fn compute_hora_data(
+    eph: &Ephemeris,
+    julian_day_start: f64,
+    weekday: i32,
+) -> Result<Vec<(usize, Body, f64)>, String> {
+    const HORA_SUNRISE: [Body; 7] = [
+        Body::Sun,
+        Body::Moon,
+        Body::Mars,
+        Body::Mercury,
+        Body::Jupiter,
+        Body::Venus,
+        Body::Saturn,
+    ];
+    // HORA_GRAHAS = (HORA_SUNRISE * 5)[0::5]
+    let mut hora_grahas = Vec::new();
+    for rep in 0..5 {
+        for (i, b) in HORA_SUNRISE.iter().enumerate() {
+            if (rep * 7 + i) % 5 == 0 {
+                hora_grahas.push(*b);
+            }
+        }
+    }
+    let hora_sunrise_body = HORA_SUNRISE[weekday as usize];
+    let hora_sunrise_index = hora_grahas
+        .iter()
+        .position(|b| *b == hora_sunrise_body)
+        .unwrap_or(0);
+    // Lanka (lat 0, lon 75.7682178): sunrise today-loop and tomorrow's.
+    let lanka_longitude = 75.7682178;
+    let lanka_sunrise = eph.find_rise(Body::Sun, julian_day_start, lanka_longitude, 0.0, 0.0)?.0;
+    let lanka_next =
+        eph.find_rise(Body::Sun, julian_day_start + 1.0, lanka_longitude, 0.0, 0.0)?.0;
+    let mut result = Vec::new();
+    for i in 0..24 {
+        let graha_idx = (i + hora_sunrise_index) % 7;
+        let end = lanka_sunrise
+            + (lanka_next - lanka_sunrise) * ((i as f64 + 1.0) / 24.0);
+        result.push((graha_idx, hora_grahas[graha_idx], end));
+    }
+    Ok(result)
 }

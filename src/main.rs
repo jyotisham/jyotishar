@@ -1,12 +1,13 @@
-//! jyotishar CLI: print one day's core pañcāṅga.
+//! jyotishar CLI: print one day's core pañcāṅga, or serve JSON-lines.
 //!
 //! Usage:
 //!   jyotishar daily YYYY-MM-DD --lat 13.09 --lon 80.27 [--tz-offset 5.5]
 //!       [--kernel PATH] [--ayanamsha chitra|lahiri|none]
+//!   jyotishar serve [--kernel PATH]   (JSON-lines protocol, see serve.rs)
 
 use std::process::ExitCode;
 
-use jyotishar::daily::DailyPanchaanga;
+use jyotishar::daily::{DailyPanchaanga, LunarAssigner};
 use jyotishar::ephemeris::Ephemeris;
 use jyotishar::kernel::PackedKernel;
 use jyotishar::time::jd_to_gregorian;
@@ -20,6 +21,26 @@ fn fmt_local(jd_utc: f64, offset_hours: f64) -> String {
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if !args.is_empty() && args[0] == "serve" {
+        let mut kernel_path: Option<String> = None;
+        let mut i = 1;
+        while i < args.len() {
+            if args[i] == "--kernel" {
+                kernel_path = args.get(i + 1).cloned();
+                i += 2;
+            } else {
+                eprintln!("unknown flag {}", args[i]);
+                return ExitCode::from(2);
+            }
+        }
+        return match jyotishar::serve::run_serve(kernel_path.as_deref().map(std::path::Path::new)) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(e) => {
+                eprintln!("serve failed: {e}");
+                ExitCode::from(1)
+            }
+        };
+    }
     if args.is_empty() || args[0] != "daily" || args.len() < 2 {
         eprintln!("usage: jyotishar daily YYYY-MM-DD --lat <deg> --lon <deg> [--tz-offset <hours>] [--kernel <path>] [--ayanamsha chitra|lahiri|none]");
         return ExitCode::from(2);
@@ -78,6 +99,7 @@ fn main() -> ExitCode {
         tz,
         (date_parts[0], date_parts[1], date_parts[2]),
         ayanamsha,
+        LunarAssigner::AmaantaNewMoon,
         None,
     ) {
         Ok(d) => d,

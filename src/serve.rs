@@ -1,0 +1,497 @@
+//! JSON-lines serve protocol: a long-lived process that Python (or any
+//! other client) drives as a fast computation backend.
+//!
+//! One JSON object per line on stdin, one JSON object per line on stdout.
+//! Kernel is loaded once at startup.  Requests:
+//!
+//!   {"op":"daily","date":"2019-01-01","lat":13.09,"lon":80.27,
+//!    "tz_offset":5.5,"ayanamsha":"chitra","lunar":"amaanta"}
+//!     -> {"ok":true,"day":{...}}   (single day, no previous-day context)
+//!
+//!   {"op":"range","start":"2019-01-01","end":"2019-03-31", ...geo...,
+//!    "rules_dir":"<adyatithi data dir>","festivals":true,
+//!    "seed_festivals":{"2019-03-04":["mahAzivarAtriH"]}}
+//!     -> {"ok":true,"days":[...],"festivals":{"2019-01-01":{"id":[s,e]}}}
+//!     Range runs the two prior-padding days Python uses, chains each
+//!     day off its predecessor, and (if requested) runs the ported
+//!     Vaara festival assigner.  `seed_festivals` pre-populates the
+//!     collection (e.g. with mahAzivarAtriH dates from the not-yet-ported
+//!     tithi assigner) before the vaara assigner runs.
+//!
+//! Ephemeris ops (the jyotisha ephemeris.py surface):
+//!   {"op":"ecliptic","body":"moon","jd":...,"topo":[lon,lat,alt]|null}
+//!     -> {"ok":true,"result":[lon_deg,lat_deg,dist_km]}
+//!        (or "bodies":[...] -> {"results":{body:[...]}} in one round-trip)
+//!   {"op":"equatorial","body":...,"jd":...,"topo":...} -> {"result":[ra,dec]}
+//!   {"op":"altaz","body":...,"jd":...,"lon":...,"lat":...,"alt":0}
+//!     -> {"result":[alt_deg,az_deg]}
+//!   {"op":"rise"|"set","body":...,"jd_start":...,"lon":...,"lat":...}
+//!     -> {"result":[jd,az_deg]}  (jd 0.0 if none within 3 days)
+//!   {"op":"ascendant","jd":...,"lat":...,"lon":...} -> {"result":lon_deg}
+//!
+//! Errors: {"ok":false,"error":"..."} (process stays alive).
+//! ayanamsha: "chitra" (default) | "lahiri" | "ashvini" | "none"
+//! lunar:     "amaanta" (default) | "purnimanta" | "full_moon"
+//!             ("solstice" is recognised but not yet ported -> error)
+
+use std::collections::HashSet;
+use std::io::{BufRead, Write};
+use std::path::Path;
+
+use serde_json::{json, Map, Value};
+
+use crate::daily::{DailyPanchaanga, LunarAssigner};
+use crate::ephemeris::{ascendant_longitude, equatorial_ra_dec_from_ecliptic_lon_lat, Body, Ephemeris};
+use crate::festival::{self, CivilDate, FestivalCollection, FestivalInstance};
+use crate::kernel::PackedKernel;
+use crate::zodiac::{AngaSpan, Ayanamsha};
+
+fn body_name(b: Body) -> &'static str {
+    match b {
+        Body::Sun => "sun",
+        Body::Moon => "moon",
+        Body::Mercury => "mercury",
+        Body::Venus => "venus",
+        Body::Mars => "mars",
+        Body::Jupiter => "jupiter",
+        Body::Saturn => "saturn",
+        Body::Rahu => "rahu",
+        Body::Ketu => "ketu",
+    }
+}
+
+fn parse_date(s: &str) -> Result<CivilDate, String> {
+    let parts: Vec<i64> = s.split('-').map(|x| x.trim().parse::<i64>()).collect::<Result<_, _>>()
+        .map_err(|_| format!("bad date {s:?} (want YYYY-MM-DD)"))?;
+    if parts.len() != 3 {
+        return Err(format!("bad date {s:?} (want YYYY-MM-DD)"));
+    }
+    Ok((parts[0], parts[1], parts[2]))
+}
+
+fn fmt_date(d: CivilDate) -> String {
+    format!("{:04}-{:02}-{:02}", d.0, d.1, d.2)
+}
+
+fn parse_ayanamsha(req: &Map<String, Value>) -> Ayanamsha {
+    match req.get("ayanamsha").and_then(|v| v.as_str()).unwrap_or("chitra") {
+        "lahiri" | "rashtriya" => Ayanamsha::RashtriyaPanchangaTracking,
+        "ashvini" => Ayanamsha::AshviniStarting0,
+        "none" | "equinox" => Ayanamsha::VernalEquinoxAt0,
+        _ => Ayanamsha::ChitraAt180,
+    }
+}
+
+fn parse_lunar(req: &Map<String, Value>) -> Result<LunarAssigner, String> {
+    Ok(match req.get("lunar").and_then(|v| v.as_str()).unwrap_or("amaanta") {
+        "amaanta" | "new_moon" => LunarAssigner::AmaantaNewMoon,
+        "purnimanta" => LunarAssigner::PurnimantaNewMoon,
+        "full_moon" => LunarAssigner::FullMoonSidereal,
+        "solstice" | "kaundinyayana" => LunarAssigner::SolsticePostDark10,
+        other => return Err(format!("unknown lunar assigner {other:?}")),
+    })
+}
+
+struct Geo {
+    lat: f64,
+    lon: f64,
+    tz_offset: f64,
+}
+
+fn parse_geo(req: &Map<String, Value>) -> Geo {
+    Geo {
+        lat: req.get("lat").and_then(|v| v.as_f64()).unwrap_or(13.09),
+        lon: req.get("lon").and_then(|v| v.as_f64()).unwrap_or(80.27),
+        tz_offset: req.get("tz_offset").and_then(|v| v.as_f64()).unwrap_or(0.0),
+    }
+}
+
+fn parse_body(name: &str) -> Result<Body, String> {
+    Ok(match name.to_ascii_lowercase().as_str() {
+        "sun" => Body::Sun,
+        "moon" => Body::Moon,
+        "mercury" => Body::Mercury,
+        "venus" => Body::Venus,
+        "mars" => Body::Mars,
+        "jupiter" => Body::Jupiter,
+        "saturn" => Body::Saturn,
+        "rahu" => Body::Rahu,
+        "ketu" => Body::Ketu,
+        other => return Err(format!("unknown body {other:?}")),
+    })
+}
+
+fn req_f64(req: &Map<String, Value>, key: &str) -> Result<f64, String> {
+    req.get(key)
+        .and_then(|v| v.as_f64())
+        .ok_or_else(|| format!("missing numeric field {key:?}"))
+}
+
+fn req_body(req: &Map<String, Value>) -> Result<Body, String> {
+    let name = req.get("body").and_then(|v| v.as_str()).unwrap_or("");
+    parse_body(name)
+}
+
+fn parse_topo(req: &Map<String, Value>) -> Option<(f64, f64, f64)> {
+    // topo: [lon_deg, lat_deg, alt_m] (jyotisha's convention) or null.
+    let arr = req.get("topo").and_then(|v| v.as_array())?;
+    Some((
+        arr.first().and_then(|v| v.as_f64())?,
+        arr.get(1).and_then(|v| v.as_f64())?,
+        arr.get(2).and_then(|v| v.as_f64()).unwrap_or(0.0),
+    ))
+}
+
+fn handle_ecliptic(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
+    let jd = req_f64(req, "jd")?;
+    let topo = parse_topo(req);
+    let one = |body: Body| -> Result<Value, String> {
+        let (lon, lat, dist) = eph.ecliptic_lon_lat_dist(body, jd, topo)?;
+        Ok(json!([lon, lat, dist]))
+    };
+    if let Some(bodies) = req.get("bodies").and_then(|v| v.as_array()) {
+        let mut out = Map::new();
+        for b in bodies {
+            let name = b.as_str().unwrap_or("");
+            let body = parse_body(name)?;
+            out.insert(body_name(body).to_string(), one(body)?);
+        }
+        return Ok(json!({"ok": true, "results": out}));
+    }
+    let body = req_body(req)?;
+    Ok(json!({"ok": true, "result": one(body)?}))
+}
+
+fn handle_equatorial(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
+    let jd = req_f64(req, "jd")?;
+    let body = req_body(req)?;
+    let (lon, lat, _) = eph.ecliptic_lon_lat_dist(body, jd, parse_topo(req))?;
+    let (ra, dec) = equatorial_ra_dec_from_ecliptic_lon_lat(lon, lat, jd);
+    Ok(json!({"ok": true, "result": [ra, dec]}))
+}
+
+fn handle_altaz(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
+    let jd = req_f64(req, "jd")?;
+    let body = req_body(req)?;
+    let (alt, az) = eph.altitude_azimuth(
+        body,
+        jd,
+        req_f64(req, "lon")?,
+        req_f64(req, "lat")?,
+        req.get("alt").and_then(|v| v.as_f64()).unwrap_or(0.0),
+    )?;
+    Ok(json!({"ok": true, "result": [alt, az]}))
+}
+
+fn handle_rise_set(eph: &Ephemeris, req: &Map<String, Value>, rising: bool) -> Result<Value, String> {
+    let body = req_body(req)?;
+    let f: fn(&Ephemeris, Body, f64, f64, f64, f64) -> Result<(f64, f64), String> =
+        if rising { Ephemeris::find_rise } else { Ephemeris::find_set };
+    let (jd, az) = f(
+        eph,
+        body,
+        req_f64(req, "jd_start")?,
+        req_f64(req, "lon")?,
+        req_f64(req, "lat")?,
+        req.get("alt").and_then(|v| v.as_f64()).unwrap_or(0.0),
+    )?;
+    Ok(json!({"ok": true, "result": [jd, az]}))
+}
+
+fn handle_ascendant(req: &Map<String, Value>) -> Result<Value, String> {
+    let lon = ascendant_longitude(req_f64(req, "jd")?, req_f64(req, "lat")?, req_f64(req, "lon")?);
+    Ok(json!({"ok": true, "result": lon}))
+}
+
+fn opt_jd(v: Option<f64>) -> Value {
+    match v {
+        Some(x) => json!(x),
+        None => Value::Null,
+    }
+}
+
+fn span_json(s: &AngaSpan) -> Value {
+    json!({"index": s.index, "jd_start": opt_jd(s.jd_start), "jd_end": opt_jd(s.jd_end)})
+}
+
+fn spans_json(spans: &[AngaSpan]) -> Value {
+    Value::Array(spans.iter().map(span_json).collect())
+}
+
+fn iv_json(s: f64, e: f64) -> Value {
+    json!([s, e])
+}
+
+fn day_json(day: &DailyPanchaanga, date: CivilDate) -> Value {
+    let a = &day.sunrise_day_angas;
+    let first = |spans: &[AngaSpan]| spans.first().map(|s| s.index).unwrap_or(0);
+    let mut graha_rise = Map::new();
+    for (b, jd) in &day.graha_rise_jd {
+        graha_rise.insert(body_name(*b).to_string(), json!(jd));
+    }
+    let mut graha_set = Map::new();
+    for (b, jd) in &day.graha_set_jd {
+        graha_set.insert(body_name(*b).to_string(), json!(jd));
+    }
+    let mut graha_rashi_at_sunrise = Map::new();
+    for (b, spans) in &a.graha_rashis {
+        graha_rashi_at_sunrise.insert(body_name(*b).to_string(), json!(first(spans)));
+    }
+    let p = &day.periods;
+    let f = &p.fifteen_fold_division;
+    let e8 = &p.eight_fold_division;
+    let opt_iv = |iv: &Option<crate::daily::Interval>| -> Value {
+        match iv {
+            Some(iv) => iv_json(iv.jd_start, iv.jd_end),
+            None => Value::Null,
+        }
+    };
+    json!({
+        "date": fmt_date(date),
+        "julian_day_start": day.julian_day_start,
+        "jd_sunrise": day.jd_sunrise,
+        "jd_sunset": day.jd_sunset,
+        "jd_previous_sunset": day.jd_previous_sunset,
+        "jd_next_sunrise": day.jd_next_sunrise,
+        "tithi_at_sunrise": first(&a.tithis),
+        "nakshatra_at_sunrise": first(&a.nakshatras),
+        "yoga_at_sunrise": first(&a.yogas),
+        "karana_at_sunrise": first(&a.karanas),
+        "rashi_at_sunrise": first(&a.rashis),
+        "solar_nakshatra_at_sunrise": first(&a.solar_nakshatras),
+        "graha_rashi_at_sunrise": graha_rashi_at_sunrise,
+        "tithis": spans_json(&a.tithis),
+        "nakshatras": spans_json(&a.nakshatras),
+        "yogas": spans_json(&a.yogas),
+        "karanas": spans_json(&a.karanas),
+        "rashis": spans_json(&a.rashis),
+        "solar_nakshatras": spans_json(&a.solar_nakshatras),
+        "graha_rise_jd": graha_rise,
+        "graha_set_jd": graha_set,
+        "lunar_month_index": day.lunar_month_index,
+        "lunar_tithi_index": day.lunar_tithi_index,
+        "solar_month_at_sunset": day.solar_month_at_sunset,
+        "solar_day_at_sunset": day.solar_day_at_sunset,
+        "solar_month_transition_jd": opt_jd(day.solar_month_transition_jd),
+        "lagna_data": day.lagna_data.iter().map(|(i, e)| json!([i, e])).collect::<Vec<_>>(),
+        "hora_data": day.hora_data.iter().map(|(gi, b, e)| json!([gi, body_name(*b), e])).collect::<Vec<_>>(),
+        "periods": {
+            "dinamaana": iv_json(p.dinamaana.jd_start, p.dinamaana.jd_end),
+            "puurvaahna": iv_json(p.puurvaahna.jd_start, p.puurvaahna.jd_end),
+            "aparaahna": iv_json(p.aparaahna.jd_start, p.aparaahna.jd_end),
+            "raatrimaana": iv_json(p.raatrimaana.jd_start, p.raatrimaana.jd_end),
+            "fifteen_fold": {
+                "preceding_arunodaya": iv_json(f.preceding_arunodaya.jd_start, f.preceding_arunodaya.jd_end),
+                "braahma": iv_json(f.braahma.jd_start, f.braahma.jd_end),
+                "praatah": iv_json(f.praatah.jd_start, f.praatah.jd_end),
+                "saangava": iv_json(f.saangava.jd_start, f.saangava.jd_end),
+                "madhyaahna": iv_json(f.madhyaahna.jd_start, f.madhyaahna.jd_end),
+                "aparaahna": iv_json(f.aparaahna.jd_start, f.aparaahna.jd_end),
+                "saayaahna": iv_json(f.saayaahna.jd_start, f.saayaahna.jd_end),
+                "puurvaahna3": iv_json(f.puurvaahna3.jd_start, f.puurvaahna3.jd_end),
+                "madhyaahna3": iv_json(f.madhyaahna3.jd_start, f.madhyaahna3.jd_end),
+                "aparaahna3": iv_json(f.aparaahna3.jd_start, f.aparaahna3.jd_end),
+                "puurvaraatri3": iv_json(f.puurvaraatri3.jd_start, f.puurvaraatri3.jd_end),
+                "praatas_sandhyaa": iv_json(f.praatas_sandhyaa.jd_start, f.praatas_sandhyaa.jd_end),
+                "maadhyaahnika_sandhyaa": iv_json(f.maadhyaahnika_sandhyaa.jd_start, f.maadhyaahnika_sandhyaa.jd_end),
+                "saayam_sandhyaa": iv_json(f.saayam_sandhyaa.jd_start, f.saayam_sandhyaa.jd_end),
+                "pradosha": iv_json(f.pradosha.jd_start, f.pradosha.jd_end),
+                "madhyaraatri": iv_json(f.madhyaraatri.jd_start, f.madhyaraatri.jd_end),
+                "nishiitha": iv_json(f.nishiitha.jd_start, f.nishiitha.jd_end),
+                "shraaddhaarambha_mukhya": iv_json(f.shraaddhaarambha_mukhya.jd_start, f.shraaddhaarambha_mukhya.jd_end),
+                "shraaddhaarambha_gauna": iv_json(f.shraaddhaarambha_gauna.jd_start, f.shraaddhaarambha_gauna.jd_end),
+                "shraaddha_kaala": iv_json(f.shraaddha_kaala.jd_start, f.shraaddha_kaala.jd_end),
+                "durmuhurta1": opt_iv(&f.durmuhurta1),
+                "durmuhurta2": opt_iv(&f.durmuhurta2),
+                "tb_muhuurtas": f.tb_muhuurtas.iter().map(|t| json!({
+                    "id": t.muhurta_id, "jd_start": t.jd_start, "jd_end": t.jd_end,
+                    "is_nirviirya": t.is_nirviirya})).collect::<Vec<_>>(),
+            },
+            "eight_fold": {
+                "raahu": iv_json(e8.raahu.jd_start, e8.raahu.jd_end),
+                "yama": iv_json(e8.yama.jd_start, e8.yama.jd_end),
+                "gulika": iv_json(e8.gulika.jd_start, e8.gulika.jd_end),
+                "raatri_gulika": iv_json(e8.raatri_gulika.jd_start, e8.raatri_gulika.jd_end),
+                "raatri_yama": iv_json(e8.raatri_yama.jd_start, e8.raatri_yama.jd_end),
+                "raatri_yaama": e8.raatri_yaama.iter().map(|iv| iv_json(iv.jd_start, iv.jd_end)).collect::<Vec<_>>(),
+                "ahar_yaama": e8.ahar_yaama.iter().map(|iv| iv_json(iv.jd_start, iv.jd_end)).collect::<Vec<_>>(),
+                "shayana": iv_json(e8.shayana.jd_start, e8.shayana.jd_end),
+                "dinaanta": iv_json(e8.dinaanta.jd_start, e8.dinaanta.jd_end),
+                "praatah": iv_json(e8.praatah.jd_start, e8.praatah.jd_end),
+                "saangava": iv_json(e8.saangava.jd_start, e8.saangava.jd_end),
+                "madhyaahna": iv_json(e8.madhyaahna.jd_start, e8.madhyaahna.jd_end),
+                "aparaahna": iv_json(e8.aparaahna.jd_start, e8.aparaahna.jd_end),
+                "saayaahna": iv_json(e8.saayaahna.jd_start, e8.saayaahna.jd_end),
+            },
+        },
+    })
+}
+
+fn handle_daily(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
+    let date = parse_date(req.get("date").and_then(|v| v.as_str()).unwrap_or(""))?;
+    let geo = parse_geo(req);
+    let day = DailyPanchaanga::new(
+        eph,
+        geo.lat,
+        geo.lon,
+        geo.tz_offset,
+        date,
+        parse_ayanamsha(req),
+        parse_lunar(req)?,
+        None,
+    )?;
+    Ok(json!({"ok": true, "day": day_json(&day, date)}))
+}
+
+fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
+    let start = parse_date(req.get("start").and_then(|v| v.as_str()).unwrap_or(""))?;
+    let end = parse_date(req.get("end").and_then(|v| v.as_str()).unwrap_or(""))?;
+    let geo = parse_geo(req);
+    let ayanamsha = parse_ayanamsha(req);
+    let lunar = parse_lunar(req)?;
+    let want_festivals = req.get("festivals").and_then(|v| v.as_bool()).unwrap_or(false);
+
+    // Two prior-padding days (as in Python's Panchaanga) + one posterior
+    // day so look-ahead assigners (vishesha mahashivaratri) have d+1.
+    let compute_start = festival::date_add_days(start, -2);
+    let compute_end = festival::date_add_days(end, 1);
+    let n = (festival::date_diff_days(compute_end, compute_start) + 1) as usize;
+
+    let mut dailies: Vec<DailyPanchaanga> = Vec::with_capacity(n);
+    let mut dates: Vec<CivilDate> = Vec::with_capacity(n);
+    for i in 0..n as i64 {
+        let date = festival::date_add_days(compute_start, i);
+        let prev = dailies.last();
+        let day = DailyPanchaanga::new(
+            eph, geo.lat, geo.lon, geo.tz_offset, date, ayanamsha, lunar, prev,
+        )?;
+        dates.push(date);
+        dailies.push(day);
+    }
+
+    let days: Vec<Value> = dailies
+        .iter()
+        .zip(dates.iter())
+        .filter(|(_, d)| **d >= start && **d <= end)
+        .map(|(day, d)| day_json(day, *d))
+        .collect();
+
+    let mut festivals_json = Map::new();
+    if want_festivals {
+        // rules_dir: a single directory, or a list of directories whose
+        // rule names are unioned (Python passes its RulesRepos here).
+        let dirs: Vec<String> = match req.get("rules_dir") {
+            Some(Value::String(s)) => vec![s.clone()],
+            Some(Value::Array(a)) => a
+                .iter()
+                .filter_map(|v| v.as_str().map(str::to_string))
+                .collect(),
+            _ => return Err("festivals requested but no rules_dir given".to_string()),
+        };
+        let mut rule_names: HashSet<String> = HashSet::new();
+        for d in &dirs {
+            rule_names.extend(festival::load_rule_names(Path::new(d)));
+        }
+        if rule_names.is_empty() {
+            return Err(format!("no festival rules found under {dirs:?}"));
+        }
+        let mut collection = FestivalCollection::new();
+        if let Some(seed) = req.get("seed_festivals").and_then(|v| v.as_object()) {
+            for (ds, ids) in seed {
+                let date = parse_date(ds)?;
+                let iv = dailies
+                    .iter()
+                    .zip(dates.iter())
+                    .find(|(_, d)| **d == date)
+                    .map(|(day, _)| (Some(day.jd_sunrise), Some(day.jd_next_sunrise)));
+                let (s, e) = iv.unwrap_or((None, None));
+                if let Some(arr) = ids.as_array() {
+                    for id in arr {
+                        if let Some(id) = id.as_str() {
+                            collection.add_instance(
+                                FestivalInstance { name: id.to_string(), jd_start: s, jd_end: e },
+                                date,
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        // Core days only (skip the 2 prior-padding days), matching
+        // Python's assigner index ranges; the posterior day is included
+        // for look-ahead and filtered out of the response below.
+        festival::assign_vaara(eph, &dailies[2..], &dates[2..], &mut collection, &rule_names, ayanamsha)?;
+        for (date, day_map) in &collection.instances_by_date {
+            if *date < start || *date > end || day_map.is_empty() {
+                continue;
+            }
+            let mut inner = Map::new();
+            for (id, inst) in day_map {
+                inner.insert(
+                    id.clone(),
+                    json!([opt_jd(inst.jd_start), opt_jd(inst.jd_end)]),
+                );
+            }
+            festivals_json.insert(fmt_date(*date), Value::Object(inner));
+        }
+    }
+
+    Ok(json!({"ok": true, "days": days, "festivals": festivals_json}))
+}
+
+/// Handle one JSON-lines request (public for tests / embedding).
+pub fn handle_request(eph: &Ephemeris, line: &str) -> Value {
+    let req: Value = match serde_json::from_str(line) {
+        Ok(v) => v,
+        Err(e) => return json!({"ok": false, "error": format!("bad JSON: {e}")}),
+    };
+    let Some(req) = req.as_object() else {
+        return json!({"ok": false, "error": "request must be a JSON object"});
+    };
+    let result = match req.get("op").and_then(|v| v.as_str()).unwrap_or("") {
+        "daily" => handle_daily(eph, req),
+        "range" => handle_range(eph, req),
+        "ecliptic" => handle_ecliptic(eph, req),
+        "equatorial" => handle_equatorial(eph, req),
+        "altaz" => handle_altaz(eph, req),
+        "rise" => handle_rise_set(eph, req, true),
+        "set" => handle_rise_set(eph, req, false),
+        "ascendant" => handle_ascendant(req),
+        "ping" => return json!({"ok": true, "pong": true}),
+        other => Err(format!(
+            "unknown op {other:?} (want daily|range|ecliptic|equatorial|altaz|rise|set|ascendant|ping)"
+        )),
+    };
+    match result {
+        Ok(v) => v,
+        Err(e) => json!({"ok": false, "error": e}),
+    }
+}
+
+/// Run the serve loop until stdin closes.  Kernel is opened once.
+pub fn run_serve(kernel_path: Option<&Path>) -> Result<(), String> {
+    let kernel = match kernel_path {
+        Some(p) => PackedKernel::open(p)?,
+        None => match crate::kernel::default_kernel_path() {
+            Some(p) => PackedKernel::open(&p)?,
+            None => {
+                return Err(
+                    "no kernel found: pass --kernel or set JYOTISHAR_KERNEL".to_string()
+                )
+            }
+        },
+    };
+    let eph = Ephemeris::new(kernel);
+    let stdin = std::io::stdin();
+    let mut stdout = std::io::BufWriter::new(std::io::stdout().lock());
+    for line in stdin.lock().lines() {
+        let line = line.map_err(|e| e.to_string())?;
+        if line.trim().is_empty() {
+            continue;
+        }
+        let resp = handle_request(&eph, &line);
+        writeln!(stdout, "{resp}").map_err(|e| e.to_string())?;
+        stdout.flush().map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}

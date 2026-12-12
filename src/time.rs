@@ -94,6 +94,13 @@ pub fn moon_mean_node_longitude(jd: f64) -> f64 {
     degnorm(omega + nutation_longitude_deg(jd))
 }
 
+/// Weekday of a civil date: 0=Sunday .. 6=Saturday (Python
+/// Date.get_weekday() convention: isoweekday() % 7).
+pub fn weekday_from_civil(year: i64, month: i64, day: i64) -> i32 {
+    let jdn = gregorian_to_jd(year, month, day, 12.0) as i64;
+    ((jdn + 1).rem_euclid(7)) as i32
+}
+
 /// Lahiri ayanamsha, degrees (calibrated at J2000 against Swiss
 /// Ephemeris SIDM_LAHIRI; same formula as the Python backend).
 pub fn lahiri_ayanamsa(jd: f64) -> f64 {

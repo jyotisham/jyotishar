@@ -19,11 +19,26 @@ Ported and tested against the Python implementation:
   bracketing + bisection (port of Python's `AngaSpanFinder`).
 - **Daily core**: sunrise/sunset/next-sunrise, graha rise/set times,
   sunrise-day anga spans, solar date at sunset.
+- **Lunar months**: amānta/pūrṇimānta/full-moon assigners (multi-lunar-
+  phase adhika logic); Uttarāyaṇa/solstice (kauṇḍinyāyana) pending.
+- **Lagna/hora & day-length periods**: lagna spans, 24 horas,
+  eight-fold (rāhukāla/yama/gulika…) and fifteen-fold
+  (muhūrta/durmuhurta/sandhyā…) divisions.
+- **Festivals**: festival collection model + rules-name loading from
+  adyatithi data, and the Vaara assigner (bhṛguvara, amṛta-siddhi and
+  naktavrata yogas, pātārka, budhāṣṭamī, viśeṣa-mahāśivarātri) —
+  verified value-for-value against Python's assigner.
 - **CLI**: `jyotishar daily YYYY-MM-DD --lat … --lon … --tz-offset …`
+- **Serve protocol**: `jyotishar serve` speaks JSON-lines on
+  stdin/stdout (`daily`, `range`, `ecliptic`, `equatorial`, `altaz`,
+  `rise`, `set`, `ascendant`, `ping`). Python jyotisha delegates to it
+  when `JYOTISHA_USE_RUST=1` (ephemeris hot paths + Vaara assigner;
+  pure-Python fallbacks otherwise) — see `jyotisha/rust_client.py`.
 
-Not yet ported (roadmap): festival rules engine (adyatithi data),
-lunar-month assignment, lagna/hora/pāñca-pakṣi, day-length periods,
-eclipses, TeX/MD/ICS writers, transliteration, WASM/UniFFI packaging.
+Not yet ported (roadmap): remaining festival assigners
+(tithi/solar/ecliptic/nirnaya/rule-lookup), pāñca-pakṣi, eclipses,
+phenomena op, solstice lunar assigner, TeX/MD/ICS writers,
+transliteration, WASM/UniFFI packaging.
 
 ## Building and running
 
@@ -32,6 +47,8 @@ eclipses, TeX/MD/ICS writers, transliteration, WASM/UniFFI packaging.
 # the DE441 packed release asset into ~/.cache/jyotisha/.
 cargo build --release
 ./target/release/jyotishar daily 2019-01-01 --lat 13.09 --lon 80.27 --tz-offset 5.5
+# or drive it as a long-lived backend process (JSON-lines):
+printf '%s\n' '{"op":"ping"}' | ./target/release/jyotishar serve
 ```
 
 Kernel lookup order: `--kernel PATH`, `$JYOTISHAR_KERNEL`,

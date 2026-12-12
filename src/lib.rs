@@ -1,13 +1,19 @@
+#![recursion_limit = "256"]
+
 //! jyotishar: pañcāṅga computations in Rust.
 //!
 //! Port of jyotisham/jyotisha (Python).  Currently: ephemeris (packed
 //! grahachAra kernels), ayanāṁśa, anga spans (tithi/nakṣatra/yoga/karaṇa/
-//! rāśi), rise/set, and the sunrise-day core of the daily pañcāṅga.
-//! See README.md for the roadmap (festivals, writers, WASM/mobile).
+//! rāśi), rise/set, the daily pañcāṅga core (lunar month, lagna/hora,
+//! day-length periods), the Vaara festival assigner, and a JSON-lines
+//! `serve` protocol Python delegates to.  See README.md for the roadmap
+//! (remaining festival assigners, writers, WASM/mobile).
 
 pub mod daily;
 pub mod ephemeris;
+pub mod festival;
 pub mod kernel;
+pub mod serve;
 pub mod time;
 pub mod zodiac;
 

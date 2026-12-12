@@ -10,15 +10,20 @@
 //! (remaining festival assigners, writers, WASM/mobile).
 
 pub mod daily;
-pub mod ephemeris;
 pub mod festival;
-pub mod kernel;
 pub mod names_dev;
 pub mod serve;
 pub mod table;
-pub mod time;
 pub mod translit;
 pub mod zodiac;
+
+/// Ephemeris (packed grahachAra kernels), astronomical time reckoning
+/// live in the standalone `grahachara` crate
+/// (github.com/jyotisham/grahachAra); re-exported here so existing
+/// `crate::{ephemeris,kernel,time}` paths keep working.
+pub use grahachara::ephemeris;
+pub use grahachara::kernel;
+pub use grahachara::time;
 
 pub use ephemeris::{Body, Ephemeris};
 pub use kernel::PackedKernel;

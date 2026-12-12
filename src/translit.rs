@@ -234,3 +234,64 @@ mod tests {
         assert_eq!(hk_to_iso("zaniH"), "śaniḥ");
     }
 }
+
+/// Transliterate Devanagari text to ISO roman (sanscript DEVA->ISO
+/// core path, sufficient for kaala names and quoted terms).
+pub fn deva_to_iso(s: &str) -> String {
+    let s = compose_nukta(s);
+    let mut out = String::new();
+    let mut chars = s.chars().peekable();
+    let lookup = |table: &'static [(&'static str, &'static str, &'static str)], ch: char| -> Option<&'static str> {
+        let mut buf = [0u8; 4];
+        let key = ch.encode_utf8(&mut buf);
+        table.iter().find(|(_, dev, _)| *dev == key).map(|(_, _, iso)| *iso)
+    };
+    let lookup_vowel = |ch: char| -> Option<&'static str> {
+        let mut buf = [0u8; 4];
+        let key = ch.encode_utf8(&mut buf);
+        HK_VOWELS
+            .iter()
+            .find(|(_, dev, _, _, _)| *dev == key)
+            .map(|(_, _, iso, _, _)| *iso)
+    };
+    while let Some(c) = chars.next() {
+        // Consonant (incl. precomposed nukta forms)?
+        if let Some(iso) = lookup(HK_CONSONANTS, c) {
+            out.push_str(iso);
+            match chars.peek() {
+                Some(&'\u{94d}') => { chars.next(); } // virama: no vowel
+                Some(&mark) => {
+                    // vowel mark?
+                    let mut buf = [0u8; 4];
+                    let mkey = mark.encode_utf8(&mut buf).to_string();
+                    let mark_iso = HK_VOWELS
+                        .iter()
+                        .find(|(_, _, _, mdev, _)| *mdev == mkey)
+                        .map(|(_, _, _, _, miso)| *miso);
+                    if let Some(mi) = mark_iso {
+                        chars.next();
+                        out.push_str(mi);
+                    } else {
+                        out.push('a');
+                    }
+                }
+                _ => out.push('a'),
+            }
+            continue;
+        }
+        if let Some(iso) = lookup_vowel(c) {
+            out.push_str(iso);
+            continue;
+        }
+        if let Some(iso) = lookup(HK_YOGAVAAHAS, c) {
+            out.push_str(iso);
+            continue;
+        }
+        if let Some(iso) = lookup(HK_SYMBOLS, c) {
+            out.push_str(iso);
+            continue;
+        }
+        out.push(c);
+    }
+    out
+}

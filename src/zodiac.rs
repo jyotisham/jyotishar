@@ -3,25 +3,11 @@
 //! including the circular signed comparison of Anga indices.
 
 use crate::ephemeris::{Body, Ephemeris};
-use crate::time::{degnorm, lahiri_ayanamsa};
+use crate::time::degnorm;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Ayanamsha {
-    VernalEquinoxAt0,
-    ChitraAt180,
-    AshviniStarting0,
-    RashtriyaPanchangaTracking, // Lahiri
-}
-
-impl Ayanamsha {
-    pub fn offset(&self, eph: &Ephemeris, jd: f64) -> f64 {
-        match self {
-            Ayanamsha::VernalEquinoxAt0 | Ayanamsha::AshviniStarting0 => 0.0,
-            Ayanamsha::ChitraAt180 => eph.spica_longitude(jd) - 180.0,
-            Ayanamsha::RashtriyaPanchangaTracking => lahiri_ayanamsa(jd),
-        }
-    }
-}
+/// Sidereal-offset variants live in the `grahachara` crate (with the
+/// ephemeris); re-exported here for the historical `zodiac::` path.
+pub use grahachara::Ayanamsha;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct AngaType {

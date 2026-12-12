@@ -358,6 +358,160 @@ impl Ephemeris {
         let ecl = equatorial_j2000_to_ecliptic_of_date(v, jd_utc);
         degnorm(ecl[1].atan2(ecl[0]).to_degrees())
     }
+
+    /// Phenomena (elongation_deg, diameter_deg, magnitude), port of
+    /// Python's get_phenomena (Mallama & Hilton 2018 magnitudes, as in
+    /// Swiss pheno_ut).  Rahu/Ketu have no magnitude formula -> error,
+    /// as in Python (_magnitude raises ValueError).
+    pub fn phenomena(
+        &self,
+        body: Body,
+        jd_utc: f64,
+        topo: Option<(f64, f64, f64)>,
+    ) -> Result<(f64, f64, f64), String> {
+        let b = self.ecliptic_cartesian(body, jd_utc, topo)?;
+        let s = self.ecliptic_cartesian(Body::Sun, jd_utc, topo)?;
+        let dist_body = norm3(b);
+        let dist_sun = norm3(s);
+        let cos_elong = (b[0] * s[0] + b[1] * s[1] + b[2] * s[2]) / (dist_body * dist_sun);
+        let elongation = cos_elong.clamp(-1.0, 1.0).acos().to_degrees();
+        let radius = body_radius_km(body).ok_or("no radius for body")?;
+        let diameter = (2.0 * (radius / dist_body)).asin().to_degrees();
+        let magnitude = self.magnitude(body, jd_utc, topo, &b, &s)?;
+        Ok((elongation, diameter, magnitude))
+    }
+
+    fn phase_angle_deg(
+        &self,
+        b: [f64; 3],
+        s: [f64; 3],
+    ) -> f64 {
+        let to_sun = [s[0] - b[0], s[1] - b[1], s[2] - b[2]];
+        let to_obs = [-b[0], -b[1], -b[2]];
+        let ns = norm3(to_sun);
+        let no = norm3(to_obs);
+        let cosang =
+            (to_sun[0] * to_obs[0] + to_sun[1] * to_obs[1] + to_sun[2] * to_obs[2]) / (ns * no);
+        cosang.clamp(-1.0, 1.0).acos().to_degrees()
+    }
+
+    fn magnitude(
+        &self,
+        body: Body,
+        jd_utc: f64,
+        topo: Option<(f64, f64, f64)>,
+        b: &[f64; 3],
+        s: &[f64; 3],
+    ) -> Result<f64, String> {
+        if body == Body::Sun {
+            return Ok(-26.74);
+        }
+        const AU_KM: f64 = 149597870.7;
+        let r_au = norm3([s[0] - b[0], s[1] - b[1], s[2] - b[2]]) / AU_KM;
+        let delta_au = norm3(*b) / AU_KM;
+        let x = 5.0 * (r_au * delta_au).log10();
+        let a = self.phase_angle_deg(*b, *s);
+        Ok(match body {
+            Body::Mercury => {
+                x - 0.613 + 6.3280e-2 * a - 1.6336e-3 * a.powi(2) + 3.3644e-5 * a.powi(3)
+                    - 3.4265e-7 * a.powi(4) + 1.6893e-9 * a.powi(5) - 3.0334e-12 * a.powi(6)
+            }
+            Body::Venus => {
+                if a <= 163.7 {
+                    x - 4.384 - 1.044e-3 * a + 3.687e-4 * a.powi(2) - 2.814e-6 * a.powi(3)
+                        + 8.938e-9 * a.powi(4)
+                } else {
+                    x + 236.05828 - 2.81914 * a + 8.39034e-3 * a.powi(2)
+                }
+            }
+            Body::Mars => {
+                if a <= 50.0 {
+                    x - 1.601 + 2.267e-2 * a - 1.302e-4 * a.powi(2)
+                } else {
+                    x - 0.367 - 0.02573 * a + 3.445e-4 * a.powi(2)
+                }
+            }
+            Body::Jupiter => {
+                if a <= 12.0 {
+                    x - 9.395 - 3.7e-4 * a + 6.16e-4 * a.powi(2)
+                } else {
+                    let q = a / 180.0;
+                    x - 9.428
+                        - 2.5 * (1.0 - 1.507 * q - 0.363 * q.powi(2) - 0.062 * q.powi(3)
+                            + 2.809 * q.powi(4) - 1.876 * q.powi(5))
+                        .log10()
+                }
+            }
+            Body::Saturn => {
+                let beta = self.saturn_ring_beta_deg(jd_utc, topo)?;
+                let sin_beta = beta.to_radians().sin();
+                x - 8.914 - 1.825 * sin_beta + 0.026 * a - 0.378 * sin_beta * (-2.25 * a).exp()
+            }
+            Body::Moon => -12.73 + 0.026 * a + 4e-5 * a * a,
+            _ => return Err(format!("no magnitude formula for {body:?}")),
+        })
+    }
+
+    fn saturn_ring_beta_deg(
+        &self,
+        jd_utc: f64,
+        topo: Option<(f64, f64, f64)>,
+    ) -> Result<f64, String> {
+        // Saturn's north pole in ICRF equatorial coordinates (unit vector).
+        const SATURN_POLE_EQ_J2000: [f64; 3] = [0.08547883, 0.07323576, 0.99364475];
+        let sat = self.ecliptic_cartesian(Body::Saturn, jd_utc, None)?;
+        let sun = self.ecliptic_cartesian(Body::Sun, jd_utc, None)?;
+        let obs = match topo {
+            Some((lon_e, lat_e, alt_m)) => observer_offset_ecliptic_km(jd_utc, lon_e, lat_e, alt_m),
+            None => [0.0, 0.0, 0.0],
+        };
+        let planetocentric_lat = |from_saturn: [f64; 3]| -> f64 {
+            let eq = ecliptic_of_date_dir_to_equatorial_j2000(from_saturn, jd_utc);
+            let n = norm3(eq);
+            let sin_beta = (SATURN_POLE_EQ_J2000[0] * eq[0]
+                + SATURN_POLE_EQ_J2000[1] * eq[1]
+                + SATURN_POLE_EQ_J2000[2] * eq[2])
+                / n;
+            sin_beta.clamp(-1.0, 1.0).asin().to_degrees()
+        };
+        let to_obs = [obs[0] - sat[0], obs[1] - sat[1], obs[2] - sat[2]];
+        let to_sun = [sun[0] - sat[0], sun[1] - sat[1], sun[2] - sat[2]];
+        Ok((planetocentric_lat(to_obs).abs() + planetocentric_lat(to_sun).abs()) / 2.0)
+    }
+}
+
+/// Volumetric-mean body radii (km), same table as Python's
+/// BODY_RADIUS_KM.
+pub fn body_radius_km(body: Body) -> Option<f64> {
+    Some(match body {
+        Body::Sun => 695700.0,
+        Body::Moon => 1737.4,
+        Body::Mercury => 2439.4,
+        Body::Venus => 6051.8,
+        Body::Mars => 3389.5,
+        Body::Jupiter => 69911.0,
+        Body::Saturn => 58232.0,
+        Body::Rahu | Body::Ketu => return None,
+    })
+}
+
+fn general_precession_deg(jd: f64) -> f64 {
+    // Lieske general precession in longitude since J2000, degrees.
+    let t = (jd - J2000_JD) / 36525.0;
+    (5029.0966 * t + 1.11113 * t * t - 0.000185 * t.powi(3)) / 3600.0
+}
+
+fn ecliptic_of_date_dir_to_equatorial_j2000(vec: [f64; 3], jd: f64) -> [f64; 3] {
+    let psi = general_precession_deg(jd).to_radians();
+    let (x, y, z) = (vec[0], vec[1], vec[2]);
+    let x1 = psi.cos() * x + psi.sin() * y;
+    let y1 = -psi.sin() * x + psi.cos() * y;
+    let eps = EPS_J2000_DEG.to_radians();
+    [
+        x1,
+        eps.cos() * y1 - eps.sin() * z,
+        eps.sin() * y1 + eps.cos() * z,
+    ]
 }
 
 pub fn norm3(v: [f64; 3]) -> f64 {

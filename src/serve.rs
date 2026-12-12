@@ -28,6 +28,8 @@
 //!   {"op":"rise"|"set","body":...,"jd_start":...,"lon":...,"lat":...}
 //!     -> {"result":[jd,az_deg]}  (jd 0.0 if none within 3 days)
 //!   {"op":"ascendant","jd":...,"lat":...,"lon":...} -> {"result":lon_deg}
+//!   {"op":"phenomena","body":...,"jd":...,"topo":...}
+//!     -> {"result":[elongation_deg,diameter_deg,magnitude]}
 //!
 //! Errors: {"ok":false,"error":"..."} (process stays alive).
 //! ayanamsha: "chitra" (default) | "lahiri" | "ashvini" | "none"
@@ -196,6 +198,13 @@ fn handle_rise_set(eph: &Ephemeris, req: &Map<String, Value>, rising: bool) -> R
         req.get("alt").and_then(|v| v.as_f64()).unwrap_or(0.0),
     )?;
     Ok(json!({"ok": true, "result": [jd, az]}))
+}
+
+fn handle_phenomena(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
+    let jd = req_f64(req, "jd")?;
+    let body = req_body(req)?;
+    let (elong, diam, mag) = eph.phenomena(body, jd, parse_topo(req))?;
+    Ok(json!({"ok": true, "result": [elong, diam, mag]}))
 }
 
 fn handle_ascendant(req: &Map<String, Value>) -> Result<Value, String> {
@@ -457,9 +466,10 @@ pub fn handle_request(eph: &Ephemeris, line: &str) -> Value {
         "rise" => handle_rise_set(eph, req, true),
         "set" => handle_rise_set(eph, req, false),
         "ascendant" => handle_ascendant(req),
+        "phenomena" => handle_phenomena(eph, req),
         "ping" => return json!({"ok": true, "pong": true}),
         other => Err(format!(
-            "unknown op {other:?} (want daily|range|ecliptic|equatorial|altaz|rise|set|ascendant|ping)"
+            "unknown op {other:?} (want daily|range|ecliptic|equatorial|altaz|rise|set|ascendant|phenomena|ping)"
         )),
     };
     match result {

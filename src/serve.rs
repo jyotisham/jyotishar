@@ -501,6 +501,10 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
         .get("festivals_ecliptic_post_clear")
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
+    let want_nirnaya = req
+        .get("festivals_nirnaya")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
 
     // Two prior-padding days (as in Python's Panchaanga) + posterior
     // days so look-ahead assigners have d+1/d+2 (vishesha mahashivaratri,
@@ -509,7 +513,7 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
     let compute_start = festival::date_add_days(start, -2);
     let posterior_extra = if want_ecliptic || want_ecliptic_post {
         30
-    } else if want_rule_lookup || want_tithi {
+    } else if want_rule_lookup || want_tithi || want_nirnaya {
         2
     } else {
         1
@@ -565,7 +569,7 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
 
     let mut festivals_json = Map::new();
     let mut deleted_festivals_json: Vec<Value> = Vec::new();
-    if want_festivals || want_solar || want_rule_lookup || want_tithi || want_ecliptic || want_ecliptic_post {
+    if want_festivals || want_solar || want_rule_lookup || want_tithi || want_ecliptic || want_ecliptic_post || want_nirnaya {
         // rules_dir: a single directory, or a list of directories whose
         // rule names are unioned (Python passes its RulesRepos here).
         let dirs: Vec<String> = match req.get("rules_dir") {
@@ -586,6 +590,10 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
         // their original intervals).
         let mut seed_echo: Vec<(CivilDate, String, Option<f64>, Option<f64>)> = Vec::new();
         if let Some(seed) = req.get("seed_festivals").and_then(|v| v.as_object()) {
+            // Optional real intervals for seeded instances (nirnaya's
+            // eclipse-flaw check needs true interval starts, not the
+            // fabricated full-day seed intervals).
+            let seed_intervals = req.get("seed_intervals").and_then(|v| v.as_object());
             for (ds, ids) in seed {
                 let date = parse_date(ds)?;
                 let iv = dailies
@@ -597,6 +605,17 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                 if let Some(arr) = ids.as_array() {
                     for id in arr {
                         if let Some(id) = id.as_str() {
+                            let (s, e) = seed_intervals
+                                .and_then(|si| si.get(ds))
+                                .and_then(|m| m.get(id))
+                                .and_then(|v| v.as_array())
+                                .map(|a| {
+                                    (
+                                        a.first().and_then(|x| x.as_f64()),
+                                        a.get(1).and_then(|x| x.as_f64()),
+                                    )
+                                })
+                                .unwrap_or((s, e));
                             // Python's add_festival_instance cleans ids;
                             // mirror that for the echo comparison.
                             let cleaned = festival::clean_id(id);
@@ -666,6 +685,39 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                 (geo.lon, geo.lat, geo.tz_offset),
                 tropical_month_start,
             )?;
+        }
+        // Nirnaya assigner (after ecliptic, before tithi).
+        if want_nirnaya {
+            let pre_nirnaya_present = collection.present_pairs();
+            let julian_to_gregorian = req
+                .get("julian_handling")
+                .and_then(|v| v.as_str())
+                .map_or(true, |s| s != "as_gregorian");
+            let rules = load_rules_cached(&dirs, julian_to_gregorian)?;
+            festival::assign_nirnaya(
+                eph,
+                &dailies,
+                &dates,
+                2,
+                2 + days.len(),
+                &mut collection,
+                &rules,
+                ayanamsha,
+                pancha_jd_start,
+                pancha_jd_end,
+                (geo.lon, geo.lat),
+                &opts,
+            )?;
+            let after_pairs = collection.present_pairs();
+            let mut deleted: Vec<(CivilDate, String)> = pre_nirnaya_present
+                .difference(&after_pairs)
+                .filter(|(d, _)| *d >= start && *d <= end)
+                .cloned()
+                .collect();
+            deleted.sort();
+            for (d, id) in deleted {
+                deleted_festivals_json.push(json!([fmt_date(d), id]));
+            }
         }
         // Tithi assigner (after rule-lookup/ecliptic seeds, before
         // solar/vaara, as in Python's pipeline).

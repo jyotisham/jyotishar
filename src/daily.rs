@@ -13,7 +13,7 @@ use crate::ephemeris::{ascendant_longitude, Body, Ephemeris};
 use crate::time::{gregorian_to_jd, weekday_from_civil};
 use crate::zodiac::{
     graha_rashi, AngaSpan, AngaSpanFinder, AngaType, Ayanamsha, NakshatraDivision, KARANA,
-    NAKSHATRA, RASHI, TITHI, YOGA,
+    NAKSHATRA, RASHI, TITHI, TROPICAL_MONTH, YOGA,
 };
 
 pub const SOLAR_NAKSH: AngaType = AngaType {
@@ -85,7 +85,6 @@ pub struct DailyPanchaanga {
 }
 
 /// Lunar month assignment systems (port of temporal/month assigners).
-/// SolsticePostDark10 (kauṇḍinyāyana) is not yet ported.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LunarAssigner {
     AmaantaNewMoon,
@@ -101,11 +100,8 @@ impl LunarAssigner {
             LunarAssigner::AmaantaNewMoon => (30, 30),
             LunarAssigner::PurnimantaNewMoon => (15, 30),
             LunarAssigner::FullMoonSidereal => (15, 15),
-            LunarAssigner::SolsticePostDark10 => {
-                return Err(
-                    "SolsticePostDark10 (kauṇḍinyāyana) lunar assigner not yet ported".to_string()
-                )
-            }
+            // Handled by solstice_lunar_month_index(); params unused.
+            LunarAssigner::SolsticePostDark10 => (30, 30),
         })
     }
 }
@@ -556,10 +552,15 @@ impl DailyPanchaanga {
             eph,
             &sunrise_day_angas,
             jd_sunrise,
+            jd_sunset,
+            jd_previous_sunset,
+            jd_next_sunrise,
+            latitude,
+            longitude,
             tithi_at_sunrise,
             ayanamsha,
             lunar_assigner,
-            previous.map(|p| (p.lunar_month_index, p.sunrise_day_angas.tithis.clone())),
+            previous,
         )?;
         let lagna_data = compute_lagna_data(
             eph,
@@ -596,17 +597,37 @@ impl DailyPanchaanga {
 }
 
 /// Port of MultiLunarPhaseSolarMonthAdhikaAssigner._get_month + set_date
-/// shortcut logic.  `previous` is (previous lunar month index, previous
-/// day tithi spans) when available.
+/// shortcut logic (and, for SolsticePostDark10, of
+/// SolsticePostDark10AdhikaAssigner.set_date — see
+/// solstice_lunar_month_index).
+#[allow(clippy::too_many_arguments)]
 fn compute_lunar_month(
     eph: &Ephemeris,
     day_angas: &DayAngas,
     jd_sunrise: f64,
+    jd_sunset: f64,
+    jd_previous_sunset: f64,
+    jd_next_sunrise: f64,
+    latitude: f64,
+    longitude: f64,
     tithi_at_sunrise: i32,
     ayanamsha: Ayanamsha,
     assigner: LunarAssigner,
-    previous: Option<(f64, Vec<AngaSpan>)>,
+    previous: Option<&DailyPanchaanga>,
 ) -> Result<f64, String> {
+    if assigner == LunarAssigner::SolsticePostDark10 {
+        return solstice_lunar_month_index(
+            eph,
+            jd_sunrise,
+            jd_sunset,
+            jd_previous_sunset,
+            jd_next_sunrise,
+            latitude,
+            longitude,
+            previous,
+        );
+    }
+    let previous = previous.map(|p| (p.lunar_month_index, p.sunrise_day_angas.tithis.clone()));
     let (month_end_tithi, adhika_det_tithi) = assigner.params()?;
     let month_start_tithi = (month_end_tithi + 1) % 30;
     if let Some((prev_month, prev_tithis)) = &previous {
@@ -668,6 +689,139 @@ fn compute_lunar_month(
         month_id = (month_id + 0.5) % 12.0;
     }
     Ok(month_id)
+}
+
+/// Anga.__add__ for 12-anga types with float offsets (angas.py):
+/// offset < 1: (index + offset) % 12; else (index - 1 + offset) % 12 + 1.
+fn anga_add_f64(index: f64, offset: f64) -> f64 {
+    if offset < 1.0 {
+        (index + offset).rem_euclid(12.0)
+    } else {
+        (index - 1.0 + offset).rem_euclid(12.0) + 1.0
+    }
+}
+
+fn is_tithi_post_dark10(eph: &Ephemeris, jd: f64) -> Result<bool, String> {
+    // tithi.get_tithi(jd).index > 24 (Kṛṣṇa-daśamī or later).
+    let tithi = NakshatraDivision::new(jd, Ayanamsha::AshviniStarting0).get_anga(eph, TITHI)?;
+    Ok(tithi > 24)
+}
+
+/// Port of zodiac.get_previous_solstice_month_span: the span of the
+/// most recent tropical month 4 (summer solstice, lon 90°) or 10
+/// (winter solstice, lon 270°) at/before `jd`, chosen by the tropical
+/// month containing jd.
+fn previous_solstice_span(eph: &Ephemeris, jd: f64) -> Result<AngaSpan, String> {
+    let tropical_month =
+        NakshatraDivision::new(jd, Ayanamsha::AshviniStarting0).get_anga(eph, TROPICAL_MONTH)?;
+    let target = if (4..10).contains(&tropical_month) { 4 } else { 10 };
+    let months_past = (tropical_month - target).rem_euclid(12) as f64;
+    let finder = AngaSpanFinder::new(Ayanamsha::AshviniStarting0, TROPICAL_MONTH);
+    let span = finder
+        .find(
+            eph,
+            jd - (months_past * 31.0 + 35.0),
+            jd - months_past * 31.0 + 35.0,
+            target,
+        )?
+        .ok_or("previous solstice span not found")?;
+    if span.jd_start.is_none() {
+        return Err("previous solstice span has no start".to_string());
+    }
+    Ok(span)
+}
+
+/// Port of _get_previous_post_dark_10_tropical_solar_month_span
+/// (recursive in Python; loop here): the first solstice of the most
+/// recent run of consecutive post-dark-10 solstices, searching back
+/// from `jd`.
+fn previous_post_dark10_span(eph: &Ephemeris, jd: f64) -> Result<AngaSpan, String> {
+    let mut jd_cur = jd;
+    for _ in 0..200 {
+        let s = previous_solstice_span(eph, jd_cur)?;
+        let s_start = s.jd_start.unwrap();
+        let p = previous_solstice_span(eph, s_start - 1.0)?;
+        let p_start = p.jd_start.unwrap();
+        if is_tithi_post_dark10(eph, s_start)? && !is_tithi_post_dark10(eph, p_start)? {
+            return Ok(s);
+        }
+        jd_cur = p_start + 15.0;
+    }
+    Err("post-dark-10 solstice search did not converge".to_string())
+}
+
+/// Port of SolsticePostDark10AdhikaAssigner._get_month(jd).
+fn solstice_get_month(eph: &Ephemeris, jd: f64) -> Result<f64, String> {
+    let tithi_finder = AngaSpanFinder::new(Ayanamsha::AshviniStarting0, TITHI);
+    let next30 = tithi_finder
+        .get_spans_in_period(eph, jd, jd + 35.0, 30)?
+        .into_iter()
+        .next()
+        .ok_or("no tithi-30 span found")?;
+    let next30_end = next30.jd_end.ok_or("tithi-30 span has no end")?;
+    let anchor = previous_post_dark10_span(eph, next30_end)?;
+    let anchor_start = anchor.jd_start.unwrap();
+    let prev_month = anga_add_f64(anchor.index as f64, 0.5);
+    if anchor_start >= jd {
+        return Ok(prev_month);
+    }
+    // _month_from_previous_jd_month_provisional with an adhika prev month.
+    let n = tithi_finder
+        .get_spans_in_period(eph, anchor_start, jd, 1)?
+        .len() as f64;
+    let operand = (n - 0.5).max(0.0);
+    Ok(anga_add_f64(prev_month, operand))
+}
+
+/// Port of SolsticePostDark10AdhikaAssigner.set_date, returning only
+/// the lunar month index.  The kauṇḍinyāyana day number is computed
+/// locally; only its ==1 test matters here (the other branches yield
+/// 2, 29 or 30, or prev+1 >= 2), so `lunar_tithi_index` keeps its
+/// tithi-at-sunrise meaning (spec option A).
+#[allow(clippy::too_many_arguments)]
+fn solstice_lunar_month_index(
+    eph: &Ephemeris,
+    jd_sunrise: f64,
+    jd_sunset: f64,
+    jd_previous_sunset: f64,
+    jd_next_sunrise: f64,
+    latitude: f64,
+    longitude: f64,
+    previous: Option<&DailyPanchaanga>,
+) -> Result<f64, String> {
+    let jd_noon = 0.5 * (jd_sunrise + jd_sunset);
+    let noon_tithi =
+        NakshatraDivision::new(jd_noon, Ayanamsha::AshviniStarting0).get_anga(eph, TITHI)?;
+    let day_is_one = if noon_tithi == 1 || noon_tithi == 2 {
+        // get_jd_prev_day_noon, incl. its literal fallback (previous
+        // sunset to next-rise after jd_next_sunrise-1.2).
+        let jd_prev_day_noon = match previous {
+            Some(p) => 0.5 * (p.jd_sunrise + p.jd_sunset),
+            None => {
+                let rise = eph
+                    .find_rise(Body::Sun, jd_next_sunrise - 1.2, longitude, latitude, 0.0)?
+                    .0;
+                if rise == 0.0 {
+                    return Err("no sunrise found for prev-day-noon fallback".to_string());
+                }
+                0.5 * (jd_previous_sunset + rise)
+            }
+        };
+        let finder = AngaSpanFinder::new(Ayanamsha::AshviniStarting0, TITHI);
+        match finder.find(eph, jd_prev_day_noon, jd_noon, 1)? {
+            Some(span) => span.jd_start.map_or(false, |s| s > jd_prev_day_noon),
+            None => false,
+        }
+    } else {
+        false
+    };
+    if day_is_one {
+        solstice_get_month(eph, jd_noon + 2.0)
+    } else if let Some(p) = previous {
+        Ok(p.lunar_month_index)
+    } else {
+        solstice_get_month(eph, jd_noon)
+    }
 }
 
 fn bisect_sign_change<F: Fn(f64) -> Result<f64, String>>(

@@ -75,6 +75,14 @@ pub const YOGA_PADA: AngaType = AngaType {
     mean_period_days: 29.541 / 4.0,
 };
 
+/// Tropical month (sun's tropical rāśi), Ashvini-0 based in the
+/// solstice (kauṇḍinyāyana) lunar assigner.
+pub const TROPICAL_MONTH: AngaType = AngaType {
+    num_angas: 12,
+    body_weights: &[(Body::Sun, 1.0)],
+    mean_period_days: 365.242,
+};
+
 pub fn graha_rashi(body: Body) -> AngaType {
     let mean_period_days = match body {
         Body::Sun => 365.242,

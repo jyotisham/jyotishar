@@ -551,3 +551,365 @@ pub fn equatorial_ra_dec_from_ecliptic_lon_lat(
 fn _unused(_c: f64) {
     let _ = C_KM_S;
 }
+
+/// retflag values (Swiss Ephemeris tret conventions), as in Python.
+pub const ECL_TOTAL: i32 = 4;
+pub const ECL_ANNULAR: i32 = 8;
+pub const ECL_PARTIAL: i32 = 16;
+pub const ECL_ANNULAR_TOTAL: i32 = 32;
+pub const ECL_PENUMBRAL: i32 = 64;
+pub const EARTH_RADIUS_KM: f64 = 6378.137; // WGS84 equatorial radius
+
+#[derive(Debug, Clone, Copy)]
+pub struct EclipseInfo {
+    pub greatest_jd: f64,
+    pub first_contact_jd: f64,
+    pub second_contact_jd: f64,
+    pub third_contact_jd: f64,
+    pub fourth_contact_jd: f64,
+    pub penumbral_start_jd: f64,
+    pub penumbral_end_jd: f64,
+    pub magnitude: f64,
+    pub retflag: i32,
+    pub eclipse_type: &'static str,
+}
+
+fn angular_separation_deg(c1: [f64; 3], c2: [f64; 3]) -> f64 {
+    let n1 = norm3(c1);
+    let n2 = norm3(c2);
+    let cosang = (c1[0] * c2[0] + c1[1] * c2[1] + c1[2] * c2[2]) / (n1 * n2);
+    cosang.clamp(-1.0, 1.0).acos().to_degrees()
+}
+
+fn angular_radius_deg(radius_km: f64, distance_km: f64) -> f64 {
+    (radius_km / distance_km).asin().to_degrees()
+}
+
+/// Bisection root of f on [lo,hi] given f(lo)*f(hi) < 0 (100 iterations,
+/// tighter than the 1e-10 day tolerance Python's brentq calls use).
+fn bisect_root<F: Fn(f64) -> f64>(f: &F, mut lo: f64, mut hi: f64) -> f64 {
+    let mut flo = f(lo);
+    for _ in 0..100 {
+        if hi - lo < 1e-10 {
+            break;
+        }
+        let mid = 0.5 * (lo + hi);
+        let fm = f(mid);
+        if fm == 0.0 {
+            return mid;
+        }
+        if (flo < 0.0) == (fm < 0.0) {
+            lo = mid;
+            flo = fm;
+        } else {
+            hi = mid;
+        }
+    }
+    0.5 * (lo + hi)
+}
+
+/// Golden-section minimisation of func over [jd_lo, jd_hi], in offset
+/// space exactly like Python's _minimize_over_window.
+fn minimize_over_window<F: Fn(f64) -> f64>(func: &F, jd_lo: f64, jd_hi: f64) -> (f64, f64) {
+    let width = jd_hi - jd_lo;
+    let gr = (5.0f64.sqrt() - 1.0) / 2.0;
+    let (mut a, mut b) = (0.0f64, width);
+    let (mut c, mut d) = (b - gr * (b - a), a + gr * (b - a));
+    let mut fc = func(jd_lo + c);
+    let mut fd = func(jd_lo + d);
+    for _ in 0..200 {
+        if b - a < 1e-9 {
+            break;
+        }
+        if fc < fd {
+            b = d;
+            d = c;
+            fd = fc;
+            c = b - gr * (b - a);
+            fc = func(jd_lo + c);
+        } else {
+            a = c;
+            c = d;
+            fc = fd;
+            d = a + gr * (b - a);
+            fd = func(jd_lo + d);
+        }
+    }
+    let tau = 0.5 * (a + b);
+    (jd_lo + tau, func(jd_lo + tau))
+}
+
+/// Port of Python's _solve_contacts: sep(t)=level crossings on both
+/// sides of jd_center within half_width_days; 0.0 for a side with none.
+fn solve_contacts<F: Fn(f64) -> f64>(
+    sep_func: &F,
+    jd_center: f64,
+    level: f64,
+    half_width_days: f64,
+) -> (f64, f64) {
+    let mut results = [0.0f64; 2];
+    for (i, (lo, hi)) in [
+        (jd_center - half_width_days, jd_center),
+        (jd_center, jd_center + half_width_days),
+    ]
+    .iter()
+    .enumerate()
+    {
+        let flo = sep_func(*lo) - level;
+        let fhi = sep_func(*hi) - level;
+        results[i] = if flo == 0.0 {
+            *lo
+        } else if flo * fhi < 0.0 {
+            bisect_root(&|x| sep_func(x) - level, *lo, *hi)
+        } else {
+            0.0
+        };
+    }
+    (results[0], results[1])
+}
+
+impl Ephemeris {
+    /// First jd >= jd_start where (moon_lon - sun_lon) == target
+    /// (mod 360), scanning in 0.25-day steps (port of Python's
+    /// _find_conjunction).  None if not found within search_days.
+    fn find_conjunction(
+        &self,
+        jd_start: f64,
+        target_diff_deg: f64,
+        search_days: f64,
+    ) -> Result<Option<f64>, String> {
+        let diff = |jd: f64| -> Result<f64, String> {
+            let sun_lon = self.ecliptic_lon_lat_dist(Body::Sun, jd, None)?.0;
+            let moon_lon = self.ecliptic_lon_lat_dist(Body::Moon, jd, None)?.0;
+            Ok(crate::time::degnorm(moon_lon - sun_lon - target_diff_deg + 180.0) - 180.0)
+        };
+        let step = 0.25;
+        let mut jd_prev = jd_start;
+        let mut d_prev = diff(jd_prev)?;
+        let mut jd = jd_prev;
+        while jd < jd_start + search_days {
+            let jd_next = jd + step;
+            let d_next = diff(jd_next)?;
+            if d_prev == 0.0 {
+                return Ok(Some(jd_prev));
+            }
+            if d_prev * d_next < 0.0 && (d_next - d_prev).abs() < 180.0 {
+                let root = bisect_root(&|x| diff(x).unwrap_or(f64::NAN), jd, jd_next);
+                if root.is_finite() {
+                    return Ok(Some(root));
+                }
+            }
+            jd_prev = jd_next;
+            d_prev = d_next;
+            jd = jd_next;
+        }
+        Ok(None)
+    }
+
+    /// Next solar eclipse visible from (lon, lat) at/after jd_start.
+    /// Port of Python's next_solar_eclipse (same screens, windows and
+    /// contact conventions).
+    #[allow(unused_assignments)]
+    pub fn next_solar_eclipse(
+        &self,
+        jd_start: f64,
+        longitude_deg: f64,
+        latitude_deg: f64,
+        altitude_m: f64,
+        max_search_days: f64,
+    ) -> Result<Option<EclipseInfo>, String> {
+        let topo = Some((longitude_deg, latitude_deg, altitude_m));
+        let mut jd = jd_start;
+        let deadline = jd + max_search_days;
+        while jd <= deadline {
+            let Some(jd_conj) = self.find_conjunction(jd, 0.0, 40.0)? else {
+                break;
+            };
+            jd = jd_conj;
+            let (_mlon, mlat, _mdist) = self.ecliptic_lon_lat_dist(Body::Moon, jd_conj, None)?;
+            if mlat.abs() > 1.8 {
+                jd = jd_conj + 20.0;
+                continue;
+            }
+            let sep_and_radii = |t: f64| -> Result<(f64, f64, f64), String> {
+                let sun_cart = self.ecliptic_cartesian(Body::Sun, t, topo)?;
+                let moon_cart = self.ecliptic_cartesian(Body::Moon, t, topo)?;
+                let sep = angular_separation_deg(sun_cart, moon_cart);
+                let r_sun = angular_radius_deg(body_radius_km(Body::Sun).unwrap(), norm3(sun_cart));
+                let r_moon =
+                    angular_radius_deg(body_radius_km(Body::Moon).unwrap(), norm3(moon_cart));
+                Ok((sep, r_sun, r_moon))
+            };
+            let sep_func = |t: f64| sep_and_radii(t).map(|v| v.0).unwrap_or(f64::NAN);
+            let (t_min, sep_min) =
+                minimize_over_window(&sep_func, jd_conj - 0.7, jd_conj + 0.7);
+            let (_s, r_sun, r_moon) = sep_and_radii(t_min)?;
+            if !(sep_min < r_sun + r_moon) {
+                jd = jd_conj + 20.0;
+                continue;
+            }
+            let (t1, t4) = solve_contacts(&sep_func, t_min, r_sun + r_moon, 0.35);
+            if t1 == 0.0 || t4 == 0.0 {
+                jd = jd_conj + 20.0;
+                continue;
+            }
+            let vis = [t1, t_min, t4].iter().any(|&t| {
+                self.altitude_azimuth(Body::Sun, t, longitude_deg, latitude_deg, altitude_m)
+                    .map(|(a, _)| a > 0.0)
+                    .unwrap_or(false)
+            });
+            if !vis {
+                jd = jd_conj + 20.0;
+                continue;
+            }
+            let internal_half = (r_moon - r_sun).abs();
+            let (mut t2, mut t3) = (0.0f64, 0.0f64);
+            let (mut retflag, mut eclipse_type) = (ECL_PARTIAL, "partial");
+            if sep_min < internal_half {
+                let (a, b) = solve_contacts(&sep_func, t_min, internal_half, 0.2);
+                t2 = a;
+                t3 = b;
+                if r_moon >= r_sun {
+                    retflag = ECL_TOTAL;
+                    eclipse_type = "total";
+                } else {
+                    retflag = ECL_ANNULAR;
+                    eclipse_type = "annular";
+                }
+            }
+            let magnitude = (r_sun + r_moon - sep_min) / (2.0 * r_sun);
+            return Ok(Some(EclipseInfo {
+                greatest_jd: t_min,
+                first_contact_jd: t1,
+                second_contact_jd: t2,
+                third_contact_jd: t3,
+                fourth_contact_jd: t4,
+                penumbral_start_jd: t1,
+                penumbral_end_jd: t4,
+                magnitude,
+                retflag,
+                eclipse_type,
+            }));
+        }
+        Ok(None)
+    }
+
+    fn shadow_radii_km(&self, jd: f64, moon_topo_dist_km: f64) -> Result<(f64, f64), String> {
+        let sun_cart = self.ecliptic_cartesian(Body::Sun, jd, None)?;
+        let d_es = norm3(sun_cart);
+        let r_e = EARTH_RADIUS_KM;
+        let r_s = body_radius_km(Body::Sun).unwrap();
+        let s = moon_topo_dist_km;
+        Ok((
+            (r_e - s * (r_s - r_e) / d_es) * 1.01395,
+            (r_e + s * (r_s + r_e) / d_es) * 1.00810,
+        ))
+    }
+
+    /// Next lunar eclipse visible from (lon, lat) at/after jd_start.
+    /// Port of Python's next_lunar_eclipse.
+    #[allow(unused_assignments)]
+    pub fn next_lunar_eclipse(
+        &self,
+        jd_start: f64,
+        longitude_deg: f64,
+        latitude_deg: f64,
+        altitude_m: f64,
+        max_search_days: f64,
+    ) -> Result<Option<EclipseInfo>, String> {
+        let mut jd = jd_start;
+        let deadline = jd + max_search_days;
+        while jd <= deadline {
+            let Some(jd_conj) = self.find_conjunction(jd, 180.0, 40.0)? else {
+                break;
+            };
+            jd = jd_conj;
+            let (_mlon, mlat, _mdist) = self.ecliptic_lon_lat_dist(Body::Moon, jd_conj, None)?;
+            if mlat.abs() > 1.8 {
+                jd = jd_conj + 20.0;
+                continue;
+            }
+            // (d_perp km, umbra km, penumbra km, moon radius km, moon dist km)
+            let shadow_sep = |t: f64| -> Result<(f64, f64, f64, f64, f64), String> {
+                let moon_cart = self.ecliptic_cartesian(Body::Moon, t, None)?;
+                let sun_cart = self.ecliptic_cartesian(Body::Sun, t, None)?;
+                let ns = norm3(sun_cart);
+                let axis = [-sun_cart[0] / ns, -sun_cart[1] / ns, -sun_cart[2] / ns];
+                let along = moon_cart[0] * axis[0] + moon_cart[1] * axis[1] + moon_cart[2] * axis[2];
+                let perp2 = (moon_cart[0] * moon_cart[0]
+                    + moon_cart[1] * moon_cart[1]
+                    + moon_cart[2] * moon_cart[2])
+                    - along * along;
+                let d_perp = perp2.max(0.0).sqrt();
+                let d_moon = norm3(moon_cart);
+                let (r_umbra, r_pen) = self.shadow_radii_km(t, d_moon)?;
+                Ok((
+                    d_perp,
+                    r_umbra,
+                    r_pen,
+                    body_radius_km(Body::Moon).unwrap(),
+                    d_moon,
+                ))
+            };
+            let d_perp_func = |t: f64| shadow_sep(t).map(|v| v.0).unwrap_or(f64::NAN);
+            let (t_min, d_min) =
+                minimize_over_window(&d_perp_func, jd_conj - 0.7, jd_conj + 0.7);
+            let (_d, r_umbra, r_pen, r_moon, _dm) = shadow_sep(t_min)?;
+            if !(d_min < r_pen + r_moon) {
+                jd = jd_conj + 20.0;
+                continue;
+            }
+            let (p1, p4) = solve_contacts(&d_perp_func, t_min, r_pen + r_moon, 0.45);
+            if p1 == 0.0 || p4 == 0.0 {
+                jd = jd_conj + 20.0;
+                continue;
+            }
+            let vis = (0..13).any(|i| {
+                let t = p1 + (p4 - p1) * (i as f64) / 12.0;
+                self.altitude_azimuth(Body::Moon, t, longitude_deg, latitude_deg, altitude_m)
+                    .map(|(a, _)| a > 0.0)
+                    .unwrap_or(false)
+            });
+            if !vis {
+                jd = jd_conj + 20.0;
+                continue;
+            }
+            let (mut u1, mut u4) = (0.0f64, 0.0f64);
+            let (mut retflag, mut eclipse_type) = (ECL_PENUMBRAL, "penumbral");
+            let mut magnitude = 0.0f64;
+            if d_min < r_umbra + r_moon {
+                let (a, b) = solve_contacts(&d_perp_func, t_min, r_umbra + r_moon, 0.35);
+                u1 = a;
+                u4 = b;
+                magnitude = (r_umbra + r_moon - d_min) / (2.0 * r_moon);
+                if d_min < r_umbra - r_moon {
+                    retflag = ECL_TOTAL;
+                    eclipse_type = "total";
+                } else {
+                    retflag = ECL_PARTIAL;
+                    eclipse_type = "partial";
+                }
+                if u1 == 0.0 || u4 == 0.0 {
+                    u1 = 0.0;
+                    u4 = 0.0;
+                    retflag = ECL_PENUMBRAL;
+                    eclipse_type = "penumbral";
+                    magnitude = 0.0;
+                }
+            }
+            return Ok(Some(EclipseInfo {
+                greatest_jd: t_min,
+                first_contact_jd: u1,
+                second_contact_jd: 0.0,
+                third_contact_jd: 0.0,
+                fourth_contact_jd: u4,
+                penumbral_start_jd: p1,
+                penumbral_end_jd: p4,
+                magnitude,
+                retflag,
+                eclipse_type,
+            }));
+        }
+        Ok(None)
+    }
+}

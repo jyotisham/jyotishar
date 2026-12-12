@@ -30,6 +30,9 @@
 //!   {"op":"ascendant","jd":...,"lat":...,"lon":...} -> {"result":lon_deg}
 //!   {"op":"phenomena","body":...,"jd":...,"topo":...}
 //!     -> {"result":[elongation_deg,diameter_deg,magnitude]}
+//!   {"op":"solar_eclipse"|"lunar_eclipse","jd_start":...,"lon":...,
+//!    "lat":...,"alt":0,"max_search_days":1830}
+//!     -> {"result":{...EclipseInfo fields...}|null}
 //!
 //! Errors: {"ok":false,"error":"..."} (process stays alive).
 //! ayanamsha: "chitra" (default) | "lahiri" | "ashvini" | "none"
@@ -205,6 +208,38 @@ fn handle_phenomena(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, 
     let body = req_body(req)?;
     let (elong, diam, mag) = eph.phenomena(body, jd, parse_topo(req))?;
     Ok(json!({"ok": true, "result": [elong, diam, mag]}))
+}
+
+fn eclipse_json(info: &crate::ephemeris::EclipseInfo) -> Value {
+    json!({
+        "greatest_jd": info.greatest_jd,
+        "first_contact_jd": info.first_contact_jd,
+        "second_contact_jd": info.second_contact_jd,
+        "third_contact_jd": info.third_contact_jd,
+        "fourth_contact_jd": info.fourth_contact_jd,
+        "penumbral_start_jd": info.penumbral_start_jd,
+        "penumbral_end_jd": info.penumbral_end_jd,
+        "magnitude": info.magnitude,
+        "retflag": info.retflag,
+        "eclipse_type": info.eclipse_type,
+    })
+}
+
+fn handle_eclipse(eph: &Ephemeris, req: &Map<String, Value>, solar: bool) -> Result<Value, String> {
+    let jd_start = req_f64(req, "jd_start")?;
+    let lon = req_f64(req, "lon")?;
+    let lat = req_f64(req, "lat")?;
+    let alt = req.get("alt").and_then(|v| v.as_f64()).unwrap_or(0.0);
+    let max_days = req
+        .get("max_search_days")
+        .and_then(|v| v.as_f64())
+        .unwrap_or(5.0 * 366.0);
+    let info = if solar {
+        eph.next_solar_eclipse(jd_start, lon, lat, alt, max_days)?
+    } else {
+        eph.next_lunar_eclipse(jd_start, lon, lat, alt, max_days)?
+    };
+    Ok(json!({"ok": true, "result": info.as_ref().map(eclipse_json)}))
 }
 
 fn handle_ascendant(req: &Map<String, Value>) -> Result<Value, String> {
@@ -467,9 +502,11 @@ pub fn handle_request(eph: &Ephemeris, line: &str) -> Value {
         "set" => handle_rise_set(eph, req, false),
         "ascendant" => handle_ascendant(req),
         "phenomena" => handle_phenomena(eph, req),
+        "solar_eclipse" => handle_eclipse(eph, req, true),
+        "lunar_eclipse" => handle_eclipse(eph, req, false),
         "ping" => return json!({"ok": true, "pong": true}),
         other => Err(format!(
-            "unknown op {other:?} (want daily|range|ecliptic|equatorial|altaz|rise|set|ascendant|phenomena|ping)"
+            "unknown op {other:?} (want daily|range|ecliptic|equatorial|altaz|rise|set|ascendant|phenomena|solar_eclipse|lunar_eclipse|ping)"
         )),
     };
     match result {

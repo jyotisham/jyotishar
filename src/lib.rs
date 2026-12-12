@@ -10,7 +10,10 @@
 //! (remaining festival assigners, writers, WASM/mobile).
 
 pub mod daily;
+pub mod day_details;
+pub mod desc;
 pub mod festival;
+pub mod ics;
 pub mod names_dev;
 pub mod serve;
 pub mod table;

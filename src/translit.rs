@@ -84,6 +84,12 @@ pub fn deva_to_iso(s: &str) -> String {
     transliterate(s, Scheme::Devanagari, Scheme::Iso15919)
 }
 
+/// Devanagari -> HK-Dravidian (for deriving the HK name forms the
+/// dynamic description builders substitute into templates).
+pub fn deva_to_hkd(s: &str) -> String {
+    transliterate(s, Scheme::Devanagari, Scheme::HarvardKyotoDravidian)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

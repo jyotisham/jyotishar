@@ -1877,6 +1877,7 @@ pub struct Timing {
     pub angas: Option<Vec<AngaSpec>>,
     pub nirnaya: Option<String>,
     pub nirnaya_options: Option<toml::Value>,
+    pub julian_handling: Option<String>,
 }
 
 impl Timing {
@@ -1912,6 +1913,97 @@ pub struct Rule {
     /// `[names]` lang -> [roman/devanagari name strings] as in the
     /// rule file (None when the file has no names table).
     pub names: Option<std::collections::BTreeMap<String, Vec<String>>>,
+    /// Description texts by language (frontmatter `[description]`
+    /// overridden/extended by `## Description (lang)` body sections).
+    pub description: std::collections::BTreeMap<String, String>,
+    pub shlokas: Option<String>,
+    pub references_primary: Option<Vec<String>>,
+    pub references_secondary: Option<Vec<String>>,
+    pub tags: Vec<String>,
+    pub image: Option<String>,
+    /// Path relative to the repo (rules) root, '/' separators.
+    pub path_rel: String,
+    /// Repo name (rules-dir basename) for URL construction.
+    pub repo_name: String,
+    /// Julian-handling applied at load ("converted to Gregorian" etc.).
+    pub julian_handling: Option<String>,
+}
+
+pub fn shift_heading_levels(content: &str, delta: i32) -> String {
+    let mut out = String::with_capacity(content.len());
+    let mut in_fence = false;
+    for line in content.split_inclusive('\n') {
+        let trimmed = line.trim_start();
+        if trimmed.starts_with("```") {
+            in_fence = !in_fence;
+            out.push_str(line);
+            continue;
+        }
+        if !in_fence && trimmed.starts_with('#') {
+            let level = trimmed.chars().take_while(|c| *c == '#').count();
+            let rest = &trimmed[level..];
+            if rest.starts_with(' ') || rest.is_empty() {
+                let new_level = (level as i32 + delta).clamp(1, 6);
+                out.push_str(&"#".repeat(new_level as usize));
+                out.push_str(rest);
+                continue;
+            }
+        }
+        out.push_str(line);
+    }
+    out
+}
+
+fn unmarkdownify_linebreaks(text: &str) -> String {
+    text.replace("\r\n", "\n")
+        .trim()
+        .split('\n')
+        .map(|l| l.trim_end())
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+fn parse_bullet_list(text: &str) -> Vec<String> {
+    let mut items: Vec<String> = Vec::new();
+    for line in text.replace("\r\n", "\n").split('\n') {
+        let stripped = line.trim();
+        if stripped.is_empty() {
+            continue;
+        }
+        let is_bullet = (stripped.starts_with("- ") || stripped.starts_with("* "))
+            && stripped.len() > 2;
+        if is_bullet {
+            items.push(stripped[2..].trim().to_string());
+        } else if let Some(last) = items.last_mut() {
+            last.push('\n');
+            last.push_str(stripped);
+        } else {
+            items.push(stripped.to_string());
+        }
+    }
+    items
+}
+
+/// Parse `## Section` body sections from a festival .md body (after
+/// frontmatter), returning (title, body) pairs in order.
+fn split_h2_sections(body: &str) -> Vec<(String, String)> {
+    let mut sections: Vec<(String, String)> = Vec::new();
+    let mut current: Option<(String, String)> = None;
+    for line in body.split_inclusive('\n') {
+        let t = line.trim_end_matches(['\n', '\r']);
+        if t.starts_with("## ") && !t.starts_with("###") {
+            if let Some((title, text)) = current.take() {
+                sections.push((title, text));
+            }
+            current = Some((t[3..].trim().trim_end_matches('#').trim().to_string(), String::new()));
+        } else if let Some((_, text)) = current.as_mut() {
+            text.push_str(line);
+        }
+    }
+    if let Some((title, text)) = current {
+        sections.push((title, text));
+    }
+    sections
 }
 
 /// `vaara` name/index resolution (rules.VAARA_NAME_TO_INDEX), 1=Sunday.
@@ -2022,6 +2114,7 @@ fn parse_timing(v: &toml::Value) -> Option<Timing> {
         angas,
         nirnaya: toml_str(t, "nirnaya"),
         nirnaya_options: t.get("nirnaya_options").cloned(),
+        julian_handling: toml_str(t, "julian_handling"),
     })
 }
 
@@ -2039,7 +2132,14 @@ fn collect_files(dir: &Path, ext: &str, out: &mut Vec<std::path::PathBuf>) {
     }
 }
 
-fn parse_event_value(v: &toml::Value, julian_to_gregorian: bool) -> Option<Rule> {
+#[allow(clippy::too_many_arguments)]
+fn parse_event_value(
+    v: &toml::Value,
+    julian_to_gregorian: bool,
+    body: Option<&str>,
+    path_rel: &str,
+    repo_name: &str,
+) -> Option<Rule> {
     let t = v.as_table()?;
     if t.get("jsonClass").and_then(|x| x.as_str()) != Some("HinduCalendarEvent") {
         return None;
@@ -2060,22 +2160,154 @@ fn parse_event_value(v: &toml::Value, julian_to_gregorian: bool) -> Option<Rule>
         out
     });
     let mut timing = t.get("timing").and_then(parse_timing);
-    if julian_to_gregorian {
-        if let Some(tm) = timing.as_mut() {
-            if tm.month_type.as_deref() == Some("julian") {
-                if let (Some(y), Some(m), Some(d)) =
-                    (tm.year_start, tm.month_number.as_ref().and_then(|m| m.single()), tm.anga_number)
-                {
-                    let (gy, gm, gd) = julian_calendar_to_gregorian(y, m, d);
-                    let _ = gy;
+    let mut julian_handling_applied: Option<String> = None;
+    if let Some(tm) = timing.as_mut() {
+        if tm.month_type.as_deref() == Some("julian") {
+            julian_handling_applied = Some(
+                if julian_to_gregorian {
+                    "converted to Gregorian"
+                } else {
+                    "treated as Gregorian"
+                }
+                .to_string(),
+            );
+            if julian_to_gregorian {
+                if let (Some(y), Some(m), Some(d)) = (
+                    tm.year_start,
+                    tm.month_number.as_ref().and_then(|mm| mm.single()),
+                    tm.anga_number,
+                ) {
+                    let (_gy, gm, gd) = julian_calendar_to_gregorian(y, m, d);
                     tm.month_number = Some(IntOrList::Single(gm));
                     tm.anga_number = Some(gd);
                     tm.month_type = Some("gregorian".to_string());
                 }
+            } else {
+                tm.month_type = Some("gregorian".to_string());
+            }
+            tm.julian_handling = julian_handling_applied.clone();
+        }
+    }
+    // Content fields (frontmatter first, body sections override).
+    let mut description: std::collections::BTreeMap<String, String> = Default::default();
+    if let Some(dt) = t.get("description").and_then(|x| x.as_table()) {
+        for (lang, val) in dt {
+            if let Some(s) = val.as_str() {
+                description.insert(lang.clone(), s.to_string());
             }
         }
     }
-    Some(Rule { id, timing, names })
+    let mut shlokas = toml_str(t, "shlokas");
+    let mut references_primary = t
+        .get("references_primary")
+        .and_then(|x| x.as_array())
+        .map(|a| {
+            a.iter()
+                .filter_map(|x| x.as_str().map(|s| s.to_string()))
+                .collect::<Vec<_>>()
+        });
+    let mut references_secondary = t
+        .get("references_secondary")
+        .and_then(|x| x.as_array())
+        .map(|a| {
+            a.iter()
+                .filter_map(|x| x.as_str().map(|s| s.to_string()))
+                .collect::<Vec<_>>()
+        });
+    let tags = t
+        .get("tags")
+        .and_then(|x| x.as_array())
+        .map(|a| {
+            a.iter()
+                .filter_map(|x| x.as_str().map(|s| s.to_string()))
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
+    let image = toml_str(t, "image");
+    if let Some(body_text) = body {
+        for (heading, section_body) in split_h2_sections(body_text) {
+            let lower = heading.to_lowercase();
+            if lower == "timing" || lower == "comments" {
+                continue;
+            }
+            if lower.starts_with("description") {
+                // Heading like "Description (en)".
+                if let Some(open) = heading.find('(') {
+                    if let Some(close) = heading.find(')') {
+                        if close > open + 1 {
+                            let lang = heading[open + 1..close].trim().to_string();
+                            let unfolded = shift_heading_levels(section_body.trim(), -1);
+                            let unfolded = unfolded.trim();
+                            if !unfolded.is_empty() {
+                                description.insert(lang, unfolded.to_string());
+                            }
+                        }
+                    }
+                }
+                continue;
+            }
+            if lower == "shlokas" {
+                let parsed = unmarkdownify_linebreaks(&section_body);
+                if !parsed.is_empty() {
+                    shlokas = Some(parsed);
+                }
+                continue;
+            }
+            if lower == "references" {
+                // Subsections ### Primary / ### Secondary.
+                let mut subs: Vec<(String, String)> = Vec::new();
+                let mut cur: Option<(String, String)> = None;
+                let mut has_subs = false;
+                for line in section_body.split_inclusive('\n') {
+                    let lt = line.trim_end_matches(['\n', '\r']);
+                    if lt.starts_with("### ") {
+                        has_subs = true;
+                        if let Some((t2, b2)) = cur.take() {
+                            subs.push((t2, b2));
+                        }
+                        cur = Some((lt[4..].trim().to_string(), String::new()));
+                    } else if let Some((_, text)) = cur.as_mut() {
+                        text.push_str(line);
+                    }
+                }
+                if let Some((t2, b2)) = cur.take() {
+                    subs.push((t2, b2));
+                }
+                if has_subs {
+                    for (title, sub_body) in subs {
+                        let items = parse_bullet_list(&sub_body);
+                        if items.is_empty() {
+                            continue;
+                        }
+                        match title.to_lowercase().as_str() {
+                            "primary" => references_primary = Some(items),
+                            "secondary" => references_secondary = Some(items),
+                            _ => {}
+                        }
+                    }
+                } else {
+                    let items = parse_bullet_list(&section_body);
+                    if !items.is_empty() {
+                        references_primary = Some(items);
+                    }
+                }
+            }
+        }
+    }
+    Some(Rule {
+        id,
+        timing,
+        names,
+        description,
+        shlokas,
+        references_primary,
+        references_secondary,
+        tags,
+        image,
+        path_rel: path_rel.to_string(),
+        repo_name: repo_name.to_string(),
+        julian_handling: julian_handling_applied,
+    })
 }
 
 fn stem_of(p: &std::path::Path) -> std::path::PathBuf {
@@ -2090,6 +2322,18 @@ fn stem_of(p: &std::path::Path) -> std::path::PathBuf {
 /// month-day rules are converted (month_number/anga_number become the
 /// Gregorian month/day of that Julian-calendar date in year_start).
 pub fn load_rules(dirs: &[String], julian_to_gregorian: bool) -> Result<Vec<Rule>, String> {
+    load_rules_filtered(dirs, julian_to_gregorian, None)
+}
+
+/// Like load_rules, but skips files whose path contains
+/// `exclude_path_substr` (used for the tropical-ayanAdi/viSuvAdi
+/// repo pair, which duplicate rule ids across the two repos:
+/// filtering must happen before id dedup, at load time).
+pub fn load_rules_filtered(
+    dirs: &[String],
+    julian_to_gregorian: bool,
+    exclude_path_substr: Option<&str>,
+) -> Result<Vec<Rule>, String> {
     let mut rules: Vec<Rule> = Vec::new();
     let mut positions: HashMap<String, usize> = HashMap::new();
     let mut insert = |rule: Rule, rules: &mut Vec<Rule>| {
@@ -2107,6 +2351,11 @@ pub fn load_rules(dirs: &[String], julian_to_gregorian: bool) -> Result<Vec<Rule
         md_files.sort();
         let mut loaded_stems: HashSet<std::path::PathBuf> = HashSet::new();
         for path in &md_files {
+            if let Some(excl) = exclude_path_substr {
+                if path.to_string_lossy().contains(excl) {
+                    continue;
+                }
+            }
             let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
             if fname == "_index.md" || fname == "README.md" {
                 continue;
@@ -2120,7 +2369,16 @@ pub fn load_rules(dirs: &[String], julian_to_gregorian: bool) -> Result<Vec<Rule
             let Ok(value) = front.parse::<toml::Value>() else {
                 continue;
             };
-            if let Some(rule) = parse_event_value(&value, julian_to_gregorian) {
+            let body_text = extract_body(&text).unwrap_or("");
+            let rel = path
+                .strip_prefix(base)
+                .map(|p| p.to_string_lossy().replace('\\', "/"))
+                .unwrap_or_else(|_| path.to_string_lossy().to_string());
+            let repo_name = base
+                .file_name()
+                .map(|s| s.to_string_lossy().to_string())
+                .unwrap_or_default();
+            if let Some(rule) = parse_event_value(&value, julian_to_gregorian, Some(body_text), &rel, &repo_name) {
                 insert(rule, &mut rules);
                 loaded_stems.insert(stem_of(path));
             }
@@ -2138,12 +2396,29 @@ pub fn load_rules(dirs: &[String], julian_to_gregorian: bool) -> Result<Vec<Rule
             let Ok(value) = text.parse::<toml::Value>() else {
                 continue;
             };
-            if let Some(rule) = parse_event_value(&value, julian_to_gregorian) {
+            let rel = path
+                .strip_prefix(base)
+                .map(|p| p.to_string_lossy().replace('\\', "/"))
+                .unwrap_or_else(|_| path.to_string_lossy().to_string());
+            let repo_name = base
+                .file_name()
+                .map(|s| s.to_string_lossy().to_string())
+                .unwrap_or_default();
+            if let Some(rule) = parse_event_value(&value, julian_to_gregorian, None, &rel, &repo_name) {
                 insert(rule, &mut rules);
             }
         }
     }
     Ok(rules)
+}
+
+fn extract_body(text: &str) -> Option<&str> {
+    let rest = text
+        .strip_prefix("+++\r\n")
+        .or_else(|| text.strip_prefix("+++\n"))?;
+    let end = rest.find("\n+++")?;
+    let after = &rest[end + 4..];
+    Some(after.strip_prefix('\n').unwrap_or(after))
 }
 
 fn extract_frontmatter(text: &str) -> Option<String> {

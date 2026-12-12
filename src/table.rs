@@ -232,7 +232,7 @@ fn anga_data_md(
 
 // ---------- festival titles ----------
 
-fn devanagari_digits(s: &str) -> String {
+pub(crate) fn devanagari_digits(s: &str) -> String {
     let digits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
     s.chars()
         .map(|c| if c.is_ascii_digit() { digits[c as usize - '0' as usize] } else { c })
@@ -351,16 +351,26 @@ fn eclipse_sa_name(luminary_sa: &str, grasta: &str, suff: &str, is_cudamani: boo
     }
 }
 
+/// Best human name text (before the `~` replacement that differs
+/// between the table/md title (`-`) and the ICS summary (` `)).
+pub fn festival_name_text(
+    fest_id: &str,
+    extra: Option<&EclipticExtra>,
+    rules_by_id: &HashMap<String, &Rule>,
+) -> String {
+    let text = best_name(fest_id, instance_precomputed_sa(extra).as_deref(), rules_by_id);
+    // Python's sa->Devanagari pass composes nukta sequences even for
+    // verbatim rule names.
+    translit::compose_nukta(&text)
+}
+
 pub fn festival_full_title(
     fest_id: &str,
     extra: Option<&EclipticExtra>,
     ordinal: Option<i64>,
     rules_by_id: &HashMap<String, &Rule>,
 ) -> String {
-    let text = best_name(fest_id, instance_precomputed_sa(extra).as_deref(), rules_by_id);
-    // Python's sa->Devanagari pass composes nukta sequences even for
-    // verbatim rule names.
-    let text = translit::compose_nukta(&text);
+    let text = festival_name_text(fest_id, extra, rules_by_id);
     let mut title = text.replace('~', "-");
     if let Some(o) = ordinal {
         title.push_str(&format!(" #{}", devanagari_digits(&o.to_string())));

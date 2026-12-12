@@ -20,34 +20,41 @@ Ported and tested against the Python implementation:
 - **Daily core**: sunrise/sunset/next-sunrise, graha rise/set times,
   sunrise-day anga spans, solar date at sunset.
 - **Lunar months**: amānta/pūrṇimānta/full-moon assigners (multi-lunar-
-  phase adhika logic); Uttarāyaṇa/solstice (kauṇḍinyāyana) pending.
+  phase adhika logic) and the solstice (kauṇḍinyāyana) assigner.
 - **Lagna/hora & day-length periods**: lagna spans, 24 horas,
   eight-fold (rāhukāla/yama/gulika…) and fifteen-fold
   (muhūrta/durmuhurta/sandhyā…) divisions.
 - **Eclipses & phenomena**: solar/lunar eclipse search (contacts,
   visibility, shadow radii) and elongation/diameter/magnitude
   (Mallama–Hilton), validated against Swiss references.
-- **Festivals**: festival collection model + rules-name loading from
-  adyatithi data, the generic anga-intersection machinery, the Vaara
-  assigner (bhṛguvara, amṛta-siddhi and naktavrata yogas, pātārka,
-  budhāṣṭamī, viśeṣa-mahāśivarātri — verified value-for-value against
-  Python) and the Solar assigner (saṅkramaṇa-puṇyakāla, mahodaya/
-  ardhodaya, agni-nakṣatra, garbhōttama, padmaka, vārūṇī, mahāmāgha,
-  kāradaiyān, kuchela, uṣaḥkāla periods, meṣa-saṅkrānti — IDs/dates
-  exact vs Python; sidereal-crossing times within ~0.006 d from the
-  rotation's nutation-free ayanāṁśa).
+- **Festivals**: festival collection model + full TOML rule loading
+  from adyatithi data, the generic anga-intersection machinery, and
+  faithful ports of every assigner in Python's pipeline: RuleLookup
+  (month-day/month-anga with all three priorities, intersection
+  groups, vaara-conditioned, month-transition — 1672/1672 instances
+  exact for Chennai 2019), Ecliptic (eclipses, graha-yuddha,
+  transits/pushkara, candra-darśanam, post-clear
+  māudhya/bālya/vārdhakya), Nirnaya (upākārma with flaw chaining),
+  Tithi (all methods incl. ekādaśī patterns — 245/245 adds), Solar
+  and Vaara.  Description-bearing instances (eclipses, yuddhas,
+  ekādaśī, pushkara, māudhya templates) are rebuilt Python-side from
+  Rust extras.  Relative festivals, festival numbers and cleanups
+  remain in Python by design (they need the merged collection).
+  Full-pipeline Chennai Q1 2019 with the Python shell: identical
+  festival sets to pure Python, ~2× faster.
 - **CLI**: `jyotishar daily YYYY-MM-DD --lat … --lon … --tz-offset …`
 - **Serve protocol**: `jyotishar serve` speaks JSON-lines on
   stdin/stdout (`daily`, `range`, `ecliptic`, `equatorial`, `altaz`,
   `rise`, `set`, `ascendant`, `phenomena`, `solar_eclipse`,
   `lunar_eclipse`, `ping`). Python jyotisha delegates to it
-  when `JYOTISHA_USE_RUST=1` (ephemeris hot paths, eclipses, Vaara +
-  Solar assigners; pure-Python fallbacks otherwise) — see
+  when `JYOTISHA_USE_RUST=1` (ephemeris searches, eclipses, and every
+  festival assigner; pure-Python fallbacks otherwise) — see
   `jyotisha/rust_client.py`.
 
-Not yet ported (roadmap): remaining festival assigners
-(tithi/ecliptic/nirnaya/rule-lookup), pāñca-pakṣi, solstice lunar
-assigner, TeX/MD/ICS writers, transliteration, WASM/UniFFI packaging.
+Not yet ported (roadmap): pāñca-pakṣi, TeX/MD/ICS writers,
+transliteration, WASM/UniFFI packaging, nutation in the
+ecliptic-of-date rotation (sidereal-crossing times currently within
+~0.006 d of the astropy tier).
 
 ## Building and running
 

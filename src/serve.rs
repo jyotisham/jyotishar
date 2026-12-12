@@ -511,10 +511,18 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
     // month-anga look-ahead, ekadashi d+2); the ecliptic assigner
     // prepares ~30 posterior days in Python (pushkara/transit windows).
     let compute_start = festival::date_add_days(start, -2);
-    let posterior_extra = if want_ecliptic || want_ecliptic_post {
-        30
-    } else if want_rule_lookup || want_tithi || want_nirnaya {
-        2
+    // 32 posterior days when any festival engine runs: Python prepares
+    // ~30, and rule-lookup's replace-previous (<=32d gap) plus ecliptic
+    // pushkara windows need that look-ahead to match truncated ranges.
+    let posterior_extra = if want_festivals
+        || want_solar
+        || want_rule_lookup
+        || want_tithi
+        || want_nirnaya
+        || want_ecliptic
+        || want_ecliptic_post
+    {
+        32
     } else {
         1
     };

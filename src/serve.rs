@@ -41,9 +41,10 @@
 //! lunar:     "amaanta" (default) | "purnimanta" | "full_moon"
 //!             ("solstice" is recognised but not yet ported -> error)
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::io::{BufRead, Write};
 use std::path::Path;
+use std::sync::{Arc, Mutex, OnceLock};
 
 use serde_json::{json, Map, Value};
 
@@ -52,6 +53,38 @@ use crate::ephemeris::{ascendant_longitude, equatorial_ra_dec_from_ecliptic_lon_
 use crate::festival::{self, CivilDate, FestivalCollection, FestivalInstance};
 use crate::kernel::PackedKernel;
 use crate::zodiac::{AngaSpan, Ayanamsha};
+
+/// Process-level caches: rule loading parses ~1754 TOML files and
+/// must not repeat on every range request in a long-lived serve.
+static RULES_CACHE: OnceLock<Mutex<HashMap<(String, bool), Arc<Vec<festival::Rule>>>>> =
+    OnceLock::new();
+static NAMES_CACHE: OnceLock<Mutex<HashMap<String, Arc<HashSet<String>>>>> = OnceLock::new();
+
+fn load_rules_cached(dirs: &[String], julian_to_gregorian: bool) -> Result<Arc<Vec<festival::Rule>>, String> {
+    let key = (dirs.join("|"), julian_to_gregorian);
+    let cache = RULES_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    if let Some(hit) = cache.lock().unwrap().get(&key) {
+        return Ok(hit.clone());
+    }
+    let loaded = Arc::new(festival::load_rules(dirs, julian_to_gregorian)?);
+    cache.lock().unwrap().insert(key, loaded.clone());
+    Ok(loaded)
+}
+
+fn load_rule_names_cached(dirs: &[String]) -> Arc<HashSet<String>> {
+    let key = dirs.join("|");
+    let cache = NAMES_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    if let Some(hit) = cache.lock().unwrap().get(&key) {
+        return hit.clone();
+    }
+    let mut names = HashSet::new();
+    for d in dirs {
+        names.extend(festival::load_rule_names(Path::new(d)));
+    }
+    let loaded = Arc::new(names);
+    cache.lock().unwrap().insert(key, loaded.clone());
+    loaded
+}
 
 fn body_name(b: Body) -> &'static str {
     match b {
@@ -414,25 +447,59 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
         .get("festivals_rule_lookup")
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
+    let want_tithi = req
+        .get("festivals_tithi")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
 
     // Two prior-padding days (as in Python's Panchaanga) + posterior
     // days so look-ahead assigners have d+1/d+2 (vishesha mahashivaratri,
-    // month-anga look-ahead).
+    // month-anga look-ahead, ekadashi d+2).
     let compute_start = festival::date_add_days(start, -2);
-    let compute_end = festival::date_add_days(end, if want_rule_lookup { 2 } else { 1 });
+    let compute_end = festival::date_add_days(
+        end,
+        if want_rule_lookup || want_tithi { 2 } else { 1 },
+    );
     let n = (festival::date_diff_days(compute_end, compute_start) + 1) as usize;
 
-    let mut dailies: Vec<DailyPanchaanga> = Vec::with_capacity(n);
-    let mut dates: Vec<CivilDate> = Vec::with_capacity(n);
-    for i in 0..n as i64 {
-        let date = festival::date_add_days(compute_start, i);
-        let prev = dailies.last();
-        let day = DailyPanchaanga::new(
-            eph, geo.lat, geo.lon, geo.tz_offset, date, ayanamsha, lunar, prev,
-        )?;
-        dates.push(date);
-        dailies.push(day);
-    }
+    // Cache the computed daily chain: the Python shell issues one
+    // range request per assigner over the same span/geo, and daily
+    // computation dominates the Rust-side cost of each request.
+    static DAILIES_CACHE: OnceLock<
+        Mutex<HashMap<(String, String, u64, u64, u64, String, String), Arc<(Vec<DailyPanchaanga>, Vec<CivilDate>)>>>,
+    > = OnceLock::new();
+    let cache_key = (
+        fmt_date(compute_start),
+        fmt_date(compute_end),
+        geo.lat.to_bits(),
+        geo.lon.to_bits(),
+        geo.tz_offset.to_bits(),
+        format!("{ayanamsha:?}"),
+        format!("{lunar:?}"),
+    );
+    let dailies_cache = DAILIES_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    let cached = dailies_cache.lock().unwrap().get(&cache_key).cloned();
+    let (dailies, dates): (Vec<DailyPanchaanga>, Vec<CivilDate>) = match cached {
+        Some(arc) => (*arc).clone(),
+        None => {
+            let mut dailies: Vec<DailyPanchaanga> = Vec::with_capacity(n);
+            let mut dates: Vec<CivilDate> = Vec::with_capacity(n);
+            for i in 0..n as i64 {
+                let date = festival::date_add_days(compute_start, i);
+                let prev = dailies.last();
+                let day = DailyPanchaanga::new(
+                    eph, geo.lat, geo.lon, geo.tz_offset, date, ayanamsha, lunar, prev,
+                )?;
+                dates.push(date);
+                dailies.push(day);
+            }
+            dailies_cache
+                .lock()
+                .unwrap()
+                .insert(cache_key, Arc::new((dailies.clone(), dates.clone())));
+            (dailies, dates)
+        }
+    };
 
     let days: Vec<Value> = dailies
         .iter()
@@ -442,7 +509,8 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
         .collect();
 
     let mut festivals_json = Map::new();
-    if want_festivals || want_solar || want_rule_lookup {
+    let mut deleted_festivals_json: Vec<Value> = Vec::new();
+    if want_festivals || want_solar || want_rule_lookup || want_tithi {
         // rules_dir: a single directory, or a list of directories whose
         // rule names are unioned (Python passes its RulesRepos here).
         let dirs: Vec<String> = match req.get("rules_dir") {
@@ -453,10 +521,7 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                 .collect(),
             _ => return Err("festivals requested but no rules_dir given".to_string()),
         };
-        let mut rule_names: HashSet<String> = HashSet::new();
-        for d in &dirs {
-            rule_names.extend(festival::load_rule_names(Path::new(d)));
-        }
+        let rule_names: HashSet<String> = (*load_rule_names_cached(&dirs)).clone();
         if rule_names.is_empty() {
             return Err(format!("no festival rules found under {dirs:?}"));
         }
@@ -490,28 +555,28 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                 }
             }
         }
+        let pancha_jd_start = crate::time::gregorian_to_jd(start.0, start.1, start.2, 0.0);
+        let pancha_jd_end = crate::time::gregorian_to_jd(end.0, end.1, end.2, 0.0);
+        let opts = festival::RuleLookupOptions {
+            aparaahna_as_second_half: req
+                .get("aparaahna_as_second_half")
+                .and_then(|v| v.as_bool())
+                .unwrap_or(false),
+            prefer_eight_fold: req
+                .get("prefer_eight_fold_day_division")
+                .and_then(|v| v.as_bool())
+                .unwrap_or(false),
+        };
         // Rule-lookup engine first (Python pipeline order), then Solar.
         if want_rule_lookup {
             let julian_to_gregorian = req
                 .get("julian_handling")
                 .and_then(|v| v.as_str())
                 .map_or(true, |s| s != "as_gregorian");
-            let rules = festival::load_rules(&dirs, julian_to_gregorian)?;
+            let rules = load_rules_cached(&dirs, julian_to_gregorian)?;
             if rules.is_empty() {
                 return Err(format!("no festival rules found under {dirs:?}"));
             }
-            let pancha_jd_start = crate::time::gregorian_to_jd(start.0, start.1, start.2, 0.0);
-            let pancha_jd_end = crate::time::gregorian_to_jd(end.0, end.1, end.2, 0.0);
-            let opts = festival::RuleLookupOptions {
-                aparaahna_as_second_half: req
-                    .get("aparaahna_as_second_half")
-                    .and_then(|v| v.as_bool())
-                    .unwrap_or(false),
-                prefer_eight_fold: req
-                    .get("prefer_eight_fold_day_division")
-                    .and_then(|v| v.as_bool())
-                    .unwrap_or(false),
-            };
             festival::assign_rule_lookup(
                 eph,
                 &dailies,
@@ -525,6 +590,37 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                 pancha_jd_end,
                 &opts,
             )?;
+        }
+        // Tithi assigner (after rule-lookup/ecliptic seeds, before
+        // solar/vaara, as in Python's pipeline).
+        let mut pre_tithi_present: HashSet<(CivilDate, String)> = HashSet::new();
+        if want_tithi {
+            pre_tithi_present = collection.present_pairs();
+            collection.clear_touched();
+            festival::assign_tithi(
+                eph,
+                &dailies,
+                &dates,
+                2,
+                2 + days.len(),
+                &mut collection,
+                &rule_names,
+                ayanamsha,
+                pancha_jd_start,
+                pancha_jd_end,
+                &opts,
+            )?;
+            let after_pairs = collection.present_pairs();
+            let mut deleted: Vec<(CivilDate, String)> = pre_tithi_present
+                .difference(&after_pairs)
+                .filter(|(d, _)| *d >= start && *d <= end)
+                .cloned()
+                .collect();
+            deleted.sort();
+            deleted_festivals_json = deleted
+                .iter()
+                .map(|(d, id)| json!([fmt_date(*d), id]))
+                .collect();
         }
         // Solar assigner (full prepared sequence incl. prior padding,
         // core = indices 2..2+core_len), then Vaara on core days only
@@ -563,6 +659,14 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                 {
                     continue;
                 }
+                // Untouched pre-tithi instances are the caller's own
+                // (e.g. rule-lookup results from an earlier phase).
+                if want_tithi
+                    && pre_tithi_present.contains(&(*date, id.clone()))
+                    && !collection.touched.contains(&(*date, id.clone()))
+                {
+                    continue;
+                }
                 inner.insert(
                     id.clone(),
                     json!([opt_jd(inst.jd_start), opt_jd(inst.jd_end)]),
@@ -574,7 +678,10 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
         }
     }
 
-    Ok(json!({"ok": true, "days": days, "festivals": festivals_json}))
+    Ok(json!({
+        "ok": true, "days": days, "festivals": festivals_json,
+        "deleted_festivals": deleted_festivals_json,
+    }))
 }
 
 /// Handle one JSON-lines request (public for tests / embedding).

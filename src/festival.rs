@@ -9,7 +9,7 @@
 //! already present in the collection (no-op if none, exactly as in
 //! Python when the tithi assigner has not run).
 
-use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::Path;
 
 use crate::daily::{interval_part, DailyPanchaanga};
@@ -602,7 +602,9 @@ fn assign_vara_yoga(
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AngaKind {
     Tithi,
+    TithiPada,
     Nakshatra,
+    NakshatraPada,
     Yoga,
     Karana,
     RashiMoon,
@@ -617,7 +619,9 @@ pub enum AngaKind {
 fn anga_type_of(kind: AngaKind) -> Option<AngaType> {
     Some(match kind {
         AngaKind::Tithi => TITHI,
+        AngaKind::TithiPada => crate::zodiac::TITHI_PADA,
         AngaKind::Nakshatra => NAKSHATRA,
+        AngaKind::NakshatraPada => crate::zodiac::NAKSHATRA_PADA,
         AngaKind::Yoga => YOGA,
         AngaKind::Karana => KARANA,
         AngaKind::RashiMoon => RASHI,
@@ -1644,5 +1648,1304 @@ fn solar_mahamagha(
         },
         dates[fday],
     );
+    Ok(())
+}
+
+// ---------------------------------------------------------------------------
+// Rule loading + the TOML-driven rule-lookup engine (port of
+// festival/rules loading and applier/rule_repo_based).  Descriptions
+// and transliteration stay Python-side; Rust needs only timing.
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum IntOrList {
+    Single(i64),
+    List(Vec<i64>),
+}
+
+impl IntOrList {
+    pub fn vec(&self) -> Vec<i64> {
+        match self {
+            IntOrList::Single(v) => vec![*v],
+            IntOrList::List(v) => v.clone(),
+        }
+    }
+    pub fn single(&self) -> Option<i64> {
+        match self {
+            IntOrList::Single(v) => Some(*v),
+            IntOrList::List(v) => v.first().copied(),
+        }
+    }
+    pub fn contains(&self, x: i64) -> bool {
+        self.vec().contains(&x)
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum AngaNumVal {
+    Int(i64),
+    Str(String),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct AngaSpec {
+    pub anga_type: String,
+    pub numbers: Vec<AngaNumVal>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum VaaraVal {
+    Index(i32),
+    Name(String),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Timing {
+    pub month_type: Option<String>,
+    pub month_number: Option<IntOrList>,
+    pub adhika_maasa_handling: Option<String>,
+    pub anga_type: Option<String>,
+    pub anga_number: Option<i64>,
+    pub kaala: Option<String>,
+    pub priority: Option<String>,
+    pub year_start: Option<i64>,
+    pub year_start_era: Option<String>,
+    pub anchor_festival_id: Option<String>,
+    pub offset: Option<i64>,
+    pub intersection_groups: Option<Vec<Vec<AngaSpec>>>,
+    pub window: Option<String>,
+    pub vaara: Option<VaaraVal>,
+    pub angas: Option<Vec<AngaSpec>>,
+    pub nirnaya: Option<String>,
+    pub nirnaya_options: Option<toml::Value>,
+}
+
+impl Timing {
+    pub fn kaala(&self) -> &str {
+        self.kaala.as_deref().unwrap_or("सूर्योदयः")
+    }
+    pub fn priority(&self) -> &str {
+        self.priority.as_deref().unwrap_or("puurvaviddha")
+    }
+    pub fn window(&self) -> &str {
+        self.window.as_deref().unwrap_or("full_period")
+    }
+    pub fn adhika_handling(&self) -> Option<&str> {
+        if self.month_type.as_deref() == Some("lunar_month") {
+            Some(
+                self.adhika_maasa_handling
+                    .as_deref()
+                    .unwrap_or("nija_only"),
+            )
+        } else {
+            self.adhika_maasa_handling.as_deref()
+        }
+    }
+    pub fn is_lunar(&self) -> bool {
+        self.month_type.as_deref() == Some("lunar_month")
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Rule {
+    pub id: String,
+    pub timing: Option<Timing>,
+}
+
+/// `vaara` name/index resolution (rules.VAARA_NAME_TO_INDEX), 1=Sunday.
+pub fn resolve_vaara_index(v: &VaaraVal) -> Result<i32, String> {
+    Ok(match v {
+        VaaraVal::Index(i) => *i,
+        VaaraVal::Name(s) => {
+            let key = s.trim().to_lowercase();
+            match key.as_str() {
+                "bhanu" => 1,
+                "indu" | "soma" => 2,
+                "bhauma" | "maggala" | "mangala" => 3,
+                "budha" | "saumya" => 4,
+                "guru" => 5,
+                "bhrgu" | "bhrigu" | "zukra" | "shukra" => 6,
+                "zani" | "shani" | "sthira" => 7,
+                _ => return Err(format!("unrecognized vaara name {s:?}")),
+            }
+        }
+    })
+}
+
+fn toml_str<'a>(t: &'a toml::map::Map<String, toml::Value>, k: &str) -> Option<String> {
+    t.get(k).and_then(|v| v.as_str()).map(|s| s.to_string())
+}
+
+fn toml_int_or_list(v: &toml::Value) -> Option<IntOrList> {
+    if let Some(i) = v.as_integer() {
+        Some(IntOrList::Single(i))
+    } else if let Some(a) = v.as_array() {
+        let mut out = Vec::new();
+        for x in a {
+            out.push(x.as_integer()?);
+        }
+        Some(IntOrList::List(out))
+    } else {
+        None
+    }
+}
+
+fn parse_anga_specs(arr: &[toml::Value]) -> Vec<AngaSpec> {
+    let mut out = Vec::new();
+    for item in arr {
+        let Some(t) = item.as_table() else { continue };
+        let Some(anga_type) = toml_str(t, "anga_type") else {
+            continue;
+        };
+        let mut numbers = Vec::new();
+        if let Some(n) = t.get("anga_number") {
+            match n {
+                toml::Value::Integer(i) => numbers.push(AngaNumVal::Int(*i)),
+                toml::Value::String(s) => numbers.push(AngaNumVal::Str(s.clone())),
+                toml::Value::Array(a) => {
+                    for x in a {
+                        match x {
+                            toml::Value::Integer(i) => numbers.push(AngaNumVal::Int(*i)),
+                            toml::Value::String(s) => numbers.push(AngaNumVal::Str(s.clone())),
+                            _ => {}
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        out.push(AngaSpec { anga_type, numbers });
+    }
+    out
+}
+
+fn parse_timing(v: &toml::Value) -> Option<Timing> {
+    let t = v.as_table()?;
+    let intersection_groups = t.get("intersection_groups").and_then(|g| g.as_array()).map(|groups| {
+        groups
+            .iter()
+            .filter_map(|g| g.as_table())
+            .map(|gt| {
+                gt.get("angas")
+                    .and_then(|a| a.as_array())
+                    .map(|a| parse_anga_specs(a))
+                    .unwrap_or_default()
+            })
+            .collect::<Vec<_>>()
+    });
+    let angas = t
+        .get("angas")
+        .and_then(|a| a.as_array())
+        .map(|a| parse_anga_specs(a));
+    let vaara = t.get("vaara").map(|v| match v {
+        toml::Value::Integer(i) => VaaraVal::Index(*i as i32),
+        toml::Value::String(s) => VaaraVal::Name(s.clone()),
+        _ => VaaraVal::Name(String::new()),
+    });
+    Some(Timing {
+        month_type: toml_str(t, "month_type"),
+        month_number: t.get("month_number").and_then(toml_int_or_list),
+        adhika_maasa_handling: toml_str(t, "adhika_maasa_handling"),
+        anga_type: toml_str(t, "anga_type"),
+        anga_number: t.get("anga_number").and_then(|v| v.as_integer()),
+        kaala: toml_str(t, "kaala"),
+        priority: toml_str(t, "priority"),
+        year_start: t.get("year_start").and_then(|v| v.as_integer()),
+        year_start_era: toml_str(t, "year_start_era"),
+        anchor_festival_id: toml_str(t, "anchor_festival_id"),
+        offset: t.get("offset").and_then(|v| v.as_integer()),
+        intersection_groups,
+        window: toml_str(t, "window"),
+        vaara,
+        angas,
+        nirnaya: toml_str(t, "nirnaya"),
+        nirnaya_options: t.get("nirnaya_options").cloned(),
+    })
+}
+
+fn collect_files(dir: &Path, ext: &str, out: &mut Vec<std::path::PathBuf>) {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            collect_files(&path, ext, out);
+        } else if path.extension().map_or(false, |e| e == ext) {
+            out.push(path);
+        }
+    }
+}
+
+fn parse_event_value(v: &toml::Value, julian_to_gregorian: bool) -> Option<Rule> {
+    let t = v.as_table()?;
+    if t.get("jsonClass").and_then(|x| x.as_str()) != Some("HinduCalendarEvent") {
+        return None;
+    }
+    let id = toml_str(t, "id")?;
+    let mut timing = t.get("timing").and_then(parse_timing);
+    if julian_to_gregorian {
+        if let Some(tm) = timing.as_mut() {
+            if tm.month_type.as_deref() == Some("julian") {
+                if let (Some(y), Some(m), Some(d)) =
+                    (tm.year_start, tm.month_number.as_ref().and_then(|m| m.single()), tm.anga_number)
+                {
+                    let (gy, gm, gd) = julian_calendar_to_gregorian(y, m, d);
+                    let _ = gy;
+                    tm.month_number = Some(IntOrList::Single(gm));
+                    tm.anga_number = Some(gd);
+                    tm.month_type = Some("gregorian".to_string());
+                }
+            }
+        }
+    }
+    Some(Rule { id, timing })
+}
+
+fn stem_of(p: &std::path::Path) -> std::path::PathBuf {
+    p.with_extension("")
+}
+
+/// Load festival rules from adyatithi-style directories (Python
+/// `get_festival_rules_map` per repo, unioned with later dirs winning
+/// on duplicate ids, as `RulesCollection.name_to_rule.update` does).
+/// `.md` files (TOML `+++` frontmatter, jsonClass filter) win over
+/// same-stem `.toml` files.  With `julian_to_gregorian`, julian
+/// month-day rules are converted (month_number/anga_number become the
+/// Gregorian month/day of that Julian-calendar date in year_start).
+pub fn load_rules(dirs: &[String], julian_to_gregorian: bool) -> Result<Vec<Rule>, String> {
+    let mut rules: Vec<Rule> = Vec::new();
+    let mut positions: HashMap<String, usize> = HashMap::new();
+    let mut insert = |rule: Rule, rules: &mut Vec<Rule>| {
+        if let Some(&i) = positions.get(&rule.id) {
+            rules[i] = rule;
+        } else {
+            positions.insert(rule.id.clone(), rules.len());
+            rules.push(rule);
+        }
+    };
+    for dir in dirs {
+        let base = Path::new(dir);
+        let mut md_files = Vec::new();
+        collect_files(base, "md", &mut md_files);
+        md_files.sort();
+        let mut loaded_stems: HashSet<std::path::PathBuf> = HashSet::new();
+        for path in &md_files {
+            let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
+            if fname == "_index.md" || fname == "README.md" {
+                continue;
+            }
+            let Ok(text) = std::fs::read_to_string(path) else {
+                continue;
+            };
+            let Some(front) = extract_frontmatter(&text) else {
+                continue;
+            };
+            let Ok(value) = front.parse::<toml::Value>() else {
+                continue;
+            };
+            if let Some(rule) = parse_event_value(&value, julian_to_gregorian) {
+                insert(rule, &mut rules);
+                loaded_stems.insert(stem_of(path));
+            }
+        }
+        let mut toml_files = Vec::new();
+        collect_files(base, "toml", &mut toml_files);
+        toml_files.sort();
+        for path in &toml_files {
+            if loaded_stems.contains(&stem_of(path)) {
+                continue;
+            }
+            let Ok(text) = std::fs::read_to_string(path) else {
+                continue;
+            };
+            let Ok(value) = text.parse::<toml::Value>() else {
+                continue;
+            };
+            if let Some(rule) = parse_event_value(&value, julian_to_gregorian) {
+                insert(rule, &mut rules);
+            }
+        }
+    }
+    Ok(rules)
+}
+
+fn extract_frontmatter(text: &str) -> Option<String> {
+    let rest = text
+        .strip_prefix("+++\r\n")
+        .or_else(|| text.strip_prefix("+++\n"))?;
+    let end = rest.find("\n+++")?;
+    Some(rest[..end].to_string())
+}
+
+/// Proleptic Julian-calendar date -> JDN (Richards/F&F forms; anchored
+/// at Julian -4712-01-01 = JDN 0 and Julian 2000-01-01 = JDN 2451558).
+fn julian_jdn(y: i64, m: i64, d: i64) -> i64 {
+    let y_adj = if m <= 2 { y - 1 } else { y };
+    let era = y_adj.div_euclid(4);
+    let yoe = y_adj - era * 4;
+    let mp = if m > 2 { m - 3 } else { m + 9 };
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + doy;
+    era * 1461 + doe + 1721118
+}
+
+pub fn julian_calendar_to_gregorian(y: i64, m: i64, d: i64) -> (i64, i64, i64) {
+    let jdn = julian_jdn(y, m, d);
+    let (gy, gm, gd, _) = crate::time::jd_to_gregorian(jdn as f64);
+    (gy, gm, gd)
+}
+
+#[derive(Debug, Clone, Copy, Default)]
+pub struct RuleLookupOptions {
+    pub aparaahna_as_second_half: bool,
+    pub prefer_eight_fold: bool,
+}
+
+fn kind_from_str(s: &str) -> Option<AngaKind> {
+    Some(match s {
+        "tithi" => AngaKind::Tithi,
+        "tithi_pada" => AngaKind::TithiPada,
+        "nakshatra" => AngaKind::Nakshatra,
+        "nakshatra_pada" => AngaKind::NakshatraPada,
+        "rashi" => AngaKind::RashiMoon,
+        "yoga" => AngaKind::Yoga,
+        "yoga_pada" => AngaKind::YogaPada,
+        "karana" => AngaKind::Karana,
+        "vaara" => AngaKind::Vara,
+        "solar_nakshatra" => AngaKind::SolarNaksh,
+        "solar_nakshatra_pada" => AngaKind::SolarNakshPada,
+        _ => return None,
+    })
+}
+
+fn resolve_anga_numbers(spec: &AngaSpec) -> Result<Vec<i32>, String> {
+    let mut out = Vec::new();
+    for n in &spec.numbers {
+        match n {
+            AngaNumVal::Int(i) => out.push(*i as i32),
+            AngaNumVal::Str(s) => {
+                if spec.anga_type == "vaara" {
+                    out.push(resolve_vaara_index(&VaaraVal::Name(s.clone()))?);
+                } else {
+                    return Err(format!("non-integer anga_number {s:?} for {}", spec.anga_type));
+                }
+            }
+        }
+    }
+    Ok(out)
+}
+
+/// Spans of `kind` over the day's sunrise-day (computed via finder
+/// for kinds not stored in DayAngas).
+fn spans_for_kind(
+    eph: &Ephemeris,
+    day: &DailyPanchaanga,
+    kind: AngaKind,
+    ayanamsha: Ayanamsha,
+) -> Result<Vec<crate::zodiac::AngaSpan>, String> {
+    let a = &day.sunrise_day_angas;
+    Ok(match kind {
+        AngaKind::Tithi => a.tithis.clone(),
+        AngaKind::Nakshatra => a.nakshatras.clone(),
+        AngaKind::Yoga => a.yogas.clone(),
+        AngaKind::Karana => a.karanas.clone(),
+        AngaKind::RashiMoon => a.rashis.clone(),
+        AngaKind::SolarNaksh => a.solar_nakshatras.clone(),
+        AngaKind::Vara => Vec::new(),
+        _ => {
+            let finder = AngaSpanFinder::new(ayanamsha, anga_type_of(kind).unwrap());
+            finder.get_all_angas_in_period(eph, day.jd_sunrise, day.jd_next_sunrise)?
+        }
+    })
+}
+
+/// Port of DayAngas.get_anga_spans_in_interval (exact conditions).
+fn spans_in_interval(
+    spans: &[crate::zodiac::AngaSpan],
+    iv_start: f64,
+    iv_end: f64,
+) -> Vec<crate::zodiac::AngaSpan> {
+    let mut out = Vec::new();
+    for span in spans {
+        if span.jd_end.map_or(false, |e| e < iv_start) {
+            continue;
+        } else if span.jd_start.map_or(false, |s| s >= iv_start && s <= iv_end) {
+            out.push(*span);
+        } else if span.jd_end.map_or(false, |e| e >= iv_start && e <= iv_end) {
+            out.push(*span);
+        } else if (span.jd_start.is_none() || span.jd_start.unwrap() <= iv_start)
+            && (span.jd_end.is_none() || span.jd_end.unwrap() >= iv_end)
+        {
+            out.push(*span);
+        } else if span.jd_start.map_or(false, |s| s > iv_end) {
+            break;
+        }
+    }
+    out
+}
+
+#[derive(Debug, Clone, Copy)]
+struct Boundary {
+    start: i32,
+    end: i32,
+    jd_start: f64,
+    jd_end: f64,
+}
+
+/// Boundary angas of `kind` touching `kaala` on `day` (port of
+/// get_2_day_interval_boundary_angas for one day, incl. the
+/// प्राक्तनारुणोदयः special span recomputation).
+fn boundary_angas(
+    eph: &Ephemeris,
+    day: &DailyPanchaanga,
+    kaala_raw: &str,
+    kind: AngaKind,
+    ayanamsha: Ayanamsha,
+    opts: &RuleLookupOptions,
+) -> Result<Option<Boundary>, String> {
+    let Some(iv) = day.interval_by_name(kaala_raw, opts.aparaahna_as_second_half, opts.prefer_eight_fold) else {
+        return Ok(None);
+    };
+    let spans = if kaala_raw == "प्राक्तनारुणोदयः"
+        && matches!(kind, AngaKind::Tithi | AngaKind::Nakshatra | AngaKind::Yoga)
+    {
+        let finder = AngaSpanFinder::new(ayanamsha, anga_type_of(kind).unwrap());
+        finder.get_all_angas_in_period(eph, day.jd_sunrise - 0.2, day.jd_next_sunrise)?
+    } else {
+        spans_for_kind(eph, day, kind, ayanamsha)?
+    };
+    let filtered = spans_in_interval(&spans, iv.jd_start, iv.jd_end);
+    match (filtered.first(), filtered.last()) {
+        (Some(f), Some(l)) => Ok(Some(Boundary {
+            start: f.index,
+            end: l.index,
+            jd_start: iv.jd_start,
+            jd_end: iv.jd_end,
+        })),
+        _ => Ok(None),
+    }
+}
+
+fn anga_offset(index: i32, delta: i32, num: i32) -> i32 {
+    (index - 1 + delta).rem_euclid(num) + 1
+}
+
+fn anga_gt(a: i32, b: i32, num: i32) -> bool {
+    crate::zodiac::anga_sub_signed(a, b, num) > 0
+}
+fn anga_ge(a: i32, b: i32, num: i32) -> bool {
+    crate::zodiac::anga_sub_signed(a, b, num) >= 0
+}
+fn anga_lt(a: i32, b: i32, num: i32) -> bool {
+    crate::zodiac::anga_sub_signed(a, b, num) < 0
+}
+
+fn decide_paraviddha(b0: &Boundary, b1: &Boundary, target: i32, num: i32, kaala_raw: &str) -> Option<usize> {
+    let prev = anga_offset(target, -1, num);
+    let next = anga_offset(target, 1, num);
+    if (b0.end == target && b1.end == target) || (b1.start == target && b1.end == target) {
+        Some(1)
+    } else if b0.start == target && b0.end == target && b1.start == target {
+        Some(if kaala_raw == "प्रातः" { 0 } else { 1 })
+    } else if b0.start == target && b0.end == target {
+        Some(0)
+    } else if b0.end == target && b1.start != target {
+        Some(0)
+    } else if b1.start == target {
+        Some(if kaala_raw == "प्रातः" { 0 } else { 1 })
+    } else if b0.start == target && b0.end == next {
+        if kaala_raw == "अपराह्णः" {
+            Some(0)
+        } else {
+            None
+        }
+    } else if b0.end == prev && b1.start == next {
+        Some(0)
+    } else {
+        None
+    }
+}
+
+fn decide_puurvaviddha(b0: &Boundary, b1: &Boundary, target: i32, num: i32, kaala_raw: &str) -> Option<usize> {
+    let prev = anga_offset(target, -1, num);
+    let next = anga_offset(target, 1, num);
+    if anga_ge(b0.start, target, num) || anga_ge(b0.end, target, num) {
+        Some(0)
+    } else if b1.start == target || b1.end == target {
+        Some(1)
+    } else if b0.end == prev && b1.start == next {
+        // priority_decision d_offset_map, keyed by raw kaala name.
+        Some(match kaala_raw {
+            "सूर्योदयः" | "sunrise" | "चन्द्रोदयः" | "moonrise" | "पूर्वाह्णः" | "प्रातः"
+            | "साङ्गवः" | "चैत्रः" => 0,
+            "मध्याह्नः" | "मध्याह्नः~(त्रेधा)" | "अपराह्णः" | "सायाह्नः" | "मध्यरात्रिः"
+            | "रात्रिमानम्" | "सूर्यास्तमयः" | "sunset" | "प्रदोषः" | "पूर्वरात्रिः~(त्रेधा)"
+            | "निशीथः" | "प्राक्तनारुणोदयः" => 1,
+            _ => return None,
+        })
+    } else {
+        None
+    }
+}
+
+fn compare_vyaapti_duration(
+    eph: &Ephemeris,
+    b0: &Boundary,
+    b1: &Boundary,
+    target: i32,
+    kind: AngaKind,
+    kaala_raw: &str,
+    ayanamsha: Ayanamsha,
+) -> Result<usize, String> {
+    if kaala_raw == "अपराह्णः"
+        && b0.start == target
+        && b0.end == target
+        && b1.start == target
+        && b1.end == target
+    {
+        return Ok(1);
+    }
+    let finder = AngaSpanFinder::new(ayanamsha, anga_type_of(kind).unwrap());
+    let span = finder.find(eph, b0.jd_start, b1.jd_end, target)?;
+    let (Some(span),) = (span,) else {
+        return Ok(0);
+    };
+    let anga_start = span.jd_start.unwrap_or(b0.jd_start);
+    let anga_end = span.jd_end.unwrap_or(b1.jd_end);
+    let vyapti_0 = (b0.jd_end - anga_start).max(0.0);
+    let vyapti_1 = (anga_end - b1.jd_start).max(0.0);
+    Ok(if vyapti_1 > vyapti_0 { 1 } else { 0 })
+}
+
+fn decide_vyaapti(
+    eph: &Ephemeris,
+    b0: &Boundary,
+    b1: &Boundary,
+    target: i32,
+    num: i32,
+    kind: AngaKind,
+    kaala_raw: &str,
+    ayanamsha: Ayanamsha,
+) -> Result<Option<usize>, String> {
+    let q = target;
+    if anga_gt(b0.start, q, num) {
+        return Ok(None);
+    } else if anga_gt(b0.end, q, num) {
+        return Ok(Some(0));
+    } else if b0.start == q && b0.end == q && anga_gt(b1.end, q, num) {
+        return Ok(Some(0));
+    } else if b0.end == q && anga_gt(b1.start, q, num) {
+        return Ok(Some(0));
+    } else if b1.start == q && b1.end == q {
+        if b0.start == q && b0.end == q {
+            return Ok(Some(compare_vyaapti_duration(
+                eph, b0, b1, target, kind, kaala_raw, ayanamsha,
+            )?));
+        }
+        return Ok(Some(1));
+    } else if anga_lt(b0.end, q, num) && anga_ge(b1.start, q, num) {
+        return Ok(Some(1));
+    } else if b0.end == q && b1.start == q {
+        return Ok(Some(compare_vyaapti_duration(
+            eph, b0, b1, target, kind, kaala_raw, ayanamsha,
+        )?));
+    }
+    Ok(None)
+}
+
+fn decide_priority(
+    eph: &Ephemeris,
+    b0: &Boundary,
+    b1: &Boundary,
+    target: i32,
+    num: i32,
+    kind: AngaKind,
+    kaala_raw: &str,
+    priority: &str,
+    ayanamsha: Ayanamsha,
+) -> Result<Option<usize>, String> {
+    Ok(match priority {
+        "paraviddha" => decide_paraviddha(b0, b1, target, num, kaala_raw),
+        "puurvaviddha" => decide_puurvaviddha(b0, b1, target, num, kaala_raw),
+        "vyaapti" => decide_vyaapti(eph, b0, b1, target, num, kind, kaala_raw, ayanamsha)?,
+        _ => return Err(format!("unknown priority {priority:?}")),
+    })
+}
+
+/// (month, day-of-month, month transition jd) of a day under a month
+/// system: "lunar_month" | "sidereal_solar_month" | "tropical" |
+/// "gregorian" (civil date from `dates`).
+fn day_month_day_trans(
+    day: &DailyPanchaanga,
+    date: CivilDate,
+    month_type: &str,
+) -> (f64, i32, Option<f64>) {
+    match month_type {
+        "lunar_month" => (day.lunar_month_index, day.lunar_tithi_index, None),
+        "sidereal_solar_month" => (
+            day.solar_month_at_sunset as f64,
+            day.solar_day_at_sunset,
+            day.solar_month_transition_jd,
+        ),
+        "tropical" | "tropical_month" => (
+            day.tropical_month_at_sunset as f64,
+            day.tropical_day_at_sunset,
+            day.tropical_month_transition_jd,
+        ),
+        _ => (date.1 as f64, date.2 as i32, None),
+    }
+}
+
+fn transits_after_sunrise(
+    day: &DailyPanchaanga,
+    date: CivilDate,
+    month_type: &str,
+) -> Option<f64> {
+    if month_type != "sidereal_solar_month" && month_type != "tropical" && month_type != "tropical_month" {
+        return None;
+    }
+    let (_, mday, trans) = day_month_day_trans(day, date, month_type);
+    match trans {
+        Some(t) if mday == 1 && t > day.jd_sunrise => Some(t),
+        _ => None,
+    }
+}
+
+/// Month current at the kaala's start (solar systems; _month_at_kaala).
+fn month_at_kaala(
+    day: &DailyPanchaanga,
+    date: CivilDate,
+    month_type: &str,
+    kaala_raw: &str,
+    opts: &RuleLookupOptions,
+) -> Result<f64, String> {
+    let (month, _, _) = day_month_day_trans(day, date, month_type);
+    let Some(transit) = transits_after_sunrise(day, date, month_type) else {
+        return Ok(month);
+    };
+    let Some(iv) = day.interval_by_name(kaala_raw, opts.aparaahna_as_second_half, opts.prefer_eight_fold) else {
+        return Ok(month);
+    };
+    if transit > iv.jd_start {
+        Ok((month - 2.0).rem_euclid(12.0) + 1.0)
+    } else {
+        Ok(month)
+    }
+}
+
+fn month_matches(
+    day: &DailyPanchaanga,
+    date: CivilDate,
+    month_type: Option<&str>,
+    month_number: &Option<IntOrList>,
+) -> bool {
+    let Some(mn) = month_number else {
+        return true;
+    };
+    let months = mn.vec();
+    if months.contains(&0) {
+        return true;
+    }
+    let Some(mt) = month_type else {
+        return true;
+    };
+    let (m, _, _) = day_month_day_trans(day, date, mt);
+    months.iter().any(|x| *x as f64 == m)
+}
+
+fn check_lunar_month_match(fday_month: f64, tm: &Timing, collection: &FestivalCollection, fest_id: &str) -> bool {
+    let mn = tm.month_number.as_ref().and_then(|m| m.single()).unwrap_or(0) as f64;
+    match tm.adhika_handling().unwrap_or("nija_only") {
+        "adhika_and_nija" => fday_month == mn - 0.5 || fday_month == mn || mn == 0.0,
+        "adhika_only" => {
+            fday_month.fract() != 0.0 && (fday_month == mn || mn == 0.0)
+        }
+        "adhika_if_exists" => {
+            fday_month == mn - 0.5 && collection.days_of(fest_id).is_empty()
+        }
+        "nija_only" => fday_month == mn || mn == 0.0,
+        _ => false,
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn should_assign_festival(
+    collection: &FestivalCollection,
+    day: &DailyPanchaanga,
+    date: CivilDate,
+    rule: &Rule,
+    opts: &RuleLookupOptions,
+) -> Result<bool, String> {
+    let tm = rule.timing.as_ref().unwrap();
+    if collection.days_of(&rule.id).contains(&date) {
+        return Ok(false);
+    }
+    let month_type = tm.month_type.as_deref().unwrap_or("");
+    let (fmonth, fmonth_day, _) = day_month_day_trans(day, date, month_type);
+    let month_match = if tm.is_lunar() {
+        check_lunar_month_match(fmonth, tm, collection, &rule.id)
+    } else {
+        let mn = tm.month_number.as_ref().and_then(|m| m.single()).unwrap_or(0) as f64;
+        month_at_kaala(day, date, month_type, tm.kaala(), opts)? == mn || mn == 0.0
+    };
+    if !month_match && !(fmonth_day == 30 && tm.is_lunar()) {
+        return Ok(false);
+    }
+    let priority = tm.priority();
+    Ok(!matches!(priority, "puurvaviddha" | "vyaapti" | "paraviddha")
+        || rule.id.contains("anadhyAyaH")
+        || !collection.days_of(&rule.id).contains(&date_add_days(date, -1)))
+}
+
+/// Tithi span month attribution (Panchaanga.get_interval_anga_spans):
+/// spans with index 1 or 2 belong to the next day's lunar month.
+fn tithi_attributed_month(
+    dailies: &[DailyPanchaanga],
+    dates: &[CivilDate],
+    idx: usize,
+    span_index: i32,
+) -> f64 {
+    if span_index == 1 || span_index == 2 {
+        if idx + 1 < dailies.len() {
+            dailies[idx + 1].lunar_month_index
+        } else {
+            dailies[idx].lunar_month_index + 1.0
+        }
+    } else {
+        dailies[idx].lunar_month_index
+    }
+}
+
+/// Candidate filter replicating RulesCollection.get_possibly_relevant_fests
+/// for the month-anga engine (tree buckets + adhika relevance +
+/// tithi month-attribution), evaluated structurally.
+#[allow(clippy::too_many_arguments)]
+fn month_anga_candidate(
+    eph: &Ephemeris,
+    dailies: &[DailyPanchaanga],
+    dates: &[CivilDate],
+    p0_idx: usize,
+    p1_idx: usize,
+    rule: &Rule,
+    month_type: &str,
+    anga_type_str: &str,
+    ayanamsha: Ayanamsha,
+) -> Result<bool, String> {
+    let Some(tm) = &rule.timing else {
+        return Ok(false);
+    };
+    if tm.nirnaya.is_some() || tm.vaara.is_some() {
+        return Ok(false);
+    }
+    if tm.month_type.as_deref() != Some(month_type) || tm.anga_type.as_deref() != Some(anga_type_str) {
+        return Ok(false);
+    }
+    let Some(target) = tm.anga_number else {
+        return Ok(false);
+    };
+    let target = target as i32;
+    let kind = kind_from_str(anga_type_str).unwrap();
+    // Full-day spans of p0/p1 for this anga type.
+    let mut span_pairs: Vec<(usize, crate::zodiac::AngaSpan)> = Vec::new();
+    for &idx in &[p0_idx, p1_idx] {
+        let day = &dailies[idx];
+        let spans = spans_for_kind(eph, day, kind, ayanamsha)?;
+        for s in spans_in_interval(&spans, day.jd_sunrise, day.jd_next_sunrise) {
+            span_pairs.push((idx, s));
+        }
+    }
+    if !span_pairs.iter().any(|(_, s)| s.index == target) {
+        return Ok(false);
+    }
+    let month_param = day_month_value_of(dailies, dates, p1_idx, month_type);
+    let rule_month = tm.month_number.as_ref().and_then(|m| m.single()).unwrap_or(0) as f64;
+    if month_type != "lunar_month" {
+        if rule_month == month_param || rule_month == 0.0 {
+            return Ok(true);
+        }
+        // _get_relevant_festivals adds the ending month's bucket when
+        // the month changes after sunrise on p1.
+        if transits_after_sunrise(&dailies[p1_idx], dates[p1_idx], month_type).is_some() {
+            let prev_month = (month_param - 2.0).rem_euclid(12.0) + 1.0;
+            return Ok(rule_month == prev_month);
+        }
+        return Ok(false);
+    }
+    // Lunar: Python's tree lookup is per-anga-span — the month bucket
+    // list derives from the attributed month of the matched span
+    // itself, not from any span of that day.
+    let handling = tm.adhika_handling().unwrap_or("nija_only");
+    let mut bucket_ok = false;
+    for (idx, s) in &span_pairs {
+        if s.index != target {
+            continue;
+        }
+        let m_attr = if anga_type_str == "tithi" {
+            tithi_attributed_month(dailies, dates, *idx, s.index)
+        } else {
+            month_param
+        };
+        let is_adhika = m_attr.fract() != 0.0;
+        let mut months_list = vec![m_attr, 0.0];
+        if is_adhika {
+            months_list.push(m_attr + 0.5);
+        } else {
+            months_list.push(m_attr - 0.5);
+        }
+        if month_param.fract() != 0.0 {
+            months_list.retain(|x| *x != month_param - 1.0 && *x != month_param - 0.5);
+        }
+        for m in months_list {
+            if rule_month != m {
+                continue;
+            }
+            let filter_month = if m == 0.0 { month_param } else { m_attr };
+            let filter_adhika = filter_month.fract() != 0.0;
+            if handling == "adhika_only" && !filter_adhika {
+                continue;
+            }
+            if handling == "nija_only" && filter_adhika {
+                continue;
+            }
+            bucket_ok = true;
+        }
+    }
+    if !bucket_ok {
+        return Ok(false);
+    }
+    // _check_month_tithi_match (lunar tithi rules only).
+    if anga_type_str == "tithi" {
+        let ok = span_pairs.iter().any(|(idx, s)| {
+            let am = tithi_attributed_month(dailies, dates, *idx, s.index);
+            (am == month_param || am == rule_month) && s.index == target
+        });
+        return Ok(ok);
+    }
+    Ok(true)
+}
+
+fn day_month_value_of(
+    dailies: &[DailyPanchaanga],
+    dates: &[CivilDate],
+    idx: usize,
+    month_type: &str,
+) -> f64 {
+    day_month_day_trans(&dailies[idx], dates[idx], month_type).0
+}
+
+/// Port of apply_month_day_events for one day + month system.
+fn apply_month_day_events(
+    dailies: &[DailyPanchaanga],
+    dates: &[CivilDate],
+    idx: usize,
+    month_type: &str,
+    collection: &mut FestivalCollection,
+    rules: &[Rule],
+) {
+    let day = &dailies[idx];
+    let date = dates[idx];
+    let (month_f, day_of_month, _) = day_month_day_trans(day, date, month_type);
+    let mut days: Vec<i64> = vec![day_of_month as i64];
+    if month_type == "gregorian" {
+        let tomorrow = date_add_days(date, 1);
+        if tomorrow.1 != date.1 {
+            days = match date.2 {
+                28 => vec![28, 29, 30, 31],
+                29 => vec![29, 30, 31],
+                30 => vec![30, 31],
+                _ => days,
+            };
+        }
+    }
+    for rule in rules {
+        let Some(tm) = &rule.timing else { continue };
+        if tm.nirnaya.is_some() || tm.vaara.is_some() || tm.kaala.is_some() {
+            continue;
+        }
+        if tm.month_type.as_deref() != Some(month_type) || tm.anga_type.as_deref() != Some("day") {
+            continue;
+        }
+        let Some(mn) = &tm.month_number else { continue };
+        if !mn.contains(month_f as i64) {
+            continue;
+        }
+        let Some(anga_number) = tm.anga_number else {
+            continue;
+        };
+        if !days.contains(&anga_number) {
+            continue;
+        }
+        let iv = if month_type == "gregorian" {
+            Some((day.julian_day_start, day.julian_day_start + 1.0))
+        } else {
+            Some((day.jd_sunrise, day.jd_next_sunrise))
+        };
+        collection.add_festival(&rule.id, date, iv);
+    }
+}
+
+/// Port of apply_month_anga_events for the pair ending at index `idx`
+/// (day_panchaanga = dailies[idx], p0 = dailies[idx-1]).
+#[allow(clippy::too_many_arguments)]
+fn apply_month_anga_events(
+    eph: &Ephemeris,
+    dailies: &[DailyPanchaanga],
+    dates: &[CivilDate],
+    idx: usize,
+    month_type: &str,
+    kind: AngaKind,
+    anga_type_str: &str,
+    collection: &mut FestivalCollection,
+    rules: &[Rule],
+    ayanamsha: Ayanamsha,
+    opts: &RuleLookupOptions,
+) -> Result<(), String> {
+    if idx == 0 {
+        return Ok(());
+    }
+    let (p0_idx, p1_idx) = (idx - 1, idx);
+    let p0 = &dailies[p0_idx];
+    let p1 = &dailies[p1_idx];
+    let month_param = day_month_value_of(dailies, dates, p1_idx, month_type);
+    let num = anga_type_of(kind).unwrap().num_angas;
+    for rule in rules {
+        if !month_anga_candidate(eph, dailies, dates, p0_idx, p1_idx, rule, month_type, anga_type_str, ayanamsha)? {
+            continue;
+        }
+        let tm = rule.timing.as_ref().unwrap();
+        let kaala_raw = tm.kaala().to_string();
+        let priority = tm.priority().to_string();
+        let target = tm.anga_number.unwrap() as i32;
+        let (Some(b0), Some(b1)) = (
+            boundary_angas(eph, p0, &kaala_raw, kind, ayanamsha, opts)?,
+            boundary_angas(eph, p1, &kaala_raw, kind, ayanamsha, opts)?,
+        ) else {
+            continue;
+        };
+        let mut decision = decide_priority(eph, &b0, &b1, target, num, kind, &kaala_raw, &priority, ayanamsha)?;
+        // After a look-ahead re-decision the pair is (today, tomorrow),
+        // so fday indexes into that pair, not the original one.
+        let mut fday_base = p0_idx;
+        if matches!(priority.as_str(), "vyaapti" | "paraviddha")
+            && decision == Some(1)
+            && !rule.id.contains("anadhyAyaH")
+        {
+            if p1_idx + 1 < dailies.len() {
+                let tomorrow = &dailies[p1_idx + 1];
+                if let Some(bt) = boundary_angas(eph, tomorrow, &kaala_raw, kind, ayanamsha, opts)? {
+                    if bt.start == target || bt.end == target {
+                        decision = decide_priority(
+                            eph, &b1, &bt, target, num, kind, &kaala_raw, &priority, ayanamsha,
+                        )?;
+                        fday_base = p1_idx;
+                    }
+                }
+            }
+        }
+        let Some(fday) = decision else {
+            continue;
+        };
+        let fday_idx = fday_base + fday;
+        let fday_date = dates[fday_idx];
+        if !should_assign_festival(collection, &dailies[fday_idx], fday_date, rule, opts)? {
+            continue;
+        }
+        // Replace-previous logic.
+        let existing = collection.days_of(&rule.id);
+        if let Some(&prev_date) = existing.iter().max() {
+            if let Some(prev_idx) = dates.iter().position(|d| *d == prev_date) {
+                let same_month = if month_type == "lunar_month" {
+                    day_month_value_of(dailies, dates, prev_idx, month_type) == month_param
+                } else {
+                    month_at_kaala(&dailies[prev_idx], prev_date, month_type, &kaala_raw, opts)?
+                        == month_at_kaala(&dailies[fday_idx], fday_date, month_type, &kaala_raw, opts)?
+                };
+                let mn0 = tm.month_number.as_ref().and_then(|m| m.single()).unwrap_or(0);
+                if mn0 != 0
+                    && date_diff_days(fday_date, prev_date) <= 32
+                    && same_month
+                {
+                    collection.delete_festival_date(&rule.id, prev_date);
+                }
+            }
+        }
+        add_festival_on(collection, dailies, dates, &rule.id, fday_date);
+    }
+    Ok(())
+}
+
+/// Port of apply_anga_intersection_events.
+#[allow(clippy::too_many_arguments)]
+fn apply_intersection_events(
+    eph: &Ephemeris,
+    dailies: &[DailyPanchaanga],
+    dates: &[CivilDate],
+    core_start: usize,
+    core_end: usize,
+    collection: &mut FestivalCollection,
+    rules: &[Rule],
+    ayanamsha: Ayanamsha,
+    pancha_jd_start: f64,
+    pancha_jd_end: f64,
+) -> Result<(), String> {
+    for rule in rules {
+        let Some(tm) = &rule.timing else { continue };
+        if tm.nirnaya.is_some() {
+            continue;
+        }
+        let Some(groups_raw) = &tm.intersection_groups else {
+            continue;
+        };
+        let mut groups: Vec<Vec<(AngaKind, Vec<i32>)>> = Vec::new();
+        for g in groups_raw {
+            let mut group = Vec::new();
+            for spec in g {
+                let Some(kind) = kind_from_str(&spec.anga_type) else {
+                    continue;
+                };
+                group.push((kind, resolve_anga_numbers(spec)?));
+            }
+            groups.push(group);
+        }
+        let window = tm.window().to_string();
+        if window == "full_period" {
+            for group in &groups {
+                let refs: Vec<(AngaKind, &[i32])> =
+                    group.iter().map(|(k, v)| (*k, v.as_slice())).collect();
+                assign_anga_intersection(
+                    eph,
+                    dailies,
+                    dates,
+                    collection,
+                    ayanamsha,
+                    pancha_jd_start,
+                    pancha_jd_end,
+                    &rule.id,
+                    &refs,
+                    pancha_jd_start,
+                    pancha_jd_end,
+                )?;
+            }
+        } else {
+            for d in core_start..core_end.min(dailies.len()) {
+                let day = &dailies[d];
+                if !month_matches(day, dates[d], tm.month_type.as_deref(), &tm.month_number) {
+                    continue;
+                }
+                let (jd_start, jd_end) = match window.as_str() {
+                    "sunrise_to_sunset" => (day.jd_sunrise, day.jd_sunset),
+                    "sunrise_to_next_sunrise" => (day.jd_sunrise, day.jd_next_sunrise),
+                    "padded_1_day" => (day.jd_sunrise - 1.0, day.jd_sunset + 2.0),
+                    other => return Err(format!("unknown window {other:?} for {}", rule.id)),
+                };
+                for group in &groups {
+                    let refs: Vec<(AngaKind, &[i32])> =
+                        group.iter().map(|(k, v)| (*k, v.as_slice())).collect();
+                    assign_anga_intersection(
+                        eph,
+                        dailies,
+                        dates,
+                        collection,
+                        ayanamsha,
+                        pancha_jd_start,
+                        pancha_jd_end,
+                        &rule.id,
+                        &refs,
+                        jd_start,
+                        jd_end,
+                    )?;
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Port of apply_vaara_conditioned_events.
+#[allow(clippy::too_many_arguments)]
+fn apply_vaara_conditioned_events(
+    eph: &Ephemeris,
+    dailies: &[DailyPanchaanga],
+    dates: &[CivilDate],
+    core_start: usize,
+    core_end: usize,
+    collection: &mut FestivalCollection,
+    rules: &[Rule],
+    ayanamsha: Ayanamsha,
+    opts: &RuleLookupOptions,
+) -> Result<(), String> {
+    for rule in rules {
+        let Some(tm) = &rule.timing else { continue };
+        if tm.nirnaya.is_some() || (tm.vaara.is_none() && tm.angas.is_none()) {
+            continue;
+        }
+        let vaara_index = match &tm.vaara {
+            Some(v) => Some(resolve_vaara_index(v)?),
+            None => None,
+        };
+        // Target anga groups: OR within, AND across.
+        let mut groups: Vec<Vec<(AngaKind, i32)>> = Vec::new();
+        if let Some(angas) = &tm.angas {
+            for spec in angas {
+                let Some(kind) = kind_from_str(&spec.anga_type) else {
+                    continue;
+                };
+                let mut g = Vec::new();
+                for n in resolve_anga_numbers(spec)? {
+                    g.push((kind, n));
+                }
+                groups.push(g);
+            }
+        } else if let (Some(at), Some(an)) = (&tm.anga_type, tm.anga_number) {
+            if let Some(kind) = kind_from_str(at) {
+                groups.push(vec![(kind, an as i32)]);
+            }
+        }
+        let kaala_raw = tm.kaala.clone().unwrap_or_else(|| "dinamaana".to_string());
+        for d in core_start..core_end.min(dailies.len()) {
+            let day = &dailies[d];
+            if let Some(vi) = vaara_index {
+                if weekday_of(dates[d]) + 1 != vi {
+                    continue;
+                }
+            }
+            if !month_matches(day, dates[d], tm.month_type.as_deref(), &tm.month_number) {
+                continue;
+            }
+            if !groups.is_empty() {
+                let Some(iv) = day.interval_by_name(&kaala_raw, opts.aparaahna_as_second_half, opts.prefer_eight_fold) else {
+                    continue;
+                };
+                let mut all_touch = true;
+                for group in &groups {
+                    let mut any_touch = false;
+                    for &(kind, target) in group {
+                        if kind == AngaKind::Vara {
+                            if weekday_of(dates[d]) + 1 == target {
+                                any_touch = true;
+                            }
+                            continue;
+                        }
+                        let spans = spans_for_kind(eph, day, kind, ayanamsha)?;
+                        if spans_in_interval(&spans, iv.jd_start, iv.jd_end)
+                            .iter()
+                            .any(|s| s.index == target)
+                        {
+                            any_touch = true;
+                            break;
+                        }
+                    }
+                    if !any_touch {
+                        all_touch = false;
+                        break;
+                    }
+                }
+                if !all_touch {
+                    continue;
+                }
+            }
+            add_festival_on(collection, dailies, dates, &rule.id, dates[d]);
+        }
+    }
+    Ok(())
+}
+
+/// Port of apply_month_transition_events.
+fn apply_month_transition_events(
+    dailies: &[DailyPanchaanga],
+    dates: &[CivilDate],
+    collection: &mut FestivalCollection,
+    rules: &[Rule],
+    opts: &RuleLookupOptions,
+) -> Result<(), String> {
+    for rule in rules {
+        let Some(tm) = &rule.timing else { continue };
+        if tm.nirnaya.is_some() || tm.anga_type.as_deref() != Some("day") || tm.kaala.is_none() {
+            continue;
+        }
+        let month_type = tm.month_type.as_deref().unwrap_or("");
+        if month_type != "sidereal_solar_month" && month_type != "tropical" && month_type != "tropical_month" {
+            continue;
+        }
+        let Some(target_day) = tm.anga_number else { continue };
+        let Some(target_month) = tm.month_number.as_ref().and_then(|m| m.single()) else {
+            continue;
+        };
+        let kaala_raw = tm.kaala.as_ref().unwrap();
+        for d in 0..dailies.len().saturating_sub(1) {
+            let day = &dailies[d];
+            let (month, mday, trans) = day_month_day_trans(day, dates[d], month_type);
+            if month as i64 == target_month && mday as i64 == target_day {
+                let Some(iv) = day.interval_by_name(kaala_raw, opts.aparaahna_as_second_half, opts.prefer_eight_fold) else {
+                    continue;
+                };
+                match trans {
+                    None => add_festival_on(collection, dailies, dates, &rule.id, dates[d]),
+                    Some(t) if t < iv.jd_start => {
+                        add_festival_on(collection, dailies, dates, &rule.id, dates[d])
+                    }
+                    Some(_) => add_festival_on(collection, dailies, dates, &rule.id, dates[d + 1]),
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Port of RuleLookupAssigner.apply_festival_from_rules_repos()
+/// (phase 1: month-day, month-anga, intersection, vaara-conditioned,
+/// month-transition; relative events stay in Python for now).
+#[allow(clippy::too_many_arguments)]
+pub fn assign_rule_lookup(
+    eph: &Ephemeris,
+    dailies: &[DailyPanchaanga],
+    dates: &[CivilDate],
+    core_start: usize,
+    core_end: usize,
+    collection: &mut FestivalCollection,
+    rules: &[Rule],
+    ayanamsha: Ayanamsha,
+    pancha_jd_start: f64,
+    pancha_jd_end: f64,
+    opts: &RuleLookupOptions,
+) -> Result<(), String> {
+    for idx in 0..dailies.len() {
+        apply_month_day_events(dailies, dates, idx, "sidereal_solar_month", collection, rules);
+        apply_month_day_events(dailies, dates, idx, "tropical", collection, rules);
+        apply_month_day_events(dailies, dates, idx, "gregorian", collection, rules);
+        apply_month_anga_events(
+            eph, dailies, dates, idx, "sidereal_solar_month", AngaKind::Tithi, "tithi",
+            collection, rules, ayanamsha, opts,
+        )?;
+        apply_month_anga_events(
+            eph, dailies, dates, idx, "sidereal_solar_month", AngaKind::Nakshatra, "nakshatra",
+            collection, rules, ayanamsha, opts,
+        )?;
+        apply_month_anga_events(
+            eph, dailies, dates, idx, "sidereal_solar_month", AngaKind::Yoga, "yoga",
+            collection, rules, ayanamsha, opts,
+        )?;
+        apply_month_anga_events(
+            eph, dailies, dates, idx, "lunar_month", AngaKind::Tithi, "tithi",
+            collection, rules, ayanamsha, opts,
+        )?;
+        apply_month_anga_events(
+            eph, dailies, dates, idx, "lunar_month", AngaKind::Nakshatra, "nakshatra",
+            collection, rules, ayanamsha, opts,
+        )?;
+        apply_month_anga_events(
+            eph, dailies, dates, idx, "lunar_month", AngaKind::Yoga, "yoga",
+            collection, rules, ayanamsha, opts,
+        )?;
+    }
+    apply_intersection_events(
+        eph, dailies, dates, core_start, core_end, collection, rules, ayanamsha,
+        pancha_jd_start, pancha_jd_end,
+    )?;
+    apply_vaara_conditioned_events(
+        eph, dailies, dates, core_start, core_end, collection, rules, ayanamsha, opts,
+    )?;
+    apply_month_transition_events(dailies, dates, collection, rules, opts)?;
     Ok(())
 }

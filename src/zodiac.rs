@@ -83,6 +83,19 @@ pub const TROPICAL_MONTH: AngaType = AngaType {
     mean_period_days: 365.242,
 };
 
+/// Tithi pāda (120): (Moon - Sun) / 3°.
+pub const TITHI_PADA: AngaType = AngaType {
+    num_angas: 120,
+    body_weights: &[(Body::Moon, 1.0), (Body::Sun, -1.0)],
+    mean_period_days: 29.530588,
+};
+/// Nakṣatra pāda (108), Moon-only.
+pub const NAKSHATRA_PADA: AngaType = AngaType {
+    num_angas: 108,
+    body_weights: &[(Body::Moon, 1.0)],
+    mean_period_days: 27.321661,
+};
+
 pub fn graha_rashi(body: Body) -> AngaType {
     let mean_period_days = match body {
         Body::Sun => 365.242,

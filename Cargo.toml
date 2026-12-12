@@ -9,6 +9,7 @@ repository = "https://github.com/jyotisham/jyotishar"
 [dependencies]
 zip = { version = "2", features = ["deflate"] }
 serde_json = "1"
+toml = "0.8"
 
 [profile.release]
 lto = true

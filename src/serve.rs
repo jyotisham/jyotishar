@@ -410,11 +410,16 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
     let lunar = parse_lunar(req)?;
     let want_festivals = req.get("festivals").and_then(|v| v.as_bool()).unwrap_or(false);
     let want_solar = req.get("festivals_solar").and_then(|v| v.as_bool()).unwrap_or(false);
+    let want_rule_lookup = req
+        .get("festivals_rule_lookup")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
 
-    // Two prior-padding days (as in Python's Panchaanga) + one posterior
-    // day so look-ahead assigners (vishesha mahashivaratri) have d+1.
+    // Two prior-padding days (as in Python's Panchaanga) + posterior
+    // days so look-ahead assigners have d+1/d+2 (vishesha mahashivaratri,
+    // month-anga look-ahead).
     let compute_start = festival::date_add_days(start, -2);
-    let compute_end = festival::date_add_days(end, 1);
+    let compute_end = festival::date_add_days(end, if want_rule_lookup { 2 } else { 1 });
     let n = (festival::date_diff_days(compute_end, compute_start) + 1) as usize;
 
     let mut dailies: Vec<DailyPanchaanga> = Vec::with_capacity(n);
@@ -437,7 +442,7 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
         .collect();
 
     let mut festivals_json = Map::new();
-    if want_festivals || want_solar {
+    if want_festivals || want_solar || want_rule_lookup {
         // rules_dir: a single directory, or a list of directories whose
         // rule names are unioned (Python passes its RulesRepos here).
         let dirs: Vec<String> = match req.get("rules_dir") {
@@ -484,6 +489,42 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
                     }
                 }
             }
+        }
+        // Rule-lookup engine first (Python pipeline order), then Solar.
+        if want_rule_lookup {
+            let julian_to_gregorian = req
+                .get("julian_handling")
+                .and_then(|v| v.as_str())
+                .map_or(true, |s| s != "as_gregorian");
+            let rules = festival::load_rules(&dirs, julian_to_gregorian)?;
+            if rules.is_empty() {
+                return Err(format!("no festival rules found under {dirs:?}"));
+            }
+            let pancha_jd_start = crate::time::gregorian_to_jd(start.0, start.1, start.2, 0.0);
+            let pancha_jd_end = crate::time::gregorian_to_jd(end.0, end.1, end.2, 0.0);
+            let opts = festival::RuleLookupOptions {
+                aparaahna_as_second_half: req
+                    .get("aparaahna_as_second_half")
+                    .and_then(|v| v.as_bool())
+                    .unwrap_or(false),
+                prefer_eight_fold: req
+                    .get("prefer_eight_fold_day_division")
+                    .and_then(|v| v.as_bool())
+                    .unwrap_or(false),
+            };
+            festival::assign_rule_lookup(
+                eph,
+                &dailies,
+                &dates,
+                2,
+                2 + days.len(),
+                &mut collection,
+                &rules,
+                ayanamsha,
+                pancha_jd_start,
+                pancha_jd_end,
+                &opts,
+            )?;
         }
         // Solar assigner (full prepared sequence incl. prior padding,
         // core = indices 2..2+core_len), then Vaara on core days only

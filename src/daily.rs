@@ -596,6 +596,248 @@ impl DailyPanchaanga {
     }
 }
 
+/// Devanagari kaāla name -> Python interval attribute name (reverse of
+/// temporal/names.py `python_to_devanaagarii`); unknown names pass
+/// through unchanged (English names, "full_day", "julian_day", ...).
+pub fn devanagarii_to_python(name: &str) -> &'static str {
+    match name {
+        "ब्राह्मं मुहूर्तम्" => "braahma",
+        "प्रातः" => "praatah",
+        "अपराह्णः" => "aparaahna",
+        "अपराह्णः~(त्रेधा)" => "aparaahna3",
+        "साङ्गवः" => "saangava",
+        "मध्याह्नः" => "madhyaahna",
+        "मध्याह्नः~(त्रेधा)" => "madhyaahna3",
+        "सायाह्नः" => "saayaahna",
+        "प्रदोषः" => "pradosha",
+        "सायंसन्ध्यावन्दनकालः" => "saayam_sandhyaa",
+        "प्रातःसन्ध्यावन्दनकालः" => "praatas_sandhyaa",
+        "मध्यरात्रिः" => "madhyaraatri",
+        "निशीथः" => "nishiitha",
+        "राहुकालः" => "raahu",
+        "गुलिककालः" => "gulika",
+        "रात्रौ गुलिककालः" => "raatri_gulika",
+        "यमघण्टः" => "yama",
+        "रात्रौ यमघण्टः" => "raatri_yama",
+        "रात्रौ यामाः" => "raatri_yaama",
+        "रात्रौ यामः १" => "raatri_yaama_1",
+        "रात्रौ यामः २" => "raatri_yaama_2",
+        "रात्रौ यामः ३" => "raatri_yaama_3",
+        "रात्रौ यामः ४" => "raatri_yaama_4",
+        "अह्नि यामाः" => "ahar_yaama",
+        "अह्नि यामः १" => "ahar_yaama_1",
+        "अह्नि यामः २" => "ahar_yaama_2",
+        "अह्नि यामः ३" => "ahar_yaama_3",
+        "अह्नि यामः ४" => "ahar_yaama_4",
+        "श्राद्धारम्भ-कालः (मुख्यः)" => "shraaddhaarambha_mukhya",
+        "श्राद्धारम्भ-कालः (गौणः)" => "shraaddhaarambha_gauna",
+        "श्राद्ध-कालः" => "shraaddha_kaala",
+        "शयनकालः" => "shayana",
+        "दिनान्तम्" => "dinaanta",
+        "प्राक्तनारुणोदयः" => "preceding_arunodaya",
+        "माध्याह्निकसन्ध्यावन्दनकालः" => "maadhyaahnika_sandhyaa",
+        "पूर्वाह्णः" => "puurvaahna",
+        "पूर्वाह्णः~(त्रेधा)" => "puurvaahna3",
+        "पूर्वरात्रिः~(त्रेधा)" => "puurvaraatri3",
+        "रात्रिमानम्" => "raatrimaana",
+        "दिनमानम्" => "dinamaana",
+        "सूर्योदयः" => "sunrise",
+        "सूर्यास्तमयः" => "sunset",
+        "चन्द्रोदयः" => "moonrise",
+        "रौद्रः" => "raudra",
+        "चैत्रः" => "chaitra",
+        "मैत्रः" => "maitra",
+        "सालकटः" => "saalakata",
+        "सावित्रः" => "saavitra",
+        "जयन्तः" => "jayanta",
+        "गान्धर्वः" => "gaandharva",
+        "कुतपः" => "kutapa",
+        "रौहिणः" => "rauhina",
+        "विरिञ्चिः" => "virinchi",
+        "विजयः" => "vijaya",
+        "नैर्‌ऋतः" => "nairrita",
+        "महेन्द्रः" => "mahendra",
+        "वरुणः" => "varuna",
+        "बोधः" => "bodha",
+        "शङ्करः" => "shankara",
+        "अजपात्" => "ajapaat",
+        "अहिर्बुध्न्यः" => "ahirbudhnya",
+        "पूषकः" => "puushaka",
+        "आश्विनः" => "aashvina",
+        "याम्यः" => "yaamyava",
+        "आह्नेयः" => "aahneya",
+        "वैधात्रः" => "vaidhaatra",
+        "चान्द्रः" => "chaandra",
+        "आदितेयः" => "aaditeya",
+        "जैवः" => "jaiva",
+        "वैष्णवः" => "vaishnava",
+        "सौरः" => "saura",
+        "ब्राह्मः" => "succeeding_braahma",
+        "नाभस्वतः" => "naabhasvata",
+        "दुर्मुहूर्तः १" => "durmuhurta1",
+        "दुर्मुहूर्तः २" => "durmuhurta2",
+        _ => "",
+    }
+}
+
+impl DailyPanchaanga {
+    /// Port of DailyPanchaanga.get_interval: resolve a kaāla/interval
+    /// name (Devanagari or English) to this day's interval, honouring
+    /// the aparaahna-as-second-half and prefer-eight-fold options.
+    /// Returns None when the name is unknown (Python cold crash sites
+    /// become None here; callers treat as no-match).
+    pub fn interval_by_name(
+        &self,
+        raw_name: &str,
+        aparaahna_as_second_half: bool,
+        prefer_eight_fold: bool,
+    ) -> Option<Interval> {
+        let translated = devanagarii_to_python(raw_name);
+        let name: &str = if translated.is_empty() { raw_name } else { translated };
+        let p = &self.periods;
+        let f = &p.fifteen_fold_division;
+        let e8 = &p.eight_fold_division;
+        let iv = |i: Interval| Some(i);
+        match name {
+            "moonrise" => {
+                let jd = *self.graha_rise_jd.get(&Body::Moon)?;
+                return iv(Interval { jd_start: jd, jd_end: jd });
+            }
+            "sunrise" => {
+                return iv(Interval {
+                    jd_start: self.jd_sunrise,
+                    jd_end: self.jd_sunrise,
+                })
+            }
+            "sunset" => {
+                return iv(Interval {
+                    jd_start: self.jd_sunset,
+                    jd_end: self.jd_sunset,
+                })
+            }
+            "full_day" => {
+                return iv(Interval {
+                    jd_start: self.jd_sunrise,
+                    jd_end: self.jd_next_sunrise,
+                })
+            }
+            "julian_day" => {
+                return iv(Interval {
+                    jd_start: self.julian_day_start,
+                    jd_end: self.julian_day_start + 1.0,
+                })
+            }
+            "aparaahna" => {
+                return iv(if aparaahna_as_second_half {
+                    p.aparaahna
+                } else {
+                    f.aparaahna
+                })
+            }
+            _ => {}
+        }
+        let lookup_top = |n: &str| -> Option<Interval> {
+            Some(match n {
+                "dinamaana" => p.dinamaana,
+                "puurvaahna" => p.puurvaahna,
+                "aparaahna" => p.aparaahna,
+                "raatrimaana" => p.raatrimaana,
+                _ => return None,
+            })
+        };
+        let lookup_fifteen = |n: &str| -> Option<Interval> {
+            Some(match n {
+                "preceding_arunodaya" => f.preceding_arunodaya,
+                "braahma" => f.braahma,
+                "praatah" => f.praatah,
+                "saangava" => f.saangava,
+                "madhyaahna" => f.madhyaahna,
+                "aparaahna" => f.aparaahna,
+                "saayaahna" => f.saayaahna,
+                "puurvaahna3" => f.puurvaahna3,
+                "madhyaahna3" => f.madhyaahna3,
+                "aparaahna3" => f.aparaahna3,
+                "puurvaraatri3" => f.puurvaraatri3,
+                "praatas_sandhyaa" => f.praatas_sandhyaa,
+                "maadhyaahnika_sandhyaa" => f.maadhyaahnika_sandhyaa,
+                "saayam_sandhyaa" => f.saayam_sandhyaa,
+                "pradosha" => f.pradosha,
+                "madhyaraatri" => f.madhyaraatri,
+                "nishiitha" => f.nishiitha,
+                "shraaddhaarambha_mukhya" => f.shraaddhaarambha_mukhya,
+                "shraaddhaarambha_gauna" => f.shraaddhaarambha_gauna,
+                "shraaddha_kaala" => f.shraaddha_kaala,
+                "raudra" => f.raudra,
+                "chaitra" => f.chaitra,
+                "maitra" => f.maitra,
+                "saalakata" => f.saalakata,
+                "saavitra" => f.saavitra,
+                "jayanta" => f.jayanta,
+                "gaandharva" => f.gaandharva,
+                "kutapa" => f.kutapa,
+                "rauhina" => f.rauhina,
+                "virinchi" => f.virinchi,
+                "vijaya" => f.vijaya,
+                "nairrita" => f.nairrita,
+                "mahendra" => f.mahendra,
+                "varuna" => f.varuna,
+                "bodha" => f.bodha,
+                "shankara" => f.shankara,
+                "ajapaat" => f.ajapaat,
+                "ahirbudhnya" => f.ahirbudhnya,
+                "puushaka" => f.puushaka,
+                "aashvina" => f.aashvina,
+                "yaamyava" => f.yaamyava,
+                "aahneya" => f.aahneya,
+                "vaidhaatra" => f.vaidhaatra,
+                "chaandra" => f.chaandra,
+                "aaditeya" => f.aaditeya,
+                "jaiva" => f.jaiva,
+                "vaishnava" => f.vaishnava,
+                "saura" => f.saura,
+                "succeeding_braahma" => f.succeeding_braahma,
+                "naabhasvata" => f.naabhasvata,
+                "durmuhurta1" => f.durmuhurta1?,
+                "durmuhurta2" => f.durmuhurta2?,
+                _ => return None,
+            })
+        };
+        let lookup_eight = |n: &str| -> Option<Interval> {
+            Some(match n {
+                "raahu" => e8.raahu,
+                "yama" => e8.yama,
+                "gulika" => e8.gulika,
+                "raatri_gulika" => e8.raatri_gulika,
+                "raatri_yama" => e8.raatri_yama,
+                "shayana" => e8.shayana,
+                "dinaanta" => e8.dinaanta,
+                "praatah" => e8.praatah,
+                "saangava" => e8.saangava,
+                "madhyaahna" => e8.madhyaahna,
+                "aparaahna" => e8.aparaahna,
+                "saayaahna" => e8.saayaahna,
+                "raatri_yaama_1" => e8.raatri_yaama[0],
+                "raatri_yaama_2" => e8.raatri_yaama[1],
+                "raatri_yaama_3" => e8.raatri_yaama[2],
+                "raatri_yaama_4" => e8.raatri_yaama[3],
+                "ahar_yaama_1" => e8.ahar_yaama[0],
+                "ahar_yaama_2" => e8.ahar_yaama[1],
+                "ahar_yaama_3" => e8.ahar_yaama[2],
+                "ahar_yaama_4" => e8.ahar_yaama[3],
+                _ => return None,
+            })
+        };
+        if let Some(v) = lookup_top(name) {
+            return Some(v);
+        }
+        if prefer_eight_fold {
+            lookup_eight(name).or_else(|| lookup_fifteen(name))
+        } else {
+            lookup_fifteen(name).or_else(|| lookup_eight(name))
+        }
+    }
+}
+
 /// Port of MultiLunarPhaseSolarMonthAdhikaAssigner._get_month + set_date
 /// shortcut logic (and, for SolsticePostDark10, of
 /// SolsticePostDark10AdhikaAssigner.set_date — see

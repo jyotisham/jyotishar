@@ -244,6 +244,16 @@ fn handle_eclipse(eph: &Ephemeris, req: &Map<String, Value>, solar: bool) -> Res
     Ok(json!({"ok": true, "result": info.as_ref().map(eclipse_json)}))
 }
 
+fn handle_star(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
+    // Only Spica is catalogued (Python's _STAR_CATALOG has no others).
+    let star = req.get("star").and_then(|v| v.as_str()).unwrap_or("");
+    if star != "spica" {
+        return Err(format!("unknown star {star:?} (only \"spica\" is supported)"));
+    }
+    let lon = eph.spica_longitude(req_f64(req, "jd")?);
+    Ok(json!({"ok": true, "result": lon}))
+}
+
 fn handle_ascendant(req: &Map<String, Value>) -> Result<Value, String> {
     let lon = ascendant_longitude(req_f64(req, "jd")?, req_f64(req, "lat")?, req_f64(req, "lon")?);
     Ok(json!({"ok": true, "result": lon}))
@@ -545,11 +555,12 @@ pub fn handle_request(eph: &Ephemeris, line: &str) -> Value {
         "set" => handle_rise_set(eph, req, false),
         "ascendant" => handle_ascendant(req),
         "phenomena" => handle_phenomena(eph, req),
+        "star" => handle_star(eph, req),
         "solar_eclipse" => handle_eclipse(eph, req, true),
         "lunar_eclipse" => handle_eclipse(eph, req, false),
         "ping" => return json!({"ok": true, "pong": true}),
         other => Err(format!(
-            "unknown op {other:?} (want daily|range|ecliptic|equatorial|altaz|rise|set|ascendant|phenomena|solar_eclipse|lunar_eclipse|ping)"
+            "unknown op {other:?} (want daily|range|ecliptic|equatorial|altaz|rise|set|ascendant|phenomena|star|solar_eclipse|lunar_eclipse|ping)"
         )),
     };
     match result {

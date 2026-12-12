@@ -1,0 +1,14 @@
+[package]
+name = "jyotishar"
+version = "0.1.0"
+edition = "2021"
+description = "Pañcāṅga (Vedic calendar) computations in Rust: ephemeris, tithi/nakṣatra/yoga/karaṇa/rāśi spans and daily sunrise-day angas. Port of jyotisham/jyotisha."
+license = "MIT"
+repository = "https://github.com/jyotisham/jyotishar"
+
+[dependencies]
+zip = { version = "2", features = ["deflate"] }
+serde_json = "1"
+
+[profile.release]
+lto = true

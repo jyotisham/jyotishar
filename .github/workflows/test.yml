@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cache packed DE441 kernel
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/jyotisha/de441_helio_packed.npz
+          key: de441_helio_packed-v0.1.0
+      - name: Download packed DE441 kernel if cache miss
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/jyotisha
+          if [ ! -f ~/.cache/jyotisha/de441_helio_packed.npz ]; then
+            curl -fsSL -o ~/.cache/jyotisha/de441_helio_packed.npz \
+              https://github.com/jyotisham/grahachAra/releases/download/v0.1.0/de441_helio_packed.npz
+          fi
+      - name: Test
+        run: cargo test --release

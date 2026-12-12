@@ -1,0 +1,111 @@
+//! jyotishar CLI: print one day's core pañcāṅga.
+//!
+//! Usage:
+//!   jyotishar daily YYYY-MM-DD --lat 13.09 --lon 80.27 [--tz-offset 5.5]
+//!       [--kernel PATH] [--ayanamsha chitra|lahiri|none]
+
+use std::process::ExitCode;
+
+use jyotishar::daily::DailyPanchaanga;
+use jyotishar::ephemeris::Ephemeris;
+use jyotishar::kernel::PackedKernel;
+use jyotishar::time::jd_to_gregorian;
+use jyotishar::zodiac::Ayanamsha;
+
+fn fmt_local(jd_utc: f64, offset_hours: f64) -> String {
+    let (_, _, _, hour) = jd_to_gregorian(jd_utc + offset_hours / 24.0);
+    let total_min = (hour * 60.0).floor() as i64;
+    format!("{:02}:{:02}", total_min / 60, total_min % 60)
+}
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.is_empty() || args[0] != "daily" || args.len() < 2 {
+        eprintln!("usage: jyotishar daily YYYY-MM-DD --lat <deg> --lon <deg> [--tz-offset <hours>] [--kernel <path>] [--ayanamsha chitra|lahiri|none]");
+        return ExitCode::from(2);
+    }
+    let (mut lat, mut lon, mut tz, mut kernel_path, mut ayanamsha) =
+        (13.09f64, 80.27f64, 5.5f64, None::<String>, Ayanamsha::ChitraAt180);
+    let mut i = 2;
+    while i < args.len() {
+        let f = |i: usize| -> String { args.get(i + 1).cloned().unwrap_or_default() };
+        match args[i].as_str() {
+            "--lat" => lat = f(i).parse().unwrap_or(lat),
+            "--lon" => lon = f(i).parse().unwrap_or(lon),
+            "--tz-offset" => tz = f(i).parse().unwrap_or(tz),
+            "--kernel" => kernel_path = Some(f(i)),
+            "--ayanamsha" => {
+                ayanamsha = match f(i).as_str() {
+                    "lahiri" => Ayanamsha::RashtriyaPanchangaTracking,
+                    "none" => Ayanamsha::VernalEquinoxAt0,
+                    _ => Ayanamsha::ChitraAt180,
+                }
+            }
+            other => {
+                eprintln!("unknown flag {other}");
+                return ExitCode::from(2);
+            }
+        }
+        i += 2;
+    }
+    let date_parts: Vec<i64> = args[1]
+        .split('-')
+        .map(|s| s.parse::<i64>().unwrap_or(0))
+        .collect();
+    if date_parts.len() != 3 {
+        eprintln!("date must be YYYY-MM-DD");
+        return ExitCode::from(2);
+    }
+    let kernel = match kernel_path {
+        Some(p) => PackedKernel::open(std::path::Path::new(&p)),
+        None => match jyotishar::kernel::default_kernel_path() {
+            Some(p) => PackedKernel::open(&p),
+            None => Err("no kernel found: pass --kernel or set JYOTISHAR_KERNEL".to_string()),
+        },
+    };
+    let kernel = match kernel {
+        Ok(k) => k,
+        Err(e) => {
+            eprintln!("kernel: {e}");
+            return ExitCode::from(1);
+        }
+    };
+    let eph = Ephemeris::new(kernel);
+    let day = match DailyPanchaanga::new(
+        &eph,
+        lat,
+        lon,
+        tz,
+        (date_parts[0], date_parts[1], date_parts[2]),
+        ayanamsha,
+        None,
+    ) {
+        Ok(d) => d,
+        Err(e) => {
+            eprintln!("computation failed: {e}");
+            return ExitCode::from(1);
+        }
+    };
+    println!("date {} lat {} lon {} tz-offset {}", args[1], lat, lon, tz);
+    println!("sunrise {}  sunset {}  next sunrise {}", fmt_local(day.jd_sunrise, tz), fmt_local(day.jd_sunset, tz), fmt_local(day.jd_next_sunrise, tz));
+    println!(
+        "tithi@sunrise {}  nakshatra@sunrise {}  yoga@sunrise {}  karana@sunrise {}",
+        day.sunrise_day_angas.tithis.first().map(|s| s.index).unwrap_or(0),
+        day.sunrise_day_angas.nakshatras.first().map(|s| s.index).unwrap_or(0),
+        day.sunrise_day_angas.yogas.first().map(|s| s.index).unwrap_or(0),
+        day.sunrise_day_angas.karanas.first().map(|s| s.index).unwrap_or(0),
+    );
+    for s in &day.sunrise_day_angas.tithis {
+        println!(
+            "  tithi {}: {} -> {}",
+            s.index,
+            s.jd_start.map(|j| fmt_local(j, tz)).unwrap_or_else(|| "-".into()),
+            s.jd_end.map(|j| fmt_local(j, tz)).unwrap_or_else(|| "-".into())
+        );
+    }
+    println!(
+        "solar date at sunset: month {} day {}",
+        day.solar_month_at_sunset, day.solar_day_at_sunset
+    );
+    ExitCode::SUCCESS
+}

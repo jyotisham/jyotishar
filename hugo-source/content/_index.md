@@ -2,7 +2,7 @@
 title: "+Jyotisha rust site"
 ---
 
-{{< figure src="/images/Aryabhata_with_students.jpg" title="" class="thumbnail">}}
+{{< figure src="images/Aryabhata_with_students.jpg" title="" class="thumbnail">}}
 
 Welcome!
 

@@ -1,0 +1,102 @@
+name: Bots
+
+# Daily panchanga posts (moved from jyotisham/jyotisha, where the
+# Python bot package lived). The Rust jyotishar-bot binary computes
+# the day and posts via the Telegram/Discord HTTP APIs.
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+      # minute (0 - 59) hour (0 - 23) day of the month (1 - 31) month (1 - 12) day of the week (0 - 6) UTC
+      # Above should be 6:30 AM IST, but for some reason, it is actuall 8:30AM IST. TODO??
+      # https://github.com/github/feedback/discussions/13454
+  workflow_dispatch:
+    inputs:
+      date:
+        required: false
+        description: 'date Eg. 2023-02-01 (alias of prev_date)'
+      prev_date:
+        required: false
+        description: 'prev_date Eg. 2023-02-01'
+      dry_run:
+        required: true
+        default: false
+        type: boolean
+        description: 'Print messages instead of sending'
+
+jobs:
+  run_bots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      - name: Checkout festival data (from jyotisha repo, sparse)
+        uses: actions/checkout@v7
+        with:
+          repository: jyotisham/jyotisha
+          path: festival-data-src
+          sparse-checkout: |
+            jyotisha/panchaanga/temporal/festival/data
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build jyotishar-bot
+        run: cargo build --release --bin jyotishar-bot
+
+      - name: Fetch packed DE441 kernel (grahachAra)
+        run: |
+          mkdir -p ~/.cache/jyotisha
+          curl -fsSL -o ~/.cache/jyotisha/de441_helio_packed.npz \
+            https://github.com/jyotisham/grahachAra/releases/download/v0.1.0/de441_helio_packed.npz
+
+      - name: Resolve date + dry-run flag
+        id: date
+        env:
+          IN_DATE: ${{ github.event.inputs.date }}
+          IN_PREV_DATE: ${{ github.event.inputs.prev_date }}
+        run: |
+          DATE_ARG="${IN_PREV_DATE:-$IN_DATE}"
+          if [ -z "$DATE_ARG" ]; then DATE_ARG=$(date +'%Y-%m-%d'); fi
+          echo "date=$DATE_ARG" >> "$GITHUB_OUTPUT"
+          DRY=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
+          echo "dry_run=$DRY" >> "$GITHUB_OUTPUT"
+
+      - name: Telegram message
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          DATE_ARG: ${{ steps.date.outputs.date }}
+          DRY_RUN: ${{ steps.date.outputs.dry_run }}
+        run: |
+          ./target/release/jyotishar-bot \
+            --city "sahakAra nagar, bengaLUru" \
+            --system amaanta \
+            --date "$DATE_ARG" --next-day $DRY_RUN \
+            --rules-dir festival-data-src/jyotisha/panchaanga/temporal/festival/data \
+            --kernel "$HOME/.cache/jyotisha/de441_helio_packed.npz" \
+            --telegram-channel-id 1001205695765 \
+            --telegram-token "$TELEGRAM_BOT_TOKEN"
+
+      - name: Discord message
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DATE_ARG: ${{ steps.date.outputs.date }}
+          DRY_RUN: ${{ steps.date.outputs.dry_run }}
+        run: |
+          ./target/release/jyotishar-bot \
+            --city "sahakAra nagar, bengaLUru" \
+            --system amaanta \
+            --date "$DATE_ARG" --next-day $DRY_RUN \
+            --rules-dir festival-data-src/jyotisha/panchaanga/temporal/festival/data \
+            --kernel "$HOME/.cache/jyotisha/de441_helio_packed.npz" \
+            --discord-channel-id 1019492760513953792 \
+            --discord-token "$DISCORD_BOT_TOKEN"

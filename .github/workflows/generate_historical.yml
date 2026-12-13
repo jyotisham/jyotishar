@@ -118,6 +118,7 @@ jobs:
             RULES_FLAGS="--rules-dir festival-data-src/jyotisha/panchaanga/temporal/festival/data"
           fi
           FLAGS=""
+          if [ "${{ inputs.no_fests }}" = "true" ]; then FLAGS="$FLAGS --no-fests"; fi
           if [ "${{ inputs.overwrite }}" = "true" ]; then FLAGS="$FLAGS --overwrite"; fi
           ./target/release/jyotishar $SUBCMD \
             --city "${{ inputs.city }}" \

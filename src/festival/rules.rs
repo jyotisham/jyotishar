@@ -532,7 +532,7 @@ pub(crate) fn stem_of(p: &std::path::Path) -> std::path::PathBuf {
 /// month-day rules are converted (month_number/anga_number become the
 /// Gregorian month/day of that Julian-calendar date in year_start).
 pub fn load_rules(dirs: &[String], julian_to_gregorian: bool) -> Result<Vec<Rule>, String> {
-    load_rules_filtered(dirs, julian_to_gregorian, &[])
+    load_rules_filtered(dirs, julian_to_gregorian, &[], &[])
 }
 
 /// Like load_rules, but skips files whose path contains any of
@@ -544,6 +544,7 @@ pub fn load_rules_filtered(
     dirs: &[String],
     julian_to_gregorian: bool,
     exclude_path_substrs: &[String],
+    include_path_substrs: &[String],
 ) -> Result<Vec<Rule>, String> {
     let mut rules: Vec<Rule> = Vec::new();
     let mut positions: HashMap<String, usize> = HashMap::new();
@@ -565,6 +566,13 @@ pub fn load_rules_filtered(
             if exclude_path_substrs
                 .iter()
                 .any(|excl| path.to_string_lossy().contains(excl.as_str()))
+            {
+                continue;
+            }
+            if !include_path_substrs.is_empty()
+                && !include_path_substrs
+                    .iter()
+                    .any(|incl| path.to_string_lossy().contains(incl.as_str()))
             {
                 continue;
             }

@@ -8,9 +8,8 @@ name: Generate panchAngas
 #     (amaanta + aparaahna-as-second-half + eight-fold preference
 #      + repo/fest-id exclusions; see VISHVASA_FLAGS below)
 #   - sahakAra nagar, bengaLUru x kauNdinyaayana_bhaaskara_gRhya
-#     (solstice system + the same two day-division flags; the
-#      Python system's 3-repo allowlist is NOT mirrored -- the
-#      full rule set loads instead)
+#     (solstice system + the same two day-division flags + the
+#      Python system's 3-repo allowlist via --include-repo-substr)
 #   - Dallas x vishvAsa_bhAskara (dump_dallas)
 # All generation is the Rust `generate-detailed` (ICS + details
 # TOML + summary TSV at canonical paths under site-output/).
@@ -95,7 +94,10 @@ jobs:
           gen --city Chennai --system amaanta
           gen --city "sahakAra nagar, bengaLUru" --system amaanta $VISHVASA_FLAGS
           gen --city "sahakAra nagar, bengaLUru" --system kaundinyayana \
-            --aparaahna-as-second-half --prefer-eight-fold-day-division
+            --aparaahna-as-second-half --prefer-eight-fold-day-division \
+            --include-repo-substr "gRhya/general/" \
+            --include-repo-substr "gRhya/Apastamba/" \
+            --include-repo-substr "luno-tropical/smArta/"
           gen --city Dallas --system amaanta $VISHVASA_FLAGS
 
       - name: Deploy generated ICS/TSV/details to generated-output

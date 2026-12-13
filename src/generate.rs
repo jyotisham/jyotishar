@@ -135,6 +135,7 @@ struct GenArgs {
     prefer_eight: bool,
     julian_as_gregorian: bool,
     exclude_repo_substrs: Vec<String>,
+    include_repo_substrs: Vec<String>,
     exclude_fest_id_patterns: Vec<String>,
 }
 
@@ -159,6 +160,7 @@ fn parse_gen_args(args: &[String]) -> Result<GenArgs, String> {
         prefer_eight: false,
         julian_as_gregorian: false,
         exclude_repo_substrs: Vec::new(),
+        include_repo_substrs: Vec::new(),
         exclude_fest_id_patterns: Vec::new(),
     };
     let (mut start_year, mut end_year): (Option<i64>, Option<i64>) = (None, None);
@@ -191,6 +193,7 @@ fn parse_gen_args(args: &[String]) -> Result<GenArgs, String> {
             "--output-dir" => { output_dir = Some(val(i)?); i += 2; }
             "--rules-dir" => { a.rules_dirs.push(val(i)?); i += 2; }
             "--exclude-repo-substr" => { a.exclude_repo_substrs.push(val(i)?); i += 2; }
+            "--include-repo-substr" => { a.include_repo_substrs.push(val(i)?); i += 2; }
             "--exclude-fest-id-pattern" => { a.exclude_fest_id_patterns.push(val(i)?); i += 2; }
             "--kernel" => { a.kernel_path = Some(val(i)?); i += 2; }
             "--tropical-month-start" => { a.tropical_month_start = val(i)?; i += 2; }
@@ -270,6 +273,7 @@ fn setup_gen(a: &GenArgs) -> Result<GenSetup, String> {
             &a.rules_dirs,
             !a.julian_as_gregorian,
             &exclude_substrs,
+            &a.include_repo_substrs,
         )?;
         let mut by_id: HashMap<String, jyotishar::festival::Rule> = HashMap::new();
         for r in &owned {

@@ -1,0 +1,167 @@
+name: Generate historical calendars
+
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        description: 'City name from places_lat_lon_tz_db.tsv (e.g. Ujjain)'
+        required: true
+        default: 'Ujjain'
+      system:
+        description: 'Computation system preset'
+        required: true
+        default: 'amaanta'
+        type: choice
+        options:
+          - amaanta
+          - purnimanta
+          - full_moon
+          - kaundinyayana
+      start_year:
+        description: 'Start Gregorian year (inclusive)'
+        required: true
+        default: '200'
+      end_year:
+        description: 'End Gregorian year (inclusive)'
+        required: true
+        default: '1299'
+      no_fests:
+        description: 'Skip festival evaluation (recommended for historical ranges)'
+        required: true
+        default: true
+        type: boolean
+      overwrite:
+        description: 'Overwrite existing TSV files'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    name: Shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      - name: Compute shard year slice
+        id: slice
+        env:
+          START_YEAR: ${{ inputs.start_year }}
+          END_YEAR: ${{ inputs.end_year }}
+          SHARD: ${{ matrix.shard }}
+          TOTAL_SHARDS: 12
+        run: |
+          python3 - <<'PY'
+          import math, os
+          s = int(os.environ["START_YEAR"])
+          e = int(os.environ["END_YEAR"])
+          shard = int(os.environ["SHARD"])
+          total = int(os.environ["TOTAL_SHARDS"])
+          n = e - s + 1
+          chunk = math.ceil(n / total)
+          lo = s + shard * chunk
+          hi = min(e, lo + chunk - 1)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fp:
+              fp.write(f"start={lo}\nend={hi}\nskip={'true' if lo > hi else 'false'}\n")
+          print(f"Shard {shard}/{total}: {lo}..{hi} (skip={lo > hi})")
+          PY
+
+      - name: Set up Rust
+        if: steps.slice.outputs.skip != 'true'
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        if: steps.slice.outputs.skip != 'true'
+        uses: Swatinem/rust-cache@v2
+
+      - name: Checkout festival data (from jyotisha repo, sparse)
+        if: steps.slice.outputs.skip != 'true' && inputs.no_fests != true
+        uses: actions/checkout@v7
+        with:
+          repository: jyotisham/jyotisha
+          path: festival-data-src
+          sparse-checkout: |
+            jyotisha/panchaanga/temporal/festival/data
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+
+      - name: Build jyotishar
+        if: steps.slice.outputs.skip != 'true'
+        run: cargo build --release
+
+      - name: Fetch packed DE441 kernel (grahachAra)
+        if: steps.slice.outputs.skip != 'true'
+        run: |
+          mkdir -p ~/.cache/jyotisha
+          curl -fsSL -o ~/.cache/jyotisha/de441_helio_packed.npz \
+            https://github.com/jyotisham/grahachAra/releases/download/v0.1.0/de441_helio_packed.npz
+
+      - name: Generate shard summaries
+        if: steps.slice.outputs.skip != 'true'
+        env:
+          KERNEL: ${{ env.HOME }}/.cache/jyotisha/de441_helio_packed.npz
+        run: |
+          mkdir -p shard_out
+          RULES_FLAGS=""
+          SUBCMD="generate-summary"
+          if [ "${{ inputs.no_fests }}" != "true" ]; then
+            SUBCMD="generate-detailed"
+            RULES_FLAGS="--rules-dir festival-data-src/jyotisha/panchaanga/temporal/festival/data"
+          fi
+          FLAGS=""
+          if [ "${{ inputs.overwrite }}" = "true" ]; then FLAGS="$FLAGS --overwrite"; fi
+          ./target/release/jyotishar $SUBCMD \
+            --city "${{ inputs.city }}" \
+            --system "${{ inputs.system }}" \
+            --start "${{ steps.slice.outputs.start }}" \
+            --end "${{ steps.slice.outputs.end }}" \
+            --output-dir shard_out \
+            --kernel "$KERNEL" \
+            $RULES_FLAGS \
+            $FLAGS
+
+      - name: Upload shard artifact
+        if: steps.slice.outputs.skip != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: historical-shard-${{ matrix.shard }}
+          path: shard_out/
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-generated-output
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      - name: Download and merge all shard artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: historical-shard-*
+          merge-multiple: true
+          path: merged_output
+
+      - name: Push generated calendars to generated-output branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./merged_output
+          publish_branch: generated-output
+          keep_files: true
+          commit_message: "Generate ${{ inputs.city }} (${{ inputs.system }}) ${{ inputs.start_year }}-${{ inputs.end_year }}"

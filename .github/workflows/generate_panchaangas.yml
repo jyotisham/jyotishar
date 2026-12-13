@@ -1,0 +1,108 @@
+name: Generate panchAngas
+
+# Annual generation for the site's featured city/system combos,
+# mirroring the last active Python configuration
+# (writer/generation_project/__main__.py):
+#   - Chennai x amaanta (default system)
+#   - sahakAra nagar, bengaLUru x vishvAsa_bhAskara
+#     (amaanta + aparaahna-as-second-half + eight-fold preference
+#      + repo/fest-id exclusions; see VISHVASA_FLAGS below)
+#   - sahakAra nagar, bengaLUru x kauNdinyaayana_bhaaskara_gRhya
+#     (solstice system + the same two day-division flags; the
+#      Python system's 3-repo allowlist is NOT mirrored -- the
+#      full rule set loads instead)
+#   - Dallas x vishvAsa_bhAskara (dump_dallas)
+# All generation is the Rust `generate-detailed` (ICS + details
+# TOML + summary TSV at canonical paths under site-output/).
+
+on:
+  schedule:
+    - cron: '0 20 31 10 *'
+  workflow_dispatch:
+    inputs:
+      year:
+        default: ''
+        required: false
+        description: 'Eg. 2027'
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      - name: Get target year
+        id: date
+        if: "${{ github.event.inputs.year == '' }}"
+        run: |
+          echo "year=$(date +'%Y' --date='+1 year')" >> $GITHUB_OUTPUT
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Checkout festival data (from jyotisha repo, sparse)
+        uses: actions/checkout@v7
+        with:
+          repository: jyotisham/jyotisha
+          path: festival-data-src
+          sparse-checkout: |
+            jyotisha/panchaanga/temporal/festival/data
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+
+      - name: Build jyotishar
+        run: cargo build --release
+
+      - name: Fetch packed DE441 kernel (grahachAra)
+        run: |
+          mkdir -p ~/.cache/jyotisha
+          curl -fsSL -o ~/.cache/jyotisha/de441_helio_packed.npz \
+            https://github.com/jyotisham/grahachAra/releases/download/v0.1.0/de441_helio_packed.npz
+
+      - name: Regenerate calendars
+        env:
+          YEAR: ${{ steps.date.outputs.year }}${{ github.event.inputs.year }}
+          KERNEL: ${{ env.HOME }}/.cache/jyotisha/de441_helio_packed.npz
+          RULES: festival-data-src/jyotisha/panchaanga/temporal/festival/data
+        run: |
+          set -euo pipefail
+          BIN=./target/release/jyotishar
+          VISHVASA_FLAGS="--aparaahna-as-second-half --prefer-eight-fold-day-division \
+            --exclude-repo-substr kAnchI --exclude-repo-substr mAdhva \
+            --exclude-repo-substr smArta-misc --exclude-repo-substr zRGgErI \
+            --exclude-repo-substr nAyanmAr --exclude-repo-substr sangIta-kRt \
+            --exclude-repo-substr temples \
+            --exclude-fest-id-pattern sthAlIpAkaH_\d+"
+          gen() {
+            echo "== $* (year $YEAR)"
+            $BIN generate-detailed \
+              --start "$YEAR" --end "$YEAR" \
+              --output-dir site-output \
+              --rules-dir "$RULES" \
+              --kernel "$KERNEL" \
+              --overwrite \
+              "$@"
+          }
+          gen --city Chennai --system amaanta
+          gen --city "sahakAra nagar, bengaLUru" --system amaanta $VISHVASA_FLAGS
+          gen --city "sahakAra nagar, bengaLUru" --system kaundinyayana \
+            --aparaahna-as-second-half --prefer-eight-fold-day-division
+          gen --city Dallas --system amaanta $VISHVASA_FLAGS
+
+      - name: Deploy generated ICS/TSV/details to generated-output
+        uses: peaceiris/actions-gh-pages@v4
+        if: ${{ github.event_name != 'pull_request' }}
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site-output
+          publish_branch: generated-output
+          keep_files: true

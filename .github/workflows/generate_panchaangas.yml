@@ -71,10 +71,10 @@ jobs:
       - name: Regenerate calendars
         env:
           YEAR: ${{ steps.date.outputs.year }}${{ github.event.inputs.year }}
-          KERNEL: ${{ env.HOME }}/.cache/jyotisha/de441_helio_packed.npz
           RULES: festival-data-src/jyotisha/panchaanga/temporal/festival/data
         run: |
           set -euo pipefail
+          KERNEL="$HOME/.cache/jyotisha/de441_helio_packed.npz"
           BIN=./target/release/jyotishar
           VISHVASA_FLAGS="--aparaahna-as-second-half --prefer-eight-fold-day-division \
             --exclude-repo-substr kAnchI --exclude-repo-substr mAdhva \

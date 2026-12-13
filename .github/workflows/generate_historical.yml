@@ -108,9 +108,8 @@ jobs:
 
       - name: Generate shard summaries
         if: steps.slice.outputs.skip != 'true'
-        env:
-          KERNEL: ${{ env.HOME }}/.cache/jyotisha/de441_helio_packed.npz
         run: |
+          KERNEL="$HOME/.cache/jyotisha/de441_helio_packed.npz"
           mkdir -p shard_out
           RULES_FLAGS=""
           SUBCMD="generate-summary"

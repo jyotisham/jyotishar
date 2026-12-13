@@ -1,12 +1,12 @@
 baseURL = "https://jyotisham.github.io/jyotishar/"
 languageCode = "en-us"
-title = "ज्योतिषम् rs"
+title = "jyotisha rust"
 theme = "sanskrit-documentation-theme-hugo"
 publishDir = "build_github"
 disablePathToLower = true
 
 [params]
-githubEditMePathBase = "https://github.com/jyotisham/jyotishar/edit/generated-output/"
+githubEditMePathBase = "https://github.com/jyotisham/jyotishar/edit/master/hugo-source/content/"
 contactLink = "https://github.com/jyotisham/jyotishar/issues/new"
 env = "production"
 disqusShortcode = "snaskrit-coders-site"

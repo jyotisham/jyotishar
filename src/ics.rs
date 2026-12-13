@@ -4,7 +4,8 @@
 //! which are wall-clock dependent in both).
 
 use crate::daily::DailyPanchaanga;
-use crate::day_details::{day_instances_for_date, TzCtx};
+use crate::day_details::day_instances_for_date;
+use crate::tz::TzCtx;
 use crate::desc::{self, DescCtx};
 use crate::ephemeris::Ephemeris;
 use crate::festival::{CivilDate, EclipticExtra, FestivalCollection};

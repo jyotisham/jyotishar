@@ -18,6 +18,7 @@ pub mod names_dev;
 pub mod serve;
 pub mod table;
 pub mod translit;
+pub mod tz;
 pub mod zodiac;
 
 /// Ephemeris (packed grahachAra kernels), astronomical time reckoning

@@ -604,7 +604,7 @@ fn run_generate_detailed(args: &[String]) -> Result<(), String> {
     } else {
         setup.city.tz_name.clone()
     };
-    let tz = jyotishar::day_details::TzCtx::new(&tz_name, setup.fixed_tz);
+    let tz = jyotishar::tz::TzCtx::new(&tz_name, setup.fixed_tz);
     let desc_ctx = jyotishar::desc::DescCtx {
         rules_by_id: &rules_by_id_ref,
         tz: &tz,

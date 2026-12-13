@@ -532,17 +532,18 @@ pub(crate) fn stem_of(p: &std::path::Path) -> std::path::PathBuf {
 /// month-day rules are converted (month_number/anga_number become the
 /// Gregorian month/day of that Julian-calendar date in year_start).
 pub fn load_rules(dirs: &[String], julian_to_gregorian: bool) -> Result<Vec<Rule>, String> {
-    load_rules_filtered(dirs, julian_to_gregorian, None)
+    load_rules_filtered(dirs, julian_to_gregorian, &[])
 }
 
-/// Like load_rules, but skips files whose path contains
-/// `exclude_path_substr` (used for the tropical-ayanAdi/viSuvAdi
-/// repo pair, which duplicate rule ids across the two repos:
-/// filtering must happen before id dedup, at load time).
+/// Like load_rules, but skips files whose path contains any of
+/// `exclude_path_substrs` (used for the tropical-ayanAdi/viSuvAdi
+/// repo pair, which duplicate rule ids across the two repos, and
+/// for computation-system repo exclusions: filtering must happen
+/// before id dedup, at load time).
 pub fn load_rules_filtered(
     dirs: &[String],
     julian_to_gregorian: bool,
-    exclude_path_substr: Option<&str>,
+    exclude_path_substrs: &[String],
 ) -> Result<Vec<Rule>, String> {
     let mut rules: Vec<Rule> = Vec::new();
     let mut positions: HashMap<String, usize> = HashMap::new();
@@ -561,10 +562,11 @@ pub fn load_rules_filtered(
         md_files.sort();
         let mut loaded_stems: HashSet<std::path::PathBuf> = HashSet::new();
         for path in &md_files {
-            if let Some(excl) = exclude_path_substr {
-                if path.to_string_lossy().contains(excl) {
-                    continue;
-                }
+            if exclude_path_substrs
+                .iter()
+                .any(|excl| path.to_string_lossy().contains(excl.as_str()))
+            {
+                continue;
             }
             let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
             if fname == "_index.md" || fname == "README.md" {

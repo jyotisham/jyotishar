@@ -134,6 +134,8 @@ struct GenArgs {
     aparaahna_as_second_half: bool,
     prefer_eight: bool,
     julian_as_gregorian: bool,
+    exclude_repo_substrs: Vec<String>,
+    exclude_fest_id_patterns: Vec<String>,
 }
 
 fn parse_gen_args(args: &[String]) -> Result<GenArgs, String> {
@@ -156,6 +158,8 @@ fn parse_gen_args(args: &[String]) -> Result<GenArgs, String> {
         aparaahna_as_second_half: false,
         prefer_eight: false,
         julian_as_gregorian: false,
+        exclude_repo_substrs: Vec::new(),
+        exclude_fest_id_patterns: Vec::new(),
     };
     let (mut start_year, mut end_year): (Option<i64>, Option<i64>) = (None, None);
     let mut output_dir: Option<String> = None;
@@ -186,6 +190,8 @@ fn parse_gen_args(args: &[String]) -> Result<GenArgs, String> {
             "--end" => { end_year = Some(val(i)?.parse().map_err(|_| "bad --end")?); i += 2; }
             "--output-dir" => { output_dir = Some(val(i)?); i += 2; }
             "--rules-dir" => { a.rules_dirs.push(val(i)?); i += 2; }
+            "--exclude-repo-substr" => { a.exclude_repo_substrs.push(val(i)?); i += 2; }
+            "--exclude-fest-id-pattern" => { a.exclude_fest_id_patterns.push(val(i)?); i += 2; }
             "--kernel" => { a.kernel_path = Some(val(i)?); i += 2; }
             "--tropical-month-start" => { a.tropical_month_start = val(i)?; i += 2; }
             "--julian-handling" => { a.julian_as_gregorian = val(i)? == "as_gregorian"; i += 2; }
@@ -258,10 +264,12 @@ fn setup_gen(a: &GenArgs) -> Result<GenSetup, String> {
         } else {
             "tropical-ayanAdi/"
         };
+        let mut exclude_substrs: Vec<String> = vec![excluded.to_string()];
+        exclude_substrs.extend(a.exclude_repo_substrs.iter().cloned());
         let owned = jyotishar::festival::load_rules_filtered(
             &a.rules_dirs,
             !a.julian_as_gregorian,
-            Some(excluded),
+            &exclude_substrs,
         )?;
         let mut by_id: HashMap<String, jyotishar::festival::Rule> = HashMap::new();
         for r in &owned {
@@ -373,6 +381,9 @@ fn compute_year(setup: &GenSetup, a: &GenArgs, year: i64) -> Result<YearCompute,
             pancha_jd_start, pancha_jd_end,
             (city.lon, city.lat, setup.fixed_tz.unwrap_or(0.0)),
         )?;
+    }
+    if !a.exclude_fest_id_patterns.is_empty() {
+        filter_fest_id_patterns(&mut collection, &a.exclude_fest_id_patterns);
     }
     Ok(YearCompute {
         dailies,
@@ -542,4 +553,56 @@ fn with_suffix(path: &std::path::Path, suffix: &str) -> std::path::PathBuf {
 
 fn is_leap_year(y: i64) -> bool {
     y.rem_euclid(4) == 0 && (y.rem_euclid(100) != 0 || y.rem_euclid(400) == 0)
+}
+
+/// Minimal regex-lite fest-id exclusion: patterns are matched as
+/// literal segments separated by `\\d+` digit-run tokens (covers the
+/// computation-system patterns in use, e.g. `sthAlIpAkaH_\\d+`).
+/// Applied post-assignment (Python filters at add time; the only
+/// in-use pattern family has no assignment knock-ons).
+fn fest_id_matches_pattern(fest_id: &str, pattern: &str) -> bool {
+    let segments: Vec<&str> = pattern.split("\\d+").collect();
+    let mut rest = fest_id;
+    for (i, seg) in segments.iter().enumerate() {
+        if i > 0 {
+            // consume a digit run
+            let digit_len = rest.chars().take_while(|c| c.is_ascii_digit()).count();
+            if digit_len == 0 {
+                return false;
+            }
+            rest = &rest[digit_len..];
+        }
+        match rest.find(seg) {
+            Some(pos) if i == 0 && pos == 0 => rest = &rest[seg.len()..],
+            Some(pos) => rest = &rest[pos + seg.len()..],
+            None => return false,
+        }
+    }
+    true
+}
+
+fn filter_fest_id_patterns(
+    collection: &mut jyotishar::festival::FestivalCollection,
+    patterns: &[String],
+) {
+    if patterns.is_empty() {
+        return;
+    }
+    let excluded: Vec<(jyotishar::festival::CivilDate, String)> = collection
+        .instances_by_date
+        .iter()
+        .flat_map(|(date, day)| {
+            day.keys()
+                .filter(|fid| patterns.iter().any(|p| fest_id_matches_pattern(fid, p)))
+                .map(|fid| (*date, fid.clone()))
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    for (date, fid) in excluded {
+        if let Some(day) = collection.instances_by_date.get_mut(&date) {
+            day.remove(&fid);
+        }
+        collection.extras.remove(&(date, fid.clone()));
+        collection.ordinals.remove(&(date, fid));
+    }
 }

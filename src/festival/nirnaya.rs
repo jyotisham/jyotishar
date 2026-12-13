@@ -21,6 +21,7 @@ use super::tithi::*;
 use super::vaara::*;
 use super::solar::*;
 use super::ecliptic::*;
+use super::priority::*;
 use super::relative::*;
 
 pub(crate) fn nirnaya_graha_by_name(name: &str) -> Option<Body> {

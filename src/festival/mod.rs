@@ -6,6 +6,7 @@
 pub mod common;
 pub mod ecliptic;
 pub mod nirnaya;
+pub mod priority;
 pub mod relative;
 pub mod rule_lookup;
 pub mod rules;

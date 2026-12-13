@@ -17,6 +17,7 @@ use crate::daily::SOLAR_NAKSH;
 
 use super::common::*;
 use super::rules::*;
+use super::priority::*;
 use super::rule_lookup::*;
 use super::tithi::*;
 use super::vaara::*;

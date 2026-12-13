@@ -1,45 +1,5 @@
-//! JSON-lines serve protocol: a long-lived process that Python (or any
-//! other client) drives as a fast computation backend.
-//!
-//! One JSON object per line on stdin, one JSON object per line on stdout.
-//! Kernel is loaded once at startup.  Requests:
-//!
-//!   {"op":"daily","date":"2019-01-01","lat":13.09,"lon":80.27,
-//!    "tz_offset":5.5,"ayanamsha":"chitra","lunar":"amaanta"}
-//!     -> {"ok":true,"day":{...}}   (single day, no previous-day context)
-//!
-//!   {"op":"range","start":"2019-01-01","end":"2019-03-31", ...geo...,
-//!    "rules_dir":"<adyatithi data dir>","festivals":true,
-//!    "seed_festivals":{"2019-03-04":["mahAzivarAtriH"]},
-//!    "festivals_solar":true}   (also run the Solar assigner; vaara runs
-//!                              whenever festivals:true, solar on top of it)
-//!     -> {"ok":true,"days":[...],"festivals":{"2019-01-01":{"id":[s,e]}}}
-//!     Range runs the two prior-padding days Python uses, chains each
-//!     day off its predecessor, and (if requested) runs the ported
-//!     Vaara festival assigner.  `seed_festivals` pre-populates the
-//!     collection (e.g. with mahAzivarAtriH dates from the not-yet-ported
-//!     tithi assigner) before the vaara assigner runs.
-//!
-//! Ephemeris ops (the jyotisha ephemeris.py surface):
-//!   {"op":"ecliptic","body":"moon","jd":...,"topo":[lon,lat,alt]|null}
-//!     -> {"ok":true,"result":[lon_deg,lat_deg,dist_km]}
-//!        (or "bodies":[...] -> {"results":{body:[...]}} in one round-trip)
-//!   {"op":"equatorial","body":...,"jd":...,"topo":...} -> {"result":[ra,dec]}
-//!   {"op":"altaz","body":...,"jd":...,"lon":...,"lat":...,"alt":0}
-//!     -> {"result":[alt_deg,az_deg]}
-//!   {"op":"rise"|"set","body":...,"jd_start":...,"lon":...,"lat":...}
-//!     -> {"result":[jd,az_deg]}  (jd 0.0 if none within 3 days)
-//!   {"op":"ascendant","jd":...,"lat":...,"lon":...} -> {"result":lon_deg}
-//!   {"op":"phenomena","body":...,"jd":...,"topo":...}
-//!     -> {"result":[elongation_deg,diameter_deg,magnitude]}
-//!   {"op":"solar_eclipse"|"lunar_eclipse","jd_start":...,"lon":...,
-//!    "lat":...,"alt":0,"max_search_days":1830}
-//!     -> {"result":{...EclipseInfo fields...}|null}
-//!
-//! Errors: {"ok":false,"error":"..."} (process stays alive).
-//! ayanamsha: "chitra" (default) | "lahiri" | "ashvini" | "none"
-//! lunar:     "amaanta" (default) | "purnimanta" | "full_moon"
-//!             ("solstice" is recognised but not yet ported -> error)
+//! Daily/range ops for the serve protocol: daily core JSON,
+//! daily-chain caching, and festival assigner delegation.
 
 use std::collections::{HashMap, HashSet};
 use std::io::{BufRead, Write};
@@ -54,53 +14,11 @@ use crate::festival::{self, CivilDate, FestivalCollection, FestivalInstance};
 use crate::kernel::PackedKernel;
 use crate::zodiac::{AngaSpan, Ayanamsha};
 
-/// Process-level caches: rule loading parses ~1754 TOML files and
-/// must not repeat on every range request in a long-lived serve.
-static RULES_CACHE: OnceLock<Mutex<HashMap<(String, bool), Arc<Vec<festival::Rule>>>>> =
-    OnceLock::new();
-static NAMES_CACHE: OnceLock<Mutex<HashMap<String, Arc<HashSet<String>>>>> = OnceLock::new();
+use super::ephemeris_ops::{body_name, opt_jd};
+use super::load_rule_names_cached;
+use super::load_rules_cached;
 
-fn load_rules_cached(dirs: &[String], julian_to_gregorian: bool) -> Result<Arc<Vec<festival::Rule>>, String> {
-    let key = (dirs.join("|"), julian_to_gregorian);
-    let cache = RULES_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-    if let Some(hit) = cache.lock().unwrap().get(&key) {
-        return Ok(hit.clone());
-    }
-    let loaded = Arc::new(festival::load_rules(dirs, julian_to_gregorian)?);
-    cache.lock().unwrap().insert(key, loaded.clone());
-    Ok(loaded)
-}
-
-fn load_rule_names_cached(dirs: &[String]) -> Arc<HashSet<String>> {
-    let key = dirs.join("|");
-    let cache = NAMES_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-    if let Some(hit) = cache.lock().unwrap().get(&key) {
-        return hit.clone();
-    }
-    let mut names = HashSet::new();
-    for d in dirs {
-        names.extend(festival::load_rule_names(Path::new(d)));
-    }
-    let loaded = Arc::new(names);
-    cache.lock().unwrap().insert(key, loaded.clone());
-    loaded
-}
-
-fn body_name(b: Body) -> &'static str {
-    match b {
-        Body::Sun => "sun",
-        Body::Moon => "moon",
-        Body::Mercury => "mercury",
-        Body::Venus => "venus",
-        Body::Mars => "mars",
-        Body::Jupiter => "jupiter",
-        Body::Saturn => "saturn",
-        Body::Rahu => "rahu",
-        Body::Ketu => "ketu",
-    }
-}
-
-fn parse_date(s: &str) -> Result<CivilDate, String> {
+pub(crate) fn parse_date(s: &str) -> Result<CivilDate, String> {
     let parts: Vec<i64> = s.split('-').map(|x| x.trim().parse::<i64>()).collect::<Result<_, _>>()
         .map_err(|_| format!("bad date {s:?} (want YYYY-MM-DD)"))?;
     if parts.len() != 3 {
@@ -109,11 +27,11 @@ fn parse_date(s: &str) -> Result<CivilDate, String> {
     Ok((parts[0], parts[1], parts[2]))
 }
 
-fn fmt_date(d: CivilDate) -> String {
+pub(crate) fn fmt_date(d: CivilDate) -> String {
     format!("{:04}-{:02}-{:02}", d.0, d.1, d.2)
 }
 
-fn parse_ayanamsha(req: &Map<String, Value>) -> Ayanamsha {
+pub(crate) fn parse_ayanamsha(req: &Map<String, Value>) -> Ayanamsha {
     match req.get("ayanamsha").and_then(|v| v.as_str()).unwrap_or("chitra") {
         "lahiri" | "rashtriya" => Ayanamsha::RashtriyaPanchangaTracking,
         "ashvini" => Ayanamsha::AshviniStarting0,
@@ -122,7 +40,7 @@ fn parse_ayanamsha(req: &Map<String, Value>) -> Ayanamsha {
     }
 }
 
-fn parse_lunar(req: &Map<String, Value>) -> Result<LunarAssigner, String> {
+pub(crate) fn parse_lunar(req: &Map<String, Value>) -> Result<LunarAssigner, String> {
     Ok(match req.get("lunar").and_then(|v| v.as_str()).unwrap_or("amaanta") {
         "amaanta" | "new_moon" => LunarAssigner::AmaantaNewMoon,
         "purnimanta" => LunarAssigner::PurnimantaNewMoon,
@@ -138,164 +56,11 @@ struct Geo {
     tz_offset: f64,
 }
 
-fn parse_geo(req: &Map<String, Value>) -> Geo {
+pub(crate) fn parse_geo(req: &Map<String, Value>) -> Geo {
     Geo {
         lat: req.get("lat").and_then(|v| v.as_f64()).unwrap_or(13.09),
         lon: req.get("lon").and_then(|v| v.as_f64()).unwrap_or(80.27),
         tz_offset: req.get("tz_offset").and_then(|v| v.as_f64()).unwrap_or(0.0),
-    }
-}
-
-fn parse_body(name: &str) -> Result<Body, String> {
-    Ok(match name.to_ascii_lowercase().as_str() {
-        "sun" => Body::Sun,
-        "moon" => Body::Moon,
-        "mercury" => Body::Mercury,
-        "venus" => Body::Venus,
-        "mars" => Body::Mars,
-        "jupiter" => Body::Jupiter,
-        "saturn" => Body::Saturn,
-        "rahu" => Body::Rahu,
-        "ketu" => Body::Ketu,
-        other => return Err(format!("unknown body {other:?}")),
-    })
-}
-
-fn req_f64(req: &Map<String, Value>, key: &str) -> Result<f64, String> {
-    req.get(key)
-        .and_then(|v| v.as_f64())
-        .ok_or_else(|| format!("missing numeric field {key:?}"))
-}
-
-fn req_body(req: &Map<String, Value>) -> Result<Body, String> {
-    let name = req.get("body").and_then(|v| v.as_str()).unwrap_or("");
-    parse_body(name)
-}
-
-fn parse_topo(req: &Map<String, Value>) -> Option<(f64, f64, f64)> {
-    // topo: [lon_deg, lat_deg, alt_m] (jyotisha's convention) or null.
-    let arr = req.get("topo").and_then(|v| v.as_array())?;
-    Some((
-        arr.first().and_then(|v| v.as_f64())?,
-        arr.get(1).and_then(|v| v.as_f64())?,
-        arr.get(2).and_then(|v| v.as_f64()).unwrap_or(0.0),
-    ))
-}
-
-fn handle_ecliptic(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
-    let jd = req_f64(req, "jd")?;
-    let topo = parse_topo(req);
-    let one = |body: Body| -> Result<Value, String> {
-        let (lon, lat, dist) = eph.ecliptic_lon_lat_dist(body, jd, topo)?;
-        Ok(json!([lon, lat, dist]))
-    };
-    if let Some(bodies) = req.get("bodies").and_then(|v| v.as_array()) {
-        let mut out = Map::new();
-        for b in bodies {
-            let name = b.as_str().unwrap_or("");
-            let body = parse_body(name)?;
-            out.insert(body_name(body).to_string(), one(body)?);
-        }
-        return Ok(json!({"ok": true, "results": out}));
-    }
-    let body = req_body(req)?;
-    Ok(json!({"ok": true, "result": one(body)?}))
-}
-
-fn handle_equatorial(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
-    let jd = req_f64(req, "jd")?;
-    let body = req_body(req)?;
-    let (lon, lat, _) = eph.ecliptic_lon_lat_dist(body, jd, parse_topo(req))?;
-    let (ra, dec) = equatorial_ra_dec_from_ecliptic_lon_lat(lon, lat, jd);
-    Ok(json!({"ok": true, "result": [ra, dec]}))
-}
-
-fn handle_altaz(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
-    let jd = req_f64(req, "jd")?;
-    let body = req_body(req)?;
-    let (alt, az) = eph.altitude_azimuth(
-        body,
-        jd,
-        req_f64(req, "lon")?,
-        req_f64(req, "lat")?,
-        req.get("alt").and_then(|v| v.as_f64()).unwrap_or(0.0),
-    )?;
-    Ok(json!({"ok": true, "result": [alt, az]}))
-}
-
-fn handle_rise_set(eph: &Ephemeris, req: &Map<String, Value>, rising: bool) -> Result<Value, String> {
-    let body = req_body(req)?;
-    let f: fn(&Ephemeris, Body, f64, f64, f64, f64) -> Result<(f64, f64), String> =
-        if rising { Ephemeris::find_rise } else { Ephemeris::find_set };
-    let (jd, az) = f(
-        eph,
-        body,
-        req_f64(req, "jd_start")?,
-        req_f64(req, "lon")?,
-        req_f64(req, "lat")?,
-        req.get("alt").and_then(|v| v.as_f64()).unwrap_or(0.0),
-    )?;
-    Ok(json!({"ok": true, "result": [jd, az]}))
-}
-
-fn handle_phenomena(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
-    let jd = req_f64(req, "jd")?;
-    let body = req_body(req)?;
-    let (elong, diam, mag) = eph.phenomena(body, jd, parse_topo(req))?;
-    Ok(json!({"ok": true, "result": [elong, diam, mag]}))
-}
-
-fn eclipse_json(info: &crate::ephemeris::EclipseInfo) -> Value {
-    json!({
-        "greatest_jd": info.greatest_jd,
-        "first_contact_jd": info.first_contact_jd,
-        "second_contact_jd": info.second_contact_jd,
-        "third_contact_jd": info.third_contact_jd,
-        "fourth_contact_jd": info.fourth_contact_jd,
-        "penumbral_start_jd": info.penumbral_start_jd,
-        "penumbral_end_jd": info.penumbral_end_jd,
-        "magnitude": info.magnitude,
-        "retflag": info.retflag,
-        "eclipse_type": info.eclipse_type,
-    })
-}
-
-fn handle_eclipse(eph: &Ephemeris, req: &Map<String, Value>, solar: bool) -> Result<Value, String> {
-    let jd_start = req_f64(req, "jd_start")?;
-    let lon = req_f64(req, "lon")?;
-    let lat = req_f64(req, "lat")?;
-    let alt = req.get("alt").and_then(|v| v.as_f64()).unwrap_or(0.0);
-    let max_days = req
-        .get("max_search_days")
-        .and_then(|v| v.as_f64())
-        .unwrap_or(5.0 * 366.0);
-    let info = if solar {
-        eph.next_solar_eclipse(jd_start, lon, lat, alt, max_days)?
-    } else {
-        eph.next_lunar_eclipse(jd_start, lon, lat, alt, max_days)?
-    };
-    Ok(json!({"ok": true, "result": info.as_ref().map(eclipse_json)}))
-}
-
-fn handle_star(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
-    // Only Spica is catalogued (Python's _STAR_CATALOG has no others).
-    let star = req.get("star").and_then(|v| v.as_str()).unwrap_or("");
-    if star != "spica" {
-        return Err(format!("unknown star {star:?} (only \"spica\" is supported)"));
-    }
-    let lon = eph.spica_longitude(req_f64(req, "jd")?);
-    Ok(json!({"ok": true, "result": lon}))
-}
-
-fn handle_ascendant(req: &Map<String, Value>) -> Result<Value, String> {
-    let lon = ascendant_longitude(req_f64(req, "jd")?, req_f64(req, "lat")?, req_f64(req, "lon")?);
-    Ok(json!({"ok": true, "result": lon}))
-}
-
-fn opt_jd(v: Option<f64>) -> Value {
-    match v {
-        Some(x) => json!(x),
-        None => Value::Null,
     }
 }
 
@@ -461,7 +226,7 @@ fn extra_json(extra: &festival::EclipticExtra) -> Value {
     }
 }
 
-fn handle_daily(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
+pub(crate) fn handle_daily(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
     let date = parse_date(req.get("date").and_then(|v| v.as_str()).unwrap_or(""))?;
     let geo = parse_geo(req);
     let day = DailyPanchaanga::new(
@@ -477,7 +242,7 @@ fn handle_daily(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
     Ok(json!({"ok": true, "day": day_json(&day, date)}))
 }
 
-fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
+pub(crate) fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, String> {
     let start = parse_date(req.get("start").and_then(|v| v.as_str()).unwrap_or(""))?;
     let end = parse_date(req.get("end").and_then(|v| v.as_str()).unwrap_or(""))?;
     let geo = parse_geo(req);
@@ -849,63 +614,3 @@ fn handle_range(eph: &Ephemeris, req: &Map<String, Value>) -> Result<Value, Stri
     }))
 }
 
-/// Handle one JSON-lines request (public for tests / embedding).
-pub fn handle_request(eph: &Ephemeris, line: &str) -> Value {
-    let req: Value = match serde_json::from_str(line) {
-        Ok(v) => v,
-        Err(e) => return json!({"ok": false, "error": format!("bad JSON: {e}")}),
-    };
-    let Some(req) = req.as_object() else {
-        return json!({"ok": false, "error": "request must be a JSON object"});
-    };
-    let result = match req.get("op").and_then(|v| v.as_str()).unwrap_or("") {
-        "daily" => handle_daily(eph, req),
-        "range" => handle_range(eph, req),
-        "ecliptic" => handle_ecliptic(eph, req),
-        "equatorial" => handle_equatorial(eph, req),
-        "altaz" => handle_altaz(eph, req),
-        "rise" => handle_rise_set(eph, req, true),
-        "set" => handle_rise_set(eph, req, false),
-        "ascendant" => handle_ascendant(req),
-        "phenomena" => handle_phenomena(eph, req),
-        "star" => handle_star(eph, req),
-        "solar_eclipse" => handle_eclipse(eph, req, true),
-        "lunar_eclipse" => handle_eclipse(eph, req, false),
-        "ping" => return json!({"ok": true, "pong": true}),
-        other => Err(format!(
-            "unknown op {other:?} (want daily|range|ecliptic|equatorial|altaz|rise|set|ascendant|phenomena|star|solar_eclipse|lunar_eclipse|ping)"
-        )),
-    };
-    match result {
-        Ok(v) => v,
-        Err(e) => json!({"ok": false, "error": e}),
-    }
-}
-
-/// Run the serve loop until stdin closes.  Kernel is opened once.
-pub fn run_serve(kernel_path: Option<&Path>) -> Result<(), String> {
-    let kernel = match kernel_path {
-        Some(p) => PackedKernel::open(p)?,
-        None => match crate::kernel::default_kernel_path() {
-            Some(p) => PackedKernel::open(&p)?,
-            None => {
-                return Err(
-                    "no kernel found: pass --kernel or set JYOTISHAR_KERNEL".to_string()
-                )
-            }
-        },
-    };
-    let eph = Ephemeris::new(kernel);
-    let stdin = std::io::stdin();
-    let mut stdout = std::io::BufWriter::new(std::io::stdout().lock());
-    for line in stdin.lock().lines() {
-        let line = line.map_err(|e| e.to_string())?;
-        if line.trim().is_empty() {
-            continue;
-        }
-        let resp = handle_request(&eph, &line);
-        writeln!(stdout, "{resp}").map_err(|e| e.to_string())?;
-        stdout.flush().map_err(|e| e.to_string())?;
-    }
-    Ok(())
-}

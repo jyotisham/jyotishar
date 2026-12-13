@@ -9,6 +9,7 @@ edition = "2021"
 description = "Pañcāṅga (Vedic calendar) computations in Rust: ephemeris, tithi/nakṣatra/yoga/karaṇa/rāśi spans and daily sunrise-day angas. Port of jyotisham/jyotisha."
 license = "MIT"
 repository = "https://github.com/jyotisham/jyotishar"
+exclude = [".github", "hugo-source"]
 
 [dependencies]
 grahachara = "0.1.0"

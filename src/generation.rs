@@ -1,25 +1,27 @@
 //! Calendar generation (summary TSV + detailed ICS/details):
+//! Library module behind the generate-summary/generate-detailed
+//! CLI subcommands (src/main.rs) and the jyotishar-bot binary.
 //! Rust port of writer/generation_project (summary.py +
 //! details.py + dump_ics). Invoked via the `generate-summary`
 //! and `generate-detailed` CLI subcommands in main.rs.
 
 use std::collections::{HashMap, HashSet};
 
-use jyotishar::daily::{DailyPanchaanga, LunarAssigner};
-use jyotishar::ephemeris::Ephemeris;
-use jyotishar::kernel::PackedKernel;
-use jyotishar::zodiac::Ayanamsha;
+use crate::daily::{DailyPanchaanga, LunarAssigner};
+use crate::ephemeris::Ephemeris;
+use crate::kernel::PackedKernel;
+use crate::zodiac::Ayanamsha;
 
 // ---------------------------------------------------------------------------
 // generate-summary: Rust port of writer/generation_project/summary.py
 // (per-year summary TSVs at the canonical output path).
 // ---------------------------------------------------------------------------
 
-struct CityInfo {
-    name: String,
-    lat: f64,
-    lon: f64,
-    tz_name: String,
+pub struct CityInfo {
+    pub name: String,
+    pub lat: f64,
+    pub lon: f64,
+    pub tz_name: String,
 }
 
 fn parse_coord(s: &str) -> Option<f64> {
@@ -35,7 +37,7 @@ fn parse_coord(s: &str) -> Option<f64> {
     Some(sign * (deg.abs() + min / 60.0 + sec / 3600.0))
 }
 
-fn load_cities() -> Vec<CityInfo> {
+pub fn load_cities() -> Vec<CityInfo> {
     let text = include_str!("../data/places_lat_lon_tz_db.tsv");
     let mut out = Vec::new();
     for line in text.lines().skip(1) {
@@ -56,7 +58,7 @@ fn load_cities() -> Vec<CityInfo> {
     out
 }
 
-fn tz_offset_at(tz_name: &str, date: (i64, i64, i64)) -> Result<f64, String> {
+pub fn tz_offset_at(tz_name: &str, date: (i64, i64, i64)) -> Result<f64, String> {
     use chrono::TimeZone;
     let tz: chrono_tz::Tz = tz_name
         .parse()
@@ -73,7 +75,7 @@ fn tz_offset_at(tz_name: &str, date: (i64, i64, i64)) -> Result<f64, String> {
     Ok((naive - local.naive_utc()).num_seconds() as f64 / 3600.0)
 }
 
-fn system_preset(name: &str, ayanamsha: Ayanamsha) -> Result<(LunarAssigner, String, bool), String> {
+pub fn system_preset(name: &str, ayanamsha: Ayanamsha) -> Result<(LunarAssigner, String, bool), String> {
     // (assigner, canonical system string, preset forces no_fests)
     let suffix = match ayanamsha {
         Ayanamsha::ChitraAt180 => "CHITRA_AT_180",
@@ -105,7 +107,7 @@ fn system_preset(name: &str, ayanamsha: Ayanamsha) -> Result<(LunarAssigner, Str
     })
 }
 
-fn canonical_tsv_path(output_dir: &std::path::Path, city: &str, system: &str, year: i64) -> std::path::PathBuf {
+pub fn canonical_tsv_path(output_dir: &std::path::Path, city: &str, system: &str, year: i64) -> std::path::PathBuf {
     output_dir
         .join(city)
         .join(system)
@@ -115,28 +117,28 @@ fn canonical_tsv_path(output_dir: &std::path::Path, city: &str, system: &str, ye
         .join(format!("{year:04}.tsv"))
 }
 
-struct GenArgs {
-    city_name: Option<String>,
-    lat_override: Option<f64>,
-    lon_override: Option<f64>,
-    tz_name_override: Option<String>,
-    tz_offset_override: Option<f64>,
-    system_name: String,
-    ayanamsha: Ayanamsha,
-    start_year: i64,
-    end_year: i64,
-    output_dir: String,
-    no_fests: bool,
-    overwrite: bool,
-    kernel_path: Option<String>,
-    rules_dirs: Vec<String>,
-    tropical_month_start: String,
-    aparaahna_as_second_half: bool,
-    prefer_eight: bool,
-    julian_as_gregorian: bool,
-    exclude_repo_substrs: Vec<String>,
-    include_repo_substrs: Vec<String>,
-    exclude_fest_id_patterns: Vec<String>,
+pub struct GenArgs {
+    pub city_name: Option<String>,
+    pub lat_override: Option<f64>,
+    pub lon_override: Option<f64>,
+    pub tz_name_override: Option<String>,
+    pub tz_offset_override: Option<f64>,
+    pub system_name: String,
+    pub ayanamsha: Ayanamsha,
+    pub start_year: i64,
+    pub end_year: i64,
+    pub output_dir: String,
+    pub no_fests: bool,
+    pub overwrite: bool,
+    pub kernel_path: Option<String>,
+    pub rules_dirs: Vec<String>,
+    pub tropical_month_start: String,
+    pub aparaahna_as_second_half: bool,
+    pub prefer_eight: bool,
+    pub julian_as_gregorian: bool,
+    pub exclude_repo_substrs: Vec<String>,
+    pub include_repo_substrs: Vec<String>,
+    pub exclude_fest_id_patterns: Vec<String>,
 }
 
 fn parse_gen_args(args: &[String]) -> Result<GenArgs, String> {
@@ -211,20 +213,20 @@ fn parse_gen_args(args: &[String]) -> Result<GenArgs, String> {
     Ok(a)
 }
 
-struct GenSetup {
-    city: CityInfo,
-    fixed_tz: Option<f64>,
-    eph: Ephemeris,
-    rules: Vec<jyotishar::festival::Rule>,
-    rules_by_id_ref: std::collections::HashMap<String, jyotishar::festival::Rule>,
-    rule_names: std::collections::HashSet<String>,
-    opts: jyotishar::festival::RuleLookupOptions,
-    lunar: LunarAssigner,
-    system_str: String,
-    include_festivals: bool,
+pub struct GenSetup {
+    pub city: CityInfo,
+    pub fixed_tz: Option<f64>,
+    pub eph: Ephemeris,
+    pub rules: Vec<crate::festival::Rule>,
+    pub rules_by_id_ref: std::collections::HashMap<String, crate::festival::Rule>,
+    pub rule_names: std::collections::HashSet<String>,
+    pub opts: crate::festival::RuleLookupOptions,
+    pub lunar: LunarAssigner,
+    pub system_str: String,
+    pub include_festivals: bool,
 }
 
-fn setup_gen(a: &GenArgs) -> Result<GenSetup, String> {
+pub fn setup_gen(a: &GenArgs) -> Result<GenSetup, String> {
     use std::collections::{HashMap, HashSet};
     let (lunar, system_str, preset_no_fests) = system_preset(&a.system_name, a.ayanamsha)?;
     let include_festivals = !a.no_fests && !preset_no_fests;
@@ -248,7 +250,7 @@ fn setup_gen(a: &GenArgs) -> Result<GenSetup, String> {
     };
     let kernel = match &a.kernel_path {
         Some(p) => PackedKernel::open(std::path::Path::new(p))?,
-        None => match jyotishar::kernel::default_kernel_path() {
+        None => match crate::kernel::default_kernel_path() {
             Some(p) => PackedKernel::open(&p)?,
             None => return Err("no kernel found: pass --kernel or set JYOTISHAR_KERNEL".to_string()),
         },
@@ -269,13 +271,13 @@ fn setup_gen(a: &GenArgs) -> Result<GenSetup, String> {
         };
         let mut exclude_substrs: Vec<String> = vec![excluded.to_string()];
         exclude_substrs.extend(a.exclude_repo_substrs.iter().cloned());
-        let owned = jyotishar::festival::load_rules_filtered(
+        let owned = crate::festival::load_rules_filtered(
             &a.rules_dirs,
             !a.julian_as_gregorian,
             &exclude_substrs,
             &a.include_repo_substrs,
         )?;
-        let mut by_id: HashMap<String, jyotishar::festival::Rule> = HashMap::new();
+        let mut by_id: HashMap<String, crate::festival::Rule> = HashMap::new();
         for r in &owned {
             by_id.insert(r.id.clone(), r.clone());
         }
@@ -284,7 +286,7 @@ fn setup_gen(a: &GenArgs) -> Result<GenSetup, String> {
         (Vec::new(), HashMap::new())
     };
     let rule_names: HashSet<String> = rules.iter().map(|r| r.id.clone()).collect();
-    let opts = jyotishar::festival::RuleLookupOptions {
+    let opts = crate::festival::RuleLookupOptions {
         aparaahna_as_second_half: a.aparaahna_as_second_half,
         prefer_eight_fold: a.prefer_eight,
     };
@@ -302,23 +304,23 @@ fn setup_gen(a: &GenArgs) -> Result<GenSetup, String> {
     })
 }
 
-struct YearCompute {
-    dailies: Vec<DailyPanchaanga>,
-    dates: Vec<(i64, i64, i64)>,
-    collection: jyotishar::festival::FestivalCollection,
-    core_start: usize,
-    core_end: usize,
+pub struct YearCompute {
+    pub dailies: Vec<DailyPanchaanga>,
+    pub dates: Vec<(i64, i64, i64)>,
+    pub collection: crate::festival::FestivalCollection,
+    pub core_start: usize,
+    pub core_end: usize,
 }
 
-fn compute_year(setup: &GenSetup, a: &GenArgs, year: i64) -> Result<YearCompute, String> {
+pub fn compute_year(setup: &GenSetup, a: &GenArgs, year: i64) -> Result<YearCompute, String> {
     let city = &setup.city;
-    let compute_start = jyotishar::festival::date_add_days((year, 1, 1), -2);
-    let compute_end = jyotishar::festival::date_add_days((year, 12, 31), 32);
-    let n = (jyotishar::festival::date_diff_days(compute_end, compute_start) + 1) as usize;
+    let compute_start = crate::festival::date_add_days((year, 1, 1), -2);
+    let compute_end = crate::festival::date_add_days((year, 12, 31), 32);
+    let n = (crate::festival::date_diff_days(compute_end, compute_start) + 1) as usize;
     let mut dailies: Vec<DailyPanchaanga> = Vec::with_capacity(n);
     let mut dates: Vec<(i64, i64, i64)> = Vec::with_capacity(n);
     for k in 0..n as i64 {
-        let date = jyotishar::festival::date_add_days(compute_start, k);
+        let date = crate::festival::date_add_days(compute_start, k);
         let tz_off = match setup.fixed_tz {
             Some(v) => v,
             None => tz_offset_at(&city.tz_name, date)?,
@@ -332,55 +334,55 @@ fn compute_year(setup: &GenSetup, a: &GenArgs, year: i64) -> Result<YearCompute,
     }
     let core_start = 2usize;
     let core_end = core_start + (if is_leap_year(year) { 366 } else { 365 });
-    let pancha_jd_start = jyotishar::time::gregorian_to_jd(year, 1, 1, 0.0);
-    let pancha_jd_end = jyotishar::time::gregorian_to_jd(year, 12, 31, 0.0);
-    let mut collection = jyotishar::festival::FestivalCollection::new();
+    let pancha_jd_start = crate::time::gregorian_to_jd(year, 1, 1, 0.0);
+    let pancha_jd_end = crate::time::gregorian_to_jd(year, 12, 31, 0.0);
+    let mut collection = crate::festival::FestivalCollection::new();
     if setup.include_festivals {
-        let rules_by_id_ref: std::collections::HashMap<String, &jyotishar::festival::Rule> =
+        let rules_by_id_ref: std::collections::HashMap<String, &crate::festival::Rule> =
             setup.rules.iter().map(|r| (r.id.clone(), r)).collect();
-        jyotishar::festival::assign_rule_lookup(
+        crate::festival::assign_rule_lookup(
             &setup.eph, &dailies, &dates, core_start, core_end, &mut collection,
             &setup.rules, a.ayanamsha, pancha_jd_start, pancha_jd_end, &setup.opts,
         )?;
-        jyotishar::festival::assign_ecliptic(
+        crate::festival::assign_ecliptic(
             &setup.eph, &dailies, &dates, core_start, core_end, &mut collection,
             &setup.rule_names, a.ayanamsha, pancha_jd_start, pancha_jd_end,
             (city.lon, city.lat, setup.fixed_tz.unwrap_or(0.0)), &a.tropical_month_start,
         )?;
-        jyotishar::festival::assign_nirnaya(
+        crate::festival::assign_nirnaya(
             &setup.eph, &dailies, &dates, core_start, core_end, &mut collection,
             &setup.rules, a.ayanamsha, pancha_jd_start, pancha_jd_end,
             (city.lon, city.lat), &setup.opts,
         )?;
-        jyotishar::festival::assign_tithi(
+        crate::festival::assign_tithi(
             &setup.eph, &dailies, &dates, core_start, core_end, &mut collection,
             &setup.rule_names, a.ayanamsha, pancha_jd_start, pancha_jd_end, &setup.opts,
         )?;
-        jyotishar::festival::assign_solar(
+        crate::festival::assign_solar(
             &setup.eph, &dailies, &dates, core_start, core_end, &mut collection,
             &setup.rule_names, a.ayanamsha, pancha_jd_start, pancha_jd_end,
         )?;
-        jyotishar::festival::assign_vaara(
+        crate::festival::assign_vaara(
             &setup.eph, &dailies[core_start..], &dates[core_start..], &mut collection,
             &setup.rule_names, a.ayanamsha,
         )?;
-        jyotishar::festival::assign_relative_festivals(
+        crate::festival::assign_relative_festivals(
             &setup.eph, &dailies, &dates, core_start, core_end, &mut collection,
             &setup.rules, &setup.rule_names, a.ayanamsha, &setup.opts,
         )?;
-        jyotishar::festival::assign_festival_numbers(
+        crate::festival::assign_festival_numbers(
             &dailies, &dates, core_end, &mut collection, &rules_by_id_ref, year,
         );
-        jyotishar::festival::assign_relative_anadhyayana_days(
+        crate::festival::assign_relative_anadhyayana_days(
             &dailies, &dates, core_end, &mut collection,
         );
-        jyotishar::festival::cleanup_anadhyayana_festivals(
+        crate::festival::cleanup_anadhyayana_festivals(
             &dailies, &dates, &mut collection, &setup.rule_names,
         );
-        jyotishar::festival::cleanup_festivals(
+        crate::festival::cleanup_festivals(
             &dailies, &dates, core_start, core_end, &mut collection,
         );
-        jyotishar::festival::assign_ecliptic_post_clear(
+        crate::festival::assign_ecliptic_post_clear(
             &setup.eph, &dailies, &dates, &mut collection, a.ayanamsha,
             pancha_jd_start, pancha_jd_end,
             (city.lon, city.lat, setup.fixed_tz.unwrap_or(0.0)),
@@ -405,16 +407,16 @@ fn write_tsv_for_year(
     yc: &YearCompute,
     out_path: &std::path::Path,
 ) -> Result<(), String> {
-    let rules_by_id_ref: std::collections::HashMap<String, &jyotishar::festival::Rule> =
+    let rules_by_id_ref: std::collections::HashMap<String, &crate::festival::Rule> =
         setup.rules.iter().map(|r| (r.id.clone(), r)).collect();
-    let ctx = jyotishar::table::TableContext {
+    let ctx = crate::table::TableContext {
         annual_start_year: year,
         city_name: setup.city.name.clone(),
         include_festivals: setup.include_festivals,
     };
     let mut rows: Vec<Vec<(&str, String)>> = Vec::new();
     for idx in yc.core_start..yc.core_end {
-        let row = jyotishar::table::day_row(
+        let row = crate::table::day_row(
             yc.dates[idx],
             &yc.dailies[idx],
             &ctx,
@@ -427,7 +429,7 @@ fn write_tsv_for_year(
         );
         rows.push(row);
     }
-    let tsv = jyotishar::table::rows_to_tsv(&rows);
+    let tsv = crate::table::rows_to_tsv(&rows);
     if let Some(parent) = out_path.parent() {
         std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
     }
@@ -464,15 +466,15 @@ pub fn run_generate_detailed(args: &[String]) -> Result<(), String> {
     if !setup.include_festivals {
         return Err("generate-detailed requires festivals (drop --no-fests / use amaanta|kaundinyayana)".to_string());
     }
-    let rules_by_id_ref: std::collections::HashMap<String, &jyotishar::festival::Rule> =
+    let rules_by_id_ref: std::collections::HashMap<String, &crate::festival::Rule> =
         setup.rules.iter().map(|r| (r.id.clone(), r)).collect();
     let tz_name = if setup.city.tz_name.is_empty() {
         "Etc/UTC".to_string()
     } else {
         setup.city.tz_name.clone()
     };
-    let tz = jyotishar::tz::TzCtx::new(&tz_name, setup.fixed_tz);
-    let desc_ctx = jyotishar::desc::DescCtx {
+    let tz = crate::tz::TzCtx::new(&tz_name, setup.fixed_tz);
+    let desc_ctx = crate::desc::DescCtx {
         rules_by_id: &rules_by_id_ref,
         tz: &tz,
     };
@@ -495,13 +497,13 @@ pub fn run_generate_detailed(args: &[String]) -> Result<(), String> {
         }
         let yc = compute_year(&setup, &a, year)?;
         // ICS
-        let (dtstamp, sequence) = jyotishar::ics::now_dtstamp_and_sequence(&tz);
-        let meta = jyotishar::ics::IcsMeta {
+        let (dtstamp, sequence) = crate::ics::now_dtstamp_and_sequence(&tz);
+        let meta = crate::ics::IcsMeta {
             tz_name: tz_name.clone(),
             dtstamp,
             sequence,
         };
-        let ics_text = jyotishar::ics::compute_calendar(
+        let ics_text = crate::ics::compute_calendar(
             &yc.dailies,
             &yc.dates,
             yc.core_start,
@@ -516,7 +518,7 @@ pub fn run_generate_detailed(args: &[String]) -> Result<(), String> {
         }
         std::fs::write(&ics_path, &ics_text).map_err(|e| e.to_string())?;
         // Details TOML (gzipped)
-        let toml_text = jyotishar::day_details::details_toml_text(
+        let toml_text = crate::day_details::details_toml_text(
             &yc.dailies,
             &yc.dates,
             yc.core_start,
@@ -586,13 +588,13 @@ fn fest_id_matches_pattern(fest_id: &str, pattern: &str) -> bool {
 }
 
 fn filter_fest_id_patterns(
-    collection: &mut jyotishar::festival::FestivalCollection,
+    collection: &mut crate::festival::FestivalCollection,
     patterns: &[String],
 ) {
     if patterns.is_empty() {
         return;
     }
-    let excluded: Vec<(jyotishar::festival::CivilDate, String)> = collection
+    let excluded: Vec<(crate::festival::CivilDate, String)> = collection
         .instances_by_date
         .iter()
         .flat_map(|(date, day)| {

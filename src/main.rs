@@ -21,7 +21,7 @@ use jyotishar::kernel::PackedKernel;
 use jyotishar::time::jd_to_gregorian;
 use jyotishar::zodiac::Ayanamsha;
 
-mod generate;
+use jyotishar::generation;
 
 fn fmt_local(jd_utc: f64, offset_hours: f64) -> String {
     let (_, _, _, hour) = jd_to_gregorian(jd_utc + offset_hours / 24.0);
@@ -32,7 +32,7 @@ fn fmt_local(jd_utc: f64, offset_hours: f64) -> String {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if !args.is_empty() && args[0] == "generate-detailed" {
-        return match generate::run_generate_detailed(&args[1..]) {
+        return match generation::run_generate_detailed(&args[1..]) {
             Ok(()) => ExitCode::SUCCESS,
             Err(e) => {
                 eprintln!("generate-detailed failed: {e}");
@@ -41,7 +41,7 @@ fn main() -> ExitCode {
         };
     }
     if !args.is_empty() && args[0] == "generate-summary" {
-        return match generate::run_generate_summary(&args[1..]) {
+        return match generation::run_generate_summary(&args[1..]) {
             Ok(()) => ExitCode::SUCCESS,
             Err(e) => {
                 eprintln!("generate-summary failed: {e}");

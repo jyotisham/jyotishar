@@ -1,6 +1,6 @@
 +++
 title = "Generate Calendar"
-description = "Trigger server-side generation of a pre-generated calendar year (?city=&system=&year=) — runs the Python pipeline on GitHub Actions."
+description = "Trigger server-side generation of a pre-generated calendar year (?city=&system=&year=) — runs the Rust pipeline on GitHub Actions."
 +++
 
 Generate a whole year's calendar tables on demand. This page triggers the repository's generation workflow (the same Rust code (jyotishar) that built every table here); when the run finishes, the fresh `.tsv` appears on the [`generated-output` branch](https://github.com/jyotisham/jyotishar/tree/generated-output) and in the [year summary]({{< ref "year-summary.md" >}}) viewer. Shareable links use GET parameters, e.g. `?city=sahakAra-nagar-bengaLUru&system=MULTI_NEW_MOON_SIDEREAL_MONTH_ADHIKA_AMAANTA__CHITRA_AT_180&year=2027`.
@@ -228,5 +228,5 @@ Generate a whole year's calendar tables on demand. This page triggers the reposi
 
 ## Notes
 
-- This triggers the repository's `generate_historical` GitHub Actions workflow with your inputs — the same Python pipeline (`python -m jyotisha.panchaanga.writer.generation_project.summary`) that built every table here. Progress is polled from the Actions API; on success the fresh table links straight into the [year summary]({{< ref "year-summary.md" >}}) viewer.
+- This triggers the repository's `generate_historical` GitHub Actions workflow with your inputs — the same Rust pipeline (`jyotishar generate-summary` / `generate-detailed`) that built every table here. Progress is polled from the Actions API; on success the fresh table links straight into the [year summary]({{< ref "year-summary.md" >}}) viewer.
 - The token needs **Actions: write** on `jyotisham/jyotishar` (classic `repo` scope also works). It is kept in this browser's `localStorage` only — the page sends it solely to `api.github.com`.

@@ -84,15 +84,13 @@ jobs:
         if: steps.slice.outputs.skip != 'true'
         uses: Swatinem/rust-cache@v2
 
-      - name: Checkout festival data (from jyotisha repo, sparse)
+      - name: Checkout festival data (adyatithi content branch)
         if: steps.slice.outputs.skip != 'true' && inputs.no_fests != true
         uses: actions/checkout@v7
         with:
-          repository: jyotisham/jyotisha
-          path: festival-data-src
-          sparse-checkout: |
-            jyotisha/panchaanga/temporal/festival/data
-          sparse-checkout-cone-mode: false
+          repository: jyotisham/adyatithi
+          ref: content
+          path: festival-data
           fetch-depth: 1
 
       - name: Build jyotishar
@@ -115,7 +113,7 @@ jobs:
           SUBCMD="generate-summary"
           if [ "${{ inputs.no_fests }}" != "true" ]; then
             SUBCMD="generate-detailed"
-            RULES_FLAGS="--rules-dir festival-data-src/jyotisha/panchaanga/temporal/festival/data"
+            RULES_FLAGS="--rules-dir festival-data"
           fi
           FLAGS=""
           if [ "${{ inputs.no_fests }}" = "true" ]; then FLAGS="$FLAGS --no-fests"; fi

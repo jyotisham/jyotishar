@@ -33,14 +33,12 @@ jobs:
           submodules: false
           fetch-depth: 1
 
-      - name: Checkout festival data (from jyotisha repo, sparse)
+      - name: Checkout festival data (adyatithi content branch)
         uses: actions/checkout@v7
         with:
-          repository: jyotisham/jyotisha
-          path: festival-data-src
-          sparse-checkout: |
-            jyotisha/panchaanga/temporal/festival/data
-          sparse-checkout-cone-mode: false
+          repository: jyotisham/adyatithi
+          ref: content
+          path: festival-data
           fetch-depth: 1
 
       - name: Set up Rust
@@ -81,7 +79,7 @@ jobs:
             --city "sahakAra nagar, bengaLUru" \
             --system amaanta \
             --date "$DATE_ARG" --next-day $DRY_RUN \
-            --rules-dir festival-data-src/jyotisha/panchaanga/temporal/festival/data \
+            --rules-dir festival-data \
             --kernel "$HOME/.cache/jyotisha/de441_helio_packed.npz" \
             --telegram-channel-id 1001205695765 \
             --telegram-token "$TELEGRAM_BOT_TOKEN"
@@ -96,7 +94,7 @@ jobs:
             --city "sahakAra nagar, bengaLUru" \
             --system amaanta \
             --date "$DATE_ARG" --next-day $DRY_RUN \
-            --rules-dir festival-data-src/jyotisha/panchaanga/temporal/festival/data \
+            --rules-dir festival-data \
             --kernel "$HOME/.cache/jyotisha/de441_helio_packed.npz" \
             --discord-channel-id 1019492760513953792 \
             --discord-token "$DISCORD_BOT_TOKEN"

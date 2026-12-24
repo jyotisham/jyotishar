@@ -48,14 +48,12 @@ jobs:
       - name: Cache Rust build
         uses: Swatinem/rust-cache@v2
 
-      - name: Checkout festival data (from jyotisha repo, sparse)
+      - name: Checkout festival data (adyatithi content branch)
         uses: actions/checkout@v7
         with:
-          repository: jyotisham/jyotisha
-          path: festival-data-src
-          sparse-checkout: |
-            jyotisha/panchaanga/temporal/festival/data
-          sparse-checkout-cone-mode: false
+          repository: jyotisham/adyatithi
+          ref: content
+          path: festival-data
           fetch-depth: 1
 
       - name: Build jyotishar
@@ -70,7 +68,7 @@ jobs:
       - name: Regenerate calendars
         env:
           YEAR: ${{ steps.date.outputs.year }}${{ github.event.inputs.year }}
-          RULES: festival-data-src/jyotisha/panchaanga/temporal/festival/data
+          RULES: festival-data
         run: |
           set -euo pipefail
           KERNEL="$HOME/.cache/jyotisha/de441_helio_packed.npz"

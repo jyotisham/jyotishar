@@ -277,6 +277,12 @@ pub fn setup_gen(a: &GenArgs) -> Result<GenSetup, String> {
             &exclude_substrs,
             &a.include_repo_substrs,
         )?;
+        if owned.is_empty() {
+            return Err(format!(
+                "no festival rules loaded from --rules-dir {:?} (empty or missing checkout?)",
+                a.rules_dirs
+            ));
+        }
         let mut by_id: HashMap<String, crate::festival::Rule> = HashMap::new();
         for r in &owned {
             by_id.insert(r.id.clone(), r.clone());

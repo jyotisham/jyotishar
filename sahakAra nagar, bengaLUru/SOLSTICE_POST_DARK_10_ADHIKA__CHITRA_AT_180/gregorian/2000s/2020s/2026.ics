@@ -1,7 +1,7 @@
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//ICS writer//github.com/jyotisha//
-SEQUENCE:20261224132933
+SEQUENCE:20261226222243
 BEGIN:VTIMEZONE
 TZID:Asia/Calcutta
 BEGIN:STANDARD
@@ -14,7 +14,7 @@ SUMMARY:माघः-11-13  \,वृषभः-रोहिणी🌛🌌  \
  ः-11-11🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260101T064540
 DTEND;TZID=Asia/Calcutta:20260102T064603
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260101_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-11\, Islamic: 1447-07-12 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -90,7 +90,7 @@ SUMMARY:माघः-11-14  \,वृषभः-मृगशीर्षम
    \,  तपः-11-12🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260102T064603
 DTEND;TZID=Asia/Calcutta:20260103T064624
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260102_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-12\, Islamic: 1447-07-13 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -166,7 +166,7 @@ SUMMARY:माघः-11-15  \,मिथुनम्-आर्द्रा
  ,  तपः-11-13🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260103T064624
 DTEND;TZID=Asia/Calcutta:20260104T064645
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260103_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-13\, Islamic: 1447-07-14 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -241,7 +241,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20260103
 DTEND;VALUE=DATE:20260104
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-01-03T06:46:24.660776+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -266,7 +266,7 @@ SUMMARY:माघः-11-16  \,मिथुनम्-पुनर्वस
  🌌  \,  तपः-11-14🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260104T064645
 DTEND;TZID=Asia/Calcutta:20260105T064705
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260104_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-14\, Islamic: 1447-07-15 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -341,7 +341,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20260104
 DTEND;VALUE=DATE:20260105
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-01-04T06:46:45.447869+05:3
  0
@@ -369,7 +369,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20260104
 DTEND;VALUE=DATE:20260105
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-01-04T06:46:45.447869+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -403,7 +403,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20260104
 DTEND;VALUE=DATE:20260105
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-01-04T06:46:45.4478
  69+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -427,7 +427,7 @@ SUMMARY:माघः-11-17  \,कर्कटः-पुष्यः🌛🌌
  पः-11-15🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260105T064705
 DTEND;TZID=Asia/Calcutta:20260106T064724
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260105_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-15\, Islamic: 1447-07-16 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -503,7 +503,7 @@ SUMMARY:माघः-11-18  \,कर्कटः-आश्रेषा🌛
  तपः-11-16🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260106T064724
 DTEND;TZID=Asia/Calcutta:20260107T064742
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260106_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-16\, Islamic: 1447-07-17 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -579,7 +579,7 @@ SUMMARY:माघः-11-19  \,सिंहः-मघा🌛🌌  \,  धन
  🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260107T064742
 DTEND;TZID=Asia/Calcutta:20260108T064759
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260107_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-17\, Islamic: 1447-07-18 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -656,7 +656,7 @@ SUMMARY:माघः-11-20  \,सिंहः-पूर्वफल्ग
  🌞🌌  \,  तपः-11-18🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260108T064759
 DTEND;TZID=Asia/Calcutta:20260109T064815
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260108_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-18\, Islamic: 1447-07-19 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -730,7 +730,7 @@ SUMMARY:ग्रह-युद्धः (★शुक्रः-अङ्ग
  ारकः\, पूर्वाषाढा धनुः)
 DTSTART;VALUE=DATE:20260106
 DTEND;VALUE=DATE:20260110
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:ग्रह-युद्धः(★शुक्रः-अङ्गा
  रकः\,पूर्वाषाढाधनुः)_2026-01-06T08:19:29
  .881578+05:30
@@ -764,7 +764,7 @@ SUMMARY:माघः-11-21  \,कन्या-उत्तरफल्ग
  🌞🌌  \,  तपः-11-19🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260109T064815
 DTEND;TZID=Asia/Calcutta:20260110T064831
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260109_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-19\, Islamic: 1447-07-20 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -840,7 +840,7 @@ SUMMARY:माघः-11-22  \,कन्या-हस्तः🌛🌌  \,
  1-20🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260110T064831
 DTEND;TZID=Asia/Calcutta:20260111T064845
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260110_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-20\, Islamic: 1447-07-21 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -916,7 +916,7 @@ SUMMARY:माघः-11-23  \,तुला-चित्रा🌛🌌  \,
  1-21🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260111T064845
 DTEND;TZID=Asia/Calcutta:20260112T064858
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260111_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-21\, Islamic: 1447-07-22 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -992,7 +992,7 @@ SUMMARY:माघः-11-24  \,तुला-स्वाती🌛🌌  \,
  1-22🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260112T064858
 DTEND;TZID=Asia/Calcutta:20260113T064910
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260112_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-22\, Islamic: 1447-07-23 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -1067,7 +1067,7 @@ SUMMARY:माघः-11-25  \,तुला-विशाखा🌛🌌  \,
  1-23🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260113T064910
 DTEND;TZID=Asia/Calcutta:20260114T064921
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260113_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-23\, Islamic: 1447-07-24 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -1143,7 +1143,7 @@ SUMMARY:माघः-11-26  \,वृश्चिकः-अनूराध
    \,  तपः-11-24🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260114T064921
 DTEND;TZID=Asia/Calcutta:20260115T064932
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260114_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-24\, Islamic: 1447-07-25 Rajab\, 
  🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, प-
@@ -1219,7 +1219,7 @@ SUMMARY:माघः-11-27  \,वृश्चिकः-ज्येष्
  🌌  \,  तपः-11-25🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260115T064932
 DTEND;TZID=Asia/Calcutta:20260116T064941
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260115_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-25\, Islamic: 1447-07-26 Rajab\, 
  🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, प-
@@ -1295,7 +1295,7 @@ SUMMARY:माघः-11-28  \,धनुः-मूला🌛🌌  \,  मक
  🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260116T064941
 DTEND;TZID=Asia/Calcutta:20260117T064949
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260116_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-26\, Islamic: 1447-07-27 Rajab\, 
  🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, प-
@@ -1370,7 +1370,7 @@ SUMMARY:माघः-11-29  \,धनुः-मूला🌛🌌  \,  मक
  🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260117T064949
 DTEND;TZID=Asia/Calcutta:20260118T064956
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260117_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-27\, Islamic: 1447-07-28 Rajab\, 
  🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, प-
@@ -1446,7 +1446,7 @@ SUMMARY:माघः-11-30  \,धनुः-पूर्वाषाढा
  ,  तपः-11-28🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260118T064956
 DTEND;TZID=Asia/Calcutta:20260119T065001
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260118_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-28\, Islamic: 1447-07-29 Rajab\, 
  🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, प-
@@ -1521,7 +1521,7 @@ SUMMARY:ग्रह-युद्धः (★बुधः-अङ्गार
  कः\, उत्तराषाढा मकरः)
 DTSTART;TZID=Asia/Calcutta:20260118T042613
 DTEND;TZID=Asia/Calcutta:20260118T194128
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:ग्रह-युद्धः(★बुधः-अङ्गारक
  ः\,उत्तराषाढामकरः)_2026-01-18T04:26:13.49247
  8+05:30
@@ -1550,7 +1550,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20260118
 DTEND;VALUE=DATE:20260119
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-01-18T06:49:56.028610+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -1575,7 +1575,7 @@ SUMMARY:फाल्गुनः-12-01  \,मकरः-उत्तरा
  6🌞🌌  \,  तपः-11-29🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260119T065001
 DTEND;TZID=Asia/Calcutta:20260120T065006
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260119_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-29\, Islamic: 1447-07-30 Rajab\, 
  🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, प-
@@ -1649,7 +1649,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20260119
 DTEND;VALUE=DATE:20260120
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-01-19T06:50:01.857425+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -1669,7 +1669,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20260119
 DTEND;VALUE=DATE:20260120
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-01-19T06:50:01.857425+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -1696,7 +1696,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20260119
 DTEND;VALUE=DATE:20260120
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-01-19T06:50:01.857425+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -1720,7 +1720,7 @@ SUMMARY:फाल्गुनः-12-02  \,मकरः-श्रवणः
  ,  तपस्यः-12-01🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260120T065006
 DTEND;TZID=Asia/Calcutta:20260121T065010
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260120_day_summary
 DESCRIPTION:- Indian civil date: 1947-10-30\, Islamic: 1447-08-01 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -1796,7 +1796,7 @@ SUMMARY:फाल्गुनः-12-03  \,कुम्भः-श्रव
  0-08🌞🌌  \,  तपस्यः-12-02🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260121T065010
 DTEND;TZID=Asia/Calcutta:20260122T065012
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260121_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-01\, Islamic: 1447-08-02 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -1872,7 +1872,7 @@ SUMMARY:फाल्गुनः-12-04  \,कुम्भः-शतभि
  🌞🌌  \,  तपस्यः-12-03🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260122T065012
 DTEND;TZID=Asia/Calcutta:20260123T065014
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260122_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-02\, Islamic: 1447-08-03 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -1949,7 +1949,7 @@ SUMMARY:फाल्गुनः-12-05  \,कुम्भः-पूर्
   शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260123T065014
 DTEND;TZID=Asia/Calcutta:20260124T065014
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260123_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-03\, Islamic: 1447-08-04 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -2027,7 +2027,7 @@ SUMMARY:फाल्गुनः-12-06  \,मीनः-उत्तरप
  निः
 DTSTART;TZID=Asia/Calcutta:20260124T065014
 DTEND;TZID=Asia/Calcutta:20260125T065013
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260124_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-04\, Islamic: 1447-08-05 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -2103,7 +2103,7 @@ SUMMARY:फाल्गुनः-12-07  \,मीनः-रेवती🌛
  यः-12-06🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260125T065013
 DTEND;TZID=Asia/Calcutta:20260126T065011
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260125_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-05\, Islamic: 1447-08-06 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -2179,7 +2179,7 @@ SUMMARY:फाल्गुनः-12-08  \,मेषः-अश्विन
  स्यः-12-07🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260126T065011
 DTEND;TZID=Asia/Calcutta:20260127T065008
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260126_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-06\, Islamic: 1447-08-07 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -2255,7 +2255,7 @@ SUMMARY:फाल्गुनः-12-09  \,मेषः-अपभरणी
  ्यः-12-08🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260127T065008
 DTEND;TZID=Asia/Calcutta:20260128T065003
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260127_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-07\, Islamic: 1447-08-08 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -2331,7 +2331,7 @@ SUMMARY:फाल्गुनः-12-10  \,वृषभः-कृत्त
  तपस्यः-12-09🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260128T065003
 DTEND;TZID=Asia/Calcutta:20260129T064958
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260128_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-08\, Islamic: 1447-08-09 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -2407,7 +2407,7 @@ SUMMARY:फाल्गुनः-12-11  \,वृषभः-रोहिण
  स्यः-12-10🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260129T064958
 DTEND;TZID=Asia/Calcutta:20260130T064952
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260129_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-09\, Islamic: 1447-08-10 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -2483,7 +2483,7 @@ SUMMARY:ग्रह-युद्धः (★शुक्रः-बुधः
  \, श्रवणः मकरः)
 DTSTART;VALUE=DATE:20260128
 DTEND;VALUE=DATE:20260131
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:ग्रह-युद्धः(★शुक्रः-बुधः\,श
  ्रवणःमकरः)_2026-01-28T07:26:50.674573+05:30
 DESCRIPTION:Graha-yuddha (amshu-vimarda) between budhaḥ and śukraḥ in 
@@ -2515,7 +2515,7 @@ SUMMARY:फाल्गुनः-12-12  \,मिथुनम्-आर्
  ,  तपस्यः-12-11🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260130T064952
 DTEND;TZID=Asia/Calcutta:20260131T064944
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260130_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-10\, Islamic: 1447-08-11 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -2591,7 +2591,7 @@ SUMMARY:फाल्गुनः-12-13  \,मिथुनम्-पुन
  🌌  \,  तपस्यः-12-12🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260131T064944
 DTEND;TZID=Asia/Calcutta:20260201T064935
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260131_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-11\, Islamic: 1447-08-12 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -2668,7 +2668,7 @@ SUMMARY:फाल्गुनः-12-14  \,कर्कटः-पुष्
  पस्यः-12-13🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260201T064935
 DTEND;TZID=Asia/Calcutta:20260202T064926
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260201_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-12\, Islamic: 1447-08-13 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -2743,7 +2743,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20260201
 DTEND;VALUE=DATE:20260202
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-02-01T06:49:35.902949+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -2768,7 +2768,7 @@ SUMMARY:फाल्गुनः-12-15  \,कर्कटः-आश्र
  तपस्यः-12-14🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260202T064926
 DTEND;TZID=Asia/Calcutta:20260203T064915
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260202_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-13\, Islamic: 1447-08-14 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -2843,7 +2843,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20260202
 DTEND;VALUE=DATE:20260203
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-02-02T06:49:26.172163+05:3
  0
@@ -2871,7 +2871,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20260202
 DTEND;VALUE=DATE:20260203
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-02-02T06:49:26.172163+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -2905,7 +2905,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20260202
 DTEND;VALUE=DATE:20260203
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-02-02T06:49:26.1721
  63+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -2929,7 +2929,7 @@ SUMMARY:फाल्गुनः-12-16  \,सिंहः-मघा🌛🌌
  ः-12-15🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260203T064915
 DTEND;TZID=Asia/Calcutta:20260204T064903
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260203_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-14\, Islamic: 1447-08-15 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -3005,7 +3005,7 @@ SUMMARY:फाल्गुनः-12-17  \,सिंहः-पूर्व
  🌞🌌  \,  तपस्यः-12-16🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260204T064903
 DTEND;TZID=Asia/Calcutta:20260205T064850
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260204_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-15\, Islamic: 1447-08-16 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -3082,7 +3082,7 @@ SUMMARY:फाल्गुनः-12-18  \,कन्या-उत्तर
  🌞🌌  \,  तपस्यः-12-17🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260205T064850
 DTEND;TZID=Asia/Calcutta:20260206T064836
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260205_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-16\, Islamic: 1447-08-17 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -3158,7 +3158,7 @@ SUMMARY:फाल्गुनः-12-19  \,कन्या-हस्तः
  ्यः-12-18🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260206T064836
 DTEND;TZID=Asia/Calcutta:20260207T064821
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260206_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-17\, Islamic: 1447-08-18 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -3234,7 +3234,7 @@ SUMMARY:फाल्गुनः-12-20  \,कन्या-चित्र
  ,  तपस्यः-12-19🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260207T064821
 DTEND;TZID=Asia/Calcutta:20260208T064806
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260207_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-18\, Islamic: 1447-08-19 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -3310,7 +3310,7 @@ SUMMARY:फाल्गुनः-12-21  \,तुला-स्वाती
  तपस्यः-12-20🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260208T064806
 DTEND;TZID=Asia/Calcutta:20260209T064749
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260208_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-19\, Islamic: 1447-08-20 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -3386,7 +3386,7 @@ SUMMARY:फाल्गुनः-12-22  \,तुला-विशाखा
  तपस्यः-12-21🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260209T064749
 DTEND;TZID=Asia/Calcutta:20260210T064731
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260209_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-20\, Islamic: 1447-08-21 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -3461,7 +3461,7 @@ SUMMARY:फाल्गुनः-12-23  \,वृश्चिकः-वि
  🌞🌌  \,  तपस्यः-12-22🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260210T064731
 DTEND;TZID=Asia/Calcutta:20260211T064712
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260210_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-21\, Islamic: 1447-08-22 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -3537,7 +3537,7 @@ SUMMARY:फाल्गुनः-12-24  \,वृश्चिकः-अन
  9🌞🌌  \,  तपस्यः-12-23🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260211T064712
 DTEND;TZID=Asia/Calcutta:20260212T064653
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260211_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-22\, Islamic: 1447-08-23 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -3613,7 +3613,7 @@ SUMMARY:फाल्गुनः-12-25  \,वृश्चिकः-ज्
  0-30🌞🌌  \,  तपस्यः-12-24🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260212T064653
 DTEND;TZID=Asia/Calcutta:20260213T064632
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260212_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-23\, Islamic: 1447-08-24 Shaʿbān
  \, 🌌🌞: सं- मकरः\, तं- तै\, म- मकरं\, 
@@ -3688,7 +3688,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–उदयः (प्राक्)
 DTSTART;VALUE=DATE:20260212
 DTEND;VALUE=DATE:20260213
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–उदयः(प्राक्)_2026-02-12T00:00:00+05:
  30
 DESCRIPTION:
@@ -3707,7 +3707,7 @@ SUMMARY:फाल्गुनः-12-26  \,धनुः-मूला🌛🌌
  तपस्यः-12-25🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260213T064632
 DTEND;TZID=Asia/Calcutta:20260214T064611
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260213_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-24\, Islamic: 1447-08-25 Shaʿbān
  \, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -3784,7 +3784,7 @@ SUMMARY:फाल्गुनः-12-27  \,धनुः-पूर्वा
  1-02🌞🌌  \,  तपस्यः-12-26🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260214T064611
 DTEND;TZID=Asia/Calcutta:20260215T064548
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260214_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-25\, Islamic: 1447-08-26 Shaʿbān
  \, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -3861,7 +3861,7 @@ SUMMARY:फाल्गुनः-12-28  \,मकरः-उत्तरा
  1-03🌞🌌  \,  तपस्यः-12-27🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260215T064548
 DTEND;TZID=Asia/Calcutta:20260216T064525
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260215_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-26\, Islamic: 1447-08-27 Shaʿbān
  \, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -3938,7 +3938,7 @@ SUMMARY:फाल्गुनः-12-30  \,मकरः-श्रवणः
    \,  तपस्यः-12-28🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260216T064525
 DTEND;TZID=Asia/Calcutta:20260217T064501
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260216_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-27\, Islamic: 1447-08-28 Shaʿbān
  \, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -4014,7 +4014,7 @@ SUMMARY:फाल्गुनः-12-30  \,मकरः-श्रविष
  5🌞🌌  \,  तपस्यः-12-29🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260217T064501
 DTEND;TZID=Asia/Calcutta:20260218T064436
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260217_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-28\, Islamic: 1447-08-29 Shaʿbān
  \, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -4090,7 +4090,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20260217
 DTEND;VALUE=DATE:20260218
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-02-17T06:45:01.434432+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -4115,7 +4115,7 @@ SUMMARY:चैत्रः-01-01  \,कुम्भः-शतभिषक
  🌌  \,  तपस्यः-12-30🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260218T064436
 DTEND;TZID=Asia/Calcutta:20260219T064410
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260218_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-29\, Islamic: 1447-09-01 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -4195,7 +4195,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20260218
 DTEND;VALUE=DATE:20260219
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-02-18T06:44:36.556514+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -4215,7 +4215,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20260218
 DTEND;VALUE=DATE:20260219
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-02-18T06:44:36.556514+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -4242,7 +4242,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20260218
 DTEND;VALUE=DATE:20260219
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-02-18T06:44:36.556514+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -4267,7 +4267,7 @@ SUMMARY:चैत्रः-01-02  \,कुम्भः-पूर्वप
  रुः
 DTSTART;TZID=Asia/Calcutta:20260219T064410
 DTEND;TZID=Asia/Calcutta:20260220T064344
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260219_day_summary
 DESCRIPTION:- Indian civil date: 1947-11-30\, Islamic: 1447-09-02 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -4350,7 +4350,7 @@ SUMMARY:चैत्रः-01-03  \,मीनः-उत्तरप्र
  ्-11-08🌞🌌  \,  मधुः-01-02🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260220T064344
 DTEND;TZID=Asia/Calcutta:20260221T064317
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260220_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-01\, Islamic: 1447-09-03 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -4429,7 +4429,7 @@ BEGIN:VEVENT
 SUMMARY:शुक्रः–उदयः (प्राक्)
 DTSTART;TZID=Asia/Calcutta:20260220T000000
 DTEND;TZID=Asia/Calcutta:20260220T130107
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शुक्रः–उदयः(प्राक्)_2026-02-20T00:00:
  00+05:30
 DESCRIPTION:
@@ -4445,7 +4445,7 @@ SUMMARY:शुक्रस्य बाल्य-प्रारम्भ
  ः
 DTSTART;TZID=Asia/Calcutta:20260220T130107
 DTEND;TZID=Asia/Calcutta:20260221T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शुक्रस्यबाल्य-प्रारम्भः_202
  6-02-20T13:01:07.557295+05:30
 DESCRIPTION:
@@ -4462,7 +4462,7 @@ SUMMARY:चैत्रः-01-04  \,मीनः-रेवती🌛🌌  \
  ः-01-03🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260221T064317
 DTEND;TZID=Asia/Calcutta:20260222T064249
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260221_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-02\, Islamic: 1447-09-04 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -4543,7 +4543,7 @@ SUMMARY:चैत्रः-01-05  \,मेषः-अश्विनी🌛
  धुः-01-04🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260222T064249
 DTEND;TZID=Asia/Calcutta:20260223T064220
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260222_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-03\, Islamic: 1447-09-05 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -4624,7 +4624,7 @@ SUMMARY:चैत्रः-01-06  \,मेषः-अपभरणी🌛🌌
  ुः-01-05🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260223T064220
 DTEND;TZID=Asia/Calcutta:20260224T064150
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260223_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-04\, Islamic: 1447-09-06 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -4706,7 +4706,7 @@ SUMMARY:चैत्रः-01-07  \,वृषभः-कृत्तिक
  ,  मधुः-01-06🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260224T064150
 DTEND;TZID=Asia/Calcutta:20260225T064120
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260224_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-05\, Islamic: 1447-09-07 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -4787,7 +4787,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–अस्तमयः (प्रत्यक्)
 DTSTART;TZID=Asia/Calcutta:20260225T033807
 DTEND;TZID=Asia/Calcutta:20260225T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–अस्तमयः(प्रत्यक्)_2026-02-
  25T03:38:07.113364+05:30
 DESCRIPTION:
@@ -4804,7 +4804,7 @@ SUMMARY:चैत्रः-01-08  \,वृषभः-रोहिणी🌛
  धुः-01-07🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260225T064120
 DTEND;TZID=Asia/Calcutta:20260226T064049
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260225_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-06\, Islamic: 1447-09-08 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -4884,7 +4884,7 @@ BEGIN:VEVENT
 SUMMARY:शुक्रस्य बाल्य-समापनम्
 DTSTART;TZID=Asia/Calcutta:20260225T130107
 DTEND;TZID=Asia/Calcutta:20260226T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शुक्रस्यबाल्य-समापनम्_2026-02-2
  5T13:01:07.557295+05:30
 DESCRIPTION:
@@ -4901,7 +4901,7 @@ SUMMARY:चैत्रः-01-09  \,मिथुनम्-मृगशी
  4🌞🌌  \,  मधुः-01-08🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260226T064049
 DTEND;TZID=Asia/Calcutta:20260227T064018
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260226_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-07\, Islamic: 1447-09-09 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -4982,7 +4982,7 @@ SUMMARY:चैत्रः-01-10  \,मिथुनम्-आर्द्
    \,  मधुः-01-09🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260227T064018
 DTEND;TZID=Asia/Calcutta:20260228T063945
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260227_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-08\, Islamic: 1447-09-10 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -5064,7 +5064,7 @@ SUMMARY:चैत्रः-01-11  \,कर्कटः-पुनर्व
  🌌  \,  मधुः-01-10🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260228T063945
 DTEND;TZID=Asia/Calcutta:20260301T063913
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260228_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-09\, Islamic: 1447-09-11 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -5145,7 +5145,7 @@ SUMMARY:चैत्रः-01-12  \,कर्कटः-पुष्यः
  मधुः-01-11🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260301T063913
 DTEND;TZID=Asia/Calcutta:20260302T063839
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260301_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-10\, Islamic: 1447-09-12 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -5227,7 +5227,7 @@ SUMMARY:चैत्रः-01-13  \,कर्कटः-आश्रेष
  ,  मधुः-01-12🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260302T063839
 DTEND;TZID=Asia/Calcutta:20260303T063805
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260302_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-11\, Islamic: 1447-09-13 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -5308,7 +5308,7 @@ SUMMARY:चैत्रः-01-14  \,सिंहः-मघा🌛🌌  \,
  1-13🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260303T063805
 DTEND;TZID=Asia/Calcutta:20260304T063731
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260303_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-12\, Islamic: 1447-09-14 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -5388,7 +5388,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20260303
 DTEND;VALUE=DATE:20260304
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-03-03T06:38:05.936625+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -5413,7 +5413,7 @@ SUMMARY:चैत्रः-01-15  \,सिंहः-पूर्वफल
  0🌞🌌  \,  मधुः-01-14🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260304T063731
 DTEND;TZID=Asia/Calcutta:20260305T063656
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260304_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-13\, Islamic: 1447-09-15 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -5495,7 +5495,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20260304
 DTEND;VALUE=DATE:20260305
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-03-04T06:37:31.487084+05:3
  0
@@ -5523,7 +5523,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20260304
 DTEND;VALUE=DATE:20260305
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-03-04T06:37:31.487084+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -5557,7 +5557,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20260304
 DTEND;VALUE=DATE:20260305
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-03-04T06:37:31.4870
  84+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -5582,7 +5582,7 @@ SUMMARY:चैत्रः-01-16  \,कन्या-उत्तरफल
  गुरुः
 DTSTART;TZID=Asia/Calcutta:20260305T063656
 DTEND;TZID=Asia/Calcutta:20260306T063621
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260305_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-14\, Islamic: 1447-09-16 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -5663,7 +5663,7 @@ SUMMARY:चैत्रः-01-17  \,कन्या-हस्तः🌛🌌
  22🌞🌌  \,  मधुः-01-16🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260306T063621
 DTEND;TZID=Asia/Calcutta:20260307T063545
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260306_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-15\, Islamic: 1447-09-17 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -5743,7 +5743,7 @@ BEGIN:VEVENT
 SUMMARY:शनिः–अस्तमयः (प्रत्यक्)
 DTSTART;TZID=Asia/Calcutta:20260306T152338
 DTEND;TZID=Asia/Calcutta:20260307T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शनिः–अस्तमयः(प्रत्यक्)_2026-03-
  06T15:23:38.559073+05:30
 DESCRIPTION:
@@ -5760,7 +5760,7 @@ SUMMARY:चैत्रः-01-18  \,तुला-चित्रा🌛🌌
  23🌞🌌  \,  मधुः-01-17🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260307T063545
 DTEND;TZID=Asia/Calcutta:20260308T063508
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260307_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-16\, Islamic: 1447-09-18 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -5841,7 +5841,7 @@ SUMMARY:चैत्रः-01-19  \,तुला-स्वाती🌛🌌
  24🌞🌌  \,  मधुः-01-18🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260308T063508
 DTEND;TZID=Asia/Calcutta:20260309T063432
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260308_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-17\, Islamic: 1447-09-19 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -5921,7 +5921,7 @@ SUMMARY:ग्रह-युद्धः (★शनिः-शुक्रः
  \, उत्तरप्रोष्ठपदा मीनः)
 DTSTART;TZID=Asia/Calcutta:20260308T095524
 DTEND;TZID=Asia/Calcutta:20260309T033513
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:ग्रह-युद्धः(★शनिः-शुक्रः\,उ
  त्तरप्रोष्ठपदामीनः)_2026-03-08T09:55:2
  4.595244+05:30
@@ -5952,7 +5952,7 @@ SUMMARY:चैत्रः-01-20  \,तुला-विशाखा🌛🌌
  25🌞🌌  \,  मधुः-01-19🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260309T063432
 DTEND;TZID=Asia/Calcutta:20260310T063355
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260309_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-18\, Islamic: 1447-09-20 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -6034,7 +6034,7 @@ SUMMARY:चैत्रः-01-21  \,वृश्चिकः-अनूर
  ्गलः
 DTSTART;TZID=Asia/Calcutta:20260310T063355
 DTEND;TZID=Asia/Calcutta:20260311T063317
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260310_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-19\, Islamic: 1447-09-21 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -6116,7 +6116,7 @@ SUMMARY:चैत्रः-01-22  \,वृश्चिकः-ज्ये
  ुधः
 DTSTART;TZID=Asia/Calcutta:20260311T063317
 DTEND;TZID=Asia/Calcutta:20260312T063239
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260311_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-20\, Islamic: 1447-09-22 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -6198,7 +6198,7 @@ SUMMARY:चैत्रः-01-23  \,धनुः-मूला🌛🌌  \,
  🌌  \,  मधुः-01-22🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260312T063239
 DTEND;TZID=Asia/Calcutta:20260313T063201
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260312_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-21\, Islamic: 1447-09-23 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -6280,7 +6280,7 @@ SUMMARY:चैत्रः-01-24  \,धनुः-पूर्वाषा
  ्रः
 DTSTART;TZID=Asia/Calcutta:20260313T063201
 DTEND;TZID=Asia/Calcutta:20260314T063123
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260313_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-22\, Islamic: 1447-09-24 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -6359,7 +6359,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–उदयः (प्राक्)
 DTSTART;VALUE=DATE:20260313
 DTEND;VALUE=DATE:20260314
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–उदयः(प्राक्)_2026-03-13T00:00:00+05:
  30
 DESCRIPTION:
@@ -6379,7 +6379,7 @@ SUMMARY:चैत्रः-01-25  \,धनुः-उत्तराषा
  ः
 DTSTART;TZID=Asia/Calcutta:20260314T063123
 DTEND;TZID=Asia/Calcutta:20260315T063044
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260314_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-23\, Islamic: 1447-09-25 Ramaḍā
  n\, 🌌🌞: सं- कुम्भः\, तं- मासि\, म- क
@@ -6461,7 +6461,7 @@ SUMMARY:चैत्रः-01-26  \,मकरः-श्रवणः🌛🌌
  🌌  \,  मधुः-01-25🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260315T063044
 DTEND;TZID=Asia/Calcutta:20260316T063006
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260315_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-24\, Islamic: 1447-09-26 Ramaḍā
  n\, 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -6542,7 +6542,7 @@ SUMMARY:चैत्रः-01-27  \,मकरः-श्रविष्ठ
  ा-12-02🌞🌌  \,  मधुः-01-26🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260316T063006
 DTEND;TZID=Asia/Calcutta:20260317T062927
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260316_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-25\, Islamic: 1447-09-27 Ramaḍā
  n\, 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -6623,7 +6623,7 @@ SUMMARY:चैत्रः-01-29  \,कुम्भः-शतभिषक
  ा-12-03🌞🌌  \,  मधुः-01-27🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260317T062927
 DTEND;TZID=Asia/Calcutta:20260318T062847
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260317_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-26\, Islamic: 1447-09-28 Ramaḍā
  n\, 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -6706,7 +6706,7 @@ SUMMARY:चैत्रः-01-30  \,कुम्भः-पूर्वप
   \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260318T062847
 DTEND;TZID=Asia/Calcutta:20260319T062808
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260318_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-27\, Islamic: 1447-09-29 Ramaḍā
  n\, 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -6788,7 +6788,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20260318
 DTEND;VALUE=DATE:20260319
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-03-18T06:28:47.901833+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -6814,7 +6814,7 @@ SUMMARY:वैशाखः-02-01  \,मीनः-उत्तरप्र
  गुरुः
 DTSTART;TZID=Asia/Calcutta:20260319T062808
 DTEND;TZID=Asia/Calcutta:20260320T062728
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260319_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-28\, Islamic: 1447-09-30 Ramaḍā
  n\, 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -6894,7 +6894,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20260319
 DTEND;VALUE=DATE:20260320
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-03-19T06:28:08.509490+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -6914,7 +6914,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20260319
 DTEND;VALUE=DATE:20260320
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-03-19T06:28:08.509490+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -6941,7 +6941,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20260319
 DTEND;VALUE=DATE:20260320
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-03-19T06:28:08.509490+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -6965,7 +6965,7 @@ SUMMARY:वैशाखः-02-02  \,मीनः-रेवती🌛🌌  \
  🌌  \,  मधुः-01-30🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260320T062728
 DTEND;TZID=Asia/Calcutta:20260321T062649
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260320_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-29\, Islamic: 1447-10-01 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7047,7 +7047,7 @@ SUMMARY:वैशाखः-02-03  \,मेषः-अश्विनी🌛
  🌞🌌  \,  माधवः-02-01🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260321T062649
 DTEND;TZID=Asia/Calcutta:20260322T062609
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260321_day_summary
 DESCRIPTION:- Indian civil date: 1947-12-30\, Islamic: 1447-10-02 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7128,7 +7128,7 @@ SUMMARY:वैशाखः-02-04  \,मेषः-अपभरणी🌛🌌
  🌌  \,  माधवः-02-02🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260322T062609
 DTEND;TZID=Asia/Calcutta:20260323T062529
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260322_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-01\, Islamic: 1447-10-03 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7210,7 +7210,7 @@ SUMMARY:वैशाखः-02-05  \,वृषभः-कृत्तिक
  ा-12-09🌞🌌  \,  माधवः-02-03🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260323T062529
 DTEND;TZID=Asia/Calcutta:20260324T062449
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260323_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-02\, Islamic: 1447-10-04 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7291,7 +7291,7 @@ SUMMARY:वैशाखः-02-06  \,वृषभः-रोहिणी🌛
  🌞🌌  \,  माधवः-02-04🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260324T062449
 DTEND;TZID=Asia/Calcutta:20260325T062409
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260324_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-03\, Islamic: 1447-10-05 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7374,7 +7374,7 @@ SUMMARY:वैशाखः-02-07  \,मिथुनम्-मृगशी
  ुधः
 DTSTART;TZID=Asia/Calcutta:20260325T062409
 DTEND;TZID=Asia/Calcutta:20260326T062329
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260325_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-04\, Islamic: 1447-10-06 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7457,7 +7457,7 @@ SUMMARY:वैशाखः-02-08  \,मिथुनम्-आर्द्
  ः
 DTSTART;TZID=Asia/Calcutta:20260326T062329
 DTEND;TZID=Asia/Calcutta:20260327T062249
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260326_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-05\, Islamic: 1447-10-07 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7539,7 +7539,7 @@ SUMMARY:वैशाखः-02-09  \,मिथुनम्-पुनर्
  क्रः
 DTSTART;TZID=Asia/Calcutta:20260327T062249
 DTEND;TZID=Asia/Calcutta:20260328T062209
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260327_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-06\, Islamic: 1447-10-08 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7621,7 +7621,7 @@ SUMMARY:वैशाखः-02-10  \,कर्कटः-पुष्यः
  2-14🌞🌌  \,  माधवः-02-08🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260328T062209
 DTEND;TZID=Asia/Calcutta:20260329T062129
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260328_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-07\, Islamic: 1447-10-09 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7702,7 +7702,7 @@ SUMMARY:वैशाखः-02-11  \,कर्कटः-आश्रेष
  ा-12-15🌞🌌  \,  माधवः-02-09🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260329T062129
 DTEND;TZID=Asia/Calcutta:20260330T062050
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260329_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-08\, Islamic: 1447-10-10 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7783,7 +7783,7 @@ SUMMARY:वैशाखः-02-12  \,सिंहः-मघा🌛🌌  \,
  \,  माधवः-02-10🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260330T062050
 DTEND;TZID=Asia/Calcutta:20260331T062010
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260330_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-09\, Islamic: 1447-10-11 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7865,7 +7865,7 @@ SUMMARY:वैशाखः-02-13  \,सिंहः-पूर्वफल
  ङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260331T062010
 DTEND;TZID=Asia/Calcutta:20260401T061930
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260331_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-10\, Islamic: 1447-10-12 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -7947,7 +7947,7 @@ SUMMARY:वैशाखः-02-14  \,कन्या-उत्तरफल
  ,  माधवः-02-12🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260401T061930
 DTEND;TZID=Asia/Calcutta:20260402T061851
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260401_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-11\, Islamic: 1447-10-13 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -8027,7 +8027,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20260401
 DTEND;VALUE=DATE:20260402
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-04-01T06:19:30.798840+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -8052,7 +8052,7 @@ SUMMARY:वैशाखः-02-15  \,कन्या-हस्तः🌛🌌
  3🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260402T061851
 DTEND;TZID=Asia/Calcutta:20260403T061812
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260402_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-12\, Islamic: 1447-10-14 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -8132,7 +8132,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20260402
 DTEND;VALUE=DATE:20260403
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-04-02T06:18:51.346951+05:3
  0
@@ -8160,7 +8160,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20260402
 DTEND;VALUE=DATE:20260403
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-04-02T06:18:51.346951+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -8194,7 +8194,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20260402
 DTEND;VALUE=DATE:20260403
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-04-02T06:18:51.3469
  51+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -8218,7 +8218,7 @@ SUMMARY:वैशाखः-02-16  \,कन्या-चित्रा🌛
  02-14🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260403T061812
 DTEND;TZID=Asia/Calcutta:20260404T061733
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260403_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-13\, Islamic: 1447-10-15 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -8299,7 +8299,7 @@ SUMMARY:वैशाखः-02-17  \,तुला-स्वाती🌛🌌
  5🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260404T061733
 DTEND;TZID=Asia/Calcutta:20260405T061654
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260404_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-14\, Islamic: 1447-10-16 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -8379,7 +8379,7 @@ SUMMARY:वैशाखः-02-18  \,तुला-विशाखा🌛🌌
  6🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260405T061654
 DTEND;TZID=Asia/Calcutta:20260406T061615
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260405_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-15\, Islamic: 1447-10-17 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -8460,7 +8460,7 @@ SUMMARY:वैशाखः-02-19  \,वृश्चिकः-अनूर
  ाधवः-02-17🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260406T061615
 DTEND;TZID=Asia/Calcutta:20260407T061537
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260406_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-16\, Islamic: 1447-10-18 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -8541,7 +8541,7 @@ SUMMARY:वैशाखः-02-20  \,वृश्चिकः-ज्ये
  माधवः-02-18🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260407T061537
 DTEND;TZID=Asia/Calcutta:20260408T061459
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260407_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-17\, Islamic: 1447-10-19 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -8622,7 +8622,7 @@ SUMMARY:वैशाखः-02-21  \,धनुः-मूला🌛🌌  \,
  🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260408T061459
 DTEND;TZID=Asia/Calcutta:20260409T061421
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260408_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-18\, Islamic: 1447-10-20 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -8702,7 +8702,7 @@ SUMMARY:वैशाखः-02-22  \,धनुः-मूला🌛🌌  \,
  🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260409T061421
 DTEND;TZID=Asia/Calcutta:20260410T061344
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260409_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-19\, Islamic: 1447-10-21 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -8782,7 +8782,7 @@ SUMMARY:वैशाखः-02-23  \,धनुः-पूर्वाषा
  धवः-02-21🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260410T061344
 DTEND;TZID=Asia/Calcutta:20260411T061307
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260410_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-20\, Islamic: 1447-10-22 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -8863,7 +8863,7 @@ SUMMARY:वैशाखः-02-24  \,मकरः-उत्तराषा
  धवः-02-22🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260411T061307
 DTEND;TZID=Asia/Calcutta:20260412T061230
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260411_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-21\, Islamic: 1447-10-23 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -8943,7 +8943,7 @@ SUMMARY:वैशाखः-02-25  \,मकरः-श्रवणः🌛🌌
  3🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260412T061230
 DTEND;TZID=Asia/Calcutta:20260413T061154
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260412_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-22\, Islamic: 1447-10-24 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -9023,7 +9023,7 @@ SUMMARY:वैशाखः-02-26  \,कुम्भः-श्रविष
  ाधवः-02-24🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260413T061154
 DTEND;TZID=Asia/Calcutta:20260414T061118
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260413_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-23\, Islamic: 1447-10-25 Shawwāl\
  , 🌌🌞: सं- मीनः\, तं- पङ्गुनि\, म- 
@@ -9103,7 +9103,7 @@ SUMMARY:वैशाखः-02-27  \,कुम्भः-शतभिषक
  वः-02-25🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260414T061118
 DTEND;TZID=Asia/Calcutta:20260415T061043
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260414_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-24\, Islamic: 1447-10-26 Shawwāl\
  , 🌌🌞: सं- मेषः\, तं- चित्तिरै\, म-
@@ -9177,7 +9177,7 @@ BEGIN:VEVENT
 SUMMARY:अङ्गारकः–उदयः (प्राक्)
 DTSTART;VALUE=DATE:20260414
 DTEND;VALUE=DATE:20260415
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:अङ्गारकः–उदयः(प्राक्)_2026-04-14T
  00:00:00+05:30
 DESCRIPTION:
@@ -9197,7 +9197,7 @@ SUMMARY:वैशाखः-02-28  \,कुम्भः-पूर्वप
  ी-01-02🌞🌌  \,  माधवः-02-26🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260415T061043
 DTEND;TZID=Asia/Calcutta:20260416T061008
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260415_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-25\, Islamic: 1447-10-27 Shawwāl\
  , 🌌🌞: सं- मेषः\, तं- चित्तिरै\, म-
@@ -9273,7 +9273,7 @@ SUMMARY:वैशाखः-02-30  \,मीनः-उत्तरप्र
  3🌞🌌  \,  माधवः-02-27🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260416T061008
 DTEND;TZID=Asia/Calcutta:20260417T060934
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260416_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-26\, Islamic: 1447-10-28 Shawwāl\
  , 🌌🌞: सं- मेषः\, तं- चित्तिरै\, म-
@@ -9346,7 +9346,7 @@ BEGIN:VEVENT
 SUMMARY:शनिः–उदयः (प्राक्)
 DTSTART;VALUE=DATE:20260416
 DTEND;VALUE=DATE:20260417
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शनिः–उदयः(प्राक्)_2026-04-16T00:00:00+05:
  30
 DESCRIPTION:
@@ -9365,7 +9365,7 @@ SUMMARY:वैशाखः-02-30  \,मीनः-रेवती🌛🌌  \
  2-28🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260417T060934
 DTEND;TZID=Asia/Calcutta:20260418T060900
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260417_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-27\, Islamic: 1447-10-29 Shawwāl\
  , 🌌🌞: सं- मेषः\, तं- चित्तिरै\, म-
@@ -9440,7 +9440,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20260417
 DTEND;VALUE=DATE:20260418
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-04-17T06:09:34.461217+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -9465,7 +9465,7 @@ SUMMARY:ज्यैष्ठः-03-01  \,मेषः-अश्विन
  ाधवः-02-29🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260418T060900
 DTEND;TZID=Asia/Calcutta:20260419T060827
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260418_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-28\, Islamic: 1447-11-01 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -9538,7 +9538,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20260418
 DTEND;VALUE=DATE:20260419
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-04-18T06:09:00.636899+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -9558,7 +9558,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20260418
 DTEND;VALUE=DATE:20260419
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-04-18T06:09:00.636899+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -9585,7 +9585,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20260418
 DTEND;VALUE=DATE:20260419
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-04-18T06:09:00.636899+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -9609,7 +9609,7 @@ SUMMARY:ज्यैष्ठः-03-02  \,मेषः-अपभरणी
  धवः-02-30🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260419T060827
 DTEND;TZID=Asia/Calcutta:20260420T060754
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260419_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-29\, Islamic: 1447-11-02 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -9685,7 +9685,7 @@ SUMMARY:ज्यैष्ठः-03-03  \,वृषभः-रोहिण
  ुक्रः-03-01🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260420T060754
 DTEND;TZID=Asia/Calcutta:20260421T060722
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260420_day_summary
 DESCRIPTION:- Indian civil date: 1948-01-30\, Islamic: 1447-11-03 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -9760,7 +9760,7 @@ SUMMARY:ग्रह-युद्धः (★शनिः-बुधः\, उ
  त्तरप्रोष्ठपदा मीनः)
 DTSTART;VALUE=DATE:20260420
 DTEND;VALUE=DATE:20260421
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:ग्रह-युद्धः(★शनिः-बुधः\,उत्
  तरप्रोष्ठपदामीनः)_2026-04-20T02:07:28.4613
  91+05:30
@@ -9792,7 +9792,7 @@ SUMMARY:ज्यैष्ठः-03-04  \,वृषभः-मृगशी
  🌌  \,  शुक्रः-03-02🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260421T060722
 DTEND;TZID=Asia/Calcutta:20260422T060650
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260421_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-01\, Islamic: 1447-11-04 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -9867,7 +9867,7 @@ SUMMARY:ज्यैष्ठः-03-05  \,मिथुनम्-आर्
    \,  शुक्रः-03-03🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260422T060650
 DTEND;TZID=Asia/Calcutta:20260423T060619
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260422_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-02\, Islamic: 1447-11-05 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -9942,7 +9942,7 @@ SUMMARY:ज्यैष्ठः-03-06  \,मिथुनम्-पुन
  🌞🌌  \,  शुक्रः-03-04🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260423T060619
 DTEND;TZID=Asia/Calcutta:20260424T060549
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260423_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-03\, Islamic: 1447-11-06 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10017,7 +10017,7 @@ SUMMARY:ज्यैष्ठः-03-07  \,कर्कटः-पुष्
  शुक्रः-03-05🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260424T060549
 DTEND;TZID=Asia/Calcutta:20260425T060519
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260424_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-04\, Islamic: 1447-11-07 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10092,7 +10092,7 @@ SUMMARY:ज्यैष्ठः-03-08  \,कर्कटः-आश्र
  ,  शुक्रः-03-06🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260425T060519
 DTEND;TZID=Asia/Calcutta:20260426T060449
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260425_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-05\, Islamic: 1447-11-08 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10167,7 +10167,7 @@ SUMMARY:ज्यैष्ठः-03-09  \,सिंहः-मघा🌛🌌
  रः-03-07🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260426T060449
 DTEND;TZID=Asia/Calcutta:20260427T060421
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260426_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-06\, Islamic: 1447-11-09 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10242,7 +10242,7 @@ SUMMARY:ज्यैष्ठः-03-10  \,सिंहः-पूर्व
  4🌞🌌  \,  शुक्रः-03-08🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260427T060421
 DTEND;TZID=Asia/Calcutta:20260428T060353
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260427_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-07\, Islamic: 1447-11-10 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10316,7 +10316,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–अस्तमयः (प्रत्यक्)
 DTSTART;TZID=Asia/Calcutta:20260427T143333
 DTEND;TZID=Asia/Calcutta:20260428T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–अस्तमयः(प्रत्यक्)_2026-04-
  27T14:33:33.574769+05:30
 DESCRIPTION:
@@ -10333,7 +10333,7 @@ SUMMARY:ज्यैष्ठः-03-11  \,कन्या-उत्तर
  🌞🌌  \,  शुक्रः-03-09🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260428T060353
 DTEND;TZID=Asia/Calcutta:20260429T060325
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260428_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-08\, Islamic: 1447-11-11 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10408,7 +10408,7 @@ SUMMARY:ज्यैष्ठः-03-12  \,कन्या-हस्तः
  ्रः-03-10🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260429T060325
 DTEND;TZID=Asia/Calcutta:20260430T060259
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260429_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-09\, Islamic: 1447-11-12 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10483,7 +10483,7 @@ SUMMARY:ज्यैष्ठः-03-13  \,कन्या-चित्र
  क्रः-03-11🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260430T060259
 DTEND;TZID=Asia/Calcutta:20260501T060233
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260430_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-10\, Islamic: 1447-11-13 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10558,7 +10558,7 @@ SUMMARY:ज्यैष्ठः-03-14  \,तुला-स्वाती
  ्रः-03-12🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260501T060233
 DTEND;TZID=Asia/Calcutta:20260502T060208
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260501_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-11\, Islamic: 1447-11-14 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10632,7 +10632,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20260501
 DTEND;VALUE=DATE:20260502
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-05-01T06:02:33.432561+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -10657,7 +10657,7 @@ SUMMARY:ज्यैष्ठः-03-15  \,तुला-विशाखा
  ्रः-03-13🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260502T060208
 DTEND;TZID=Asia/Calcutta:20260503T060143
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260502_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-12\, Islamic: 1447-11-15 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10732,7 +10732,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20260502
 DTEND;VALUE=DATE:20260503
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-05-02T06:02:08.250159+05:3
  0
@@ -10760,7 +10760,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20260502
 DTEND;VALUE=DATE:20260503
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-05-02T06:02:08.250159+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -10794,7 +10794,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20260502
 DTEND;VALUE=DATE:20260503
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-05-02T06:02:08.2501
  59+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -10818,7 +10818,7 @@ SUMMARY:ज्यैष्ठः-03-16  \,वृश्चिकः-वि
  ,  शुक्रः-03-14🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260503T060143
 DTEND;TZID=Asia/Calcutta:20260504T060120
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260503_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-13\, Islamic: 1447-11-16 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10894,7 +10894,7 @@ SUMMARY:ज्यैष्ठः-03-17  \,वृश्चिकः-अन
    \,  शुक्रः-03-15🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260504T060120
 DTEND;TZID=Asia/Calcutta:20260505T060057
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260504_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-14\, Islamic: 1447-11-17 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -10970,7 +10970,7 @@ SUMMARY:ज्यैष्ठः-03-18  \,वृश्चिकः-ज्
  🌌  \,  शुक्रः-03-16🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260505T060057
 DTEND;TZID=Asia/Calcutta:20260506T060035
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260505_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-15\, Islamic: 1447-11-18 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -11045,7 +11045,7 @@ SUMMARY:ज्यैष्ठः-03-19  \,धनुः-मूला🌛🌌
  ः-03-17🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260506T060035
 DTEND;TZID=Asia/Calcutta:20260507T060013
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260506_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-16\, Islamic: 1447-11-19 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -11121,7 +11121,7 @@ SUMMARY:ज्यैष्ठः-03-20  \,धनुः-पूर्वा
  ,  शुक्रः-03-18🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260507T060013
 DTEND;TZID=Asia/Calcutta:20260508T055953
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260507_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-17\, Islamic: 1447-11-20 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -11197,7 +11197,7 @@ SUMMARY:ज्यैष्ठः-03-21  \,मकरः-उत्तरा
  ,  शुक्रः-03-19🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260508T055953
 DTEND;TZID=Asia/Calcutta:20260509T055933
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260508_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-18\, Islamic: 1447-11-21 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -11272,7 +11272,7 @@ SUMMARY:ज्यैष्ठः-03-22  \,मकरः-श्रवणः
  ्रः-03-20🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260509T055933
 DTEND;TZID=Asia/Calcutta:20260510T055914
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260509_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-19\, Islamic: 1447-11-22 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -11348,7 +11348,7 @@ SUMMARY:ज्यैष्ठः-03-23  \,मकरः-श्रविष
  शुक्रः-03-21🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260510T055914
 DTEND;TZID=Asia/Calcutta:20260511T055856
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260510_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-20\, Islamic: 1447-11-23 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -11424,7 +11424,7 @@ SUMMARY:ज्यैष्ठः-03-24  \,कुम्भः-शतभि
  शुक्रः-03-22🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260511T055856
 DTEND;TZID=Asia/Calcutta:20260512T055839
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260511_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-21\, Islamic: 1447-11-24 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -11502,7 +11502,7 @@ SUMMARY:ज्यैष्ठः-03-25  \,कुम्भः-पूर्
  ङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260512T055839
 DTEND;TZID=Asia/Calcutta:20260513T055823
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260512_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-22\, Islamic: 1447-11-25 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -11580,7 +11580,7 @@ SUMMARY:ज्यैष्ठः-03-26  \,मीनः-उत्तरप
  ः
 DTSTART;TZID=Asia/Calcutta:20260513T055823
 DTEND;TZID=Asia/Calcutta:20260514T055807
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260513_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-23\, Islamic: 1447-11-26 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -11656,7 +11656,7 @@ SUMMARY:ज्यैष्ठः-03-27  \,मीनः-रेवती🌛
  क्रः-03-25🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260514T055807
 DTEND;TZID=Asia/Calcutta:20260515T055753
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260514_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-24\, Islamic: 1447-11-27 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- मेषः\, तं- चित्तिर
@@ -11733,7 +11733,7 @@ SUMMARY:ज्यैष्ठः-03-29  \,मेषः-अश्विन
  ,  शुक्रः-03-26🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260515T055753
 DTEND;TZID=Asia/Calcutta:20260516T055739
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260515_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-25\, Islamic: 1447-11-28 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\,
@@ -11811,7 +11811,7 @@ SUMMARY:ज्यैष्ठः-03-30  \,मेषः-अपभरणी
  शुक्रः-03-27🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260516T055739
 DTEND;TZID=Asia/Calcutta:20260517T055726
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260516_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-26\, Islamic: 1447-11-29 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\,
@@ -11886,7 +11886,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20260516
 DTEND;VALUE=DATE:20260517
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-05-16T05:57:39.516071+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -11911,7 +11911,7 @@ SUMMARY:आषाढः-04-01  \,वृषभः-कृत्तिका
  शुक्रः-03-28🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260517T055726
 DTEND;TZID=Asia/Calcutta:20260518T055714
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260517_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-27\, Islamic: 1447-11-30 Ḏū al-
  Qaʿdah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\,
@@ -11985,7 +11985,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20260517
 DTEND;VALUE=DATE:20260518
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-05-17T05:57:26.664883+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -12005,7 +12005,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20260517
 DTEND;VALUE=DATE:20260518
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-05-17T05:57:26.664883+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -12032,7 +12032,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20260517
 DTEND;VALUE=DATE:20260518
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-05-17T05:57:26.664883+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -12056,7 +12056,7 @@ SUMMARY:आषाढः-04-02  \,वृषभः-रोहिणी🌛🌌
  क्रः-03-29🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260518T055714
 DTEND;TZID=Asia/Calcutta:20260519T055703
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260518_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-28\, Islamic: 1447-12-01 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -12132,7 +12132,7 @@ SUMMARY:आषाढः-04-03  \,मिथुनम्-मृगशीर
  🌞🌌  \,  शुक्रः-03-30🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260519T055703
 DTEND;TZID=Asia/Calcutta:20260520T055653
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260519_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-29\, Islamic: 1447-12-02 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -12208,7 +12208,7 @@ SUMMARY:आषाढः-04-04  \,मिथुनम्-आर्द्र
  ,  शुक्रः-03-31🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260520T055653
 DTEND;TZID=Asia/Calcutta:20260521T055643
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260520_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-30\, Islamic: 1447-12-03 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -12282,7 +12282,7 @@ BEGIN:VEVENT
 SUMMARY:ऋग्वेद-उपाकर्म
 DTSTART;VALUE=DATE:20260520
 DTEND;VALUE=DATE:20260521
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:ऋग्वेद-उपाकर्म_2026-05-20T05:56:53.280393+05:
  30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -12305,7 +12305,7 @@ SUMMARY:आषाढः-04-05  \,कर्कटः-पुष्यः🌛
  ुचिः-04-01🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260521T055643
 DTEND;TZID=Asia/Calcutta:20260522T055635
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260521_day_summary
 DESCRIPTION:- Indian civil date: 1948-02-31\, Islamic: 1447-12-04 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -12381,7 +12381,7 @@ SUMMARY:आषाढः-04-06  \,कर्कटः-आश्रेषा
  शुचिः-04-02🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260522T055635
 DTEND;TZID=Asia/Calcutta:20260523T055627
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260522_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-01\, Islamic: 1447-12-05 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -12458,7 +12458,7 @@ SUMMARY:आषाढः-04-07  \,सिंहः-मघा🌛🌌  \,  व
  4-03🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260523T055627
 DTEND;TZID=Asia/Calcutta:20260524T055620
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260523_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-02\, Islamic: 1447-12-06 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -12534,7 +12534,7 @@ SUMMARY:आषाढः-04-08  \,सिंहः-पूर्वफल्
  🌞🌌  \,  शुचिः-04-04🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260524T055620
 DTEND;TZID=Asia/Calcutta:20260525T055614
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260524_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-03\, Islamic: 1447-12-07 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -12610,7 +12610,7 @@ SUMMARY:आषाढः-04-09  \,सिंहः-उत्तरफल्
  🌞🌌  \,  शुचिः-04-05🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260525T055614
 DTEND;TZID=Asia/Calcutta:20260526T055609
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260525_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-04\, Islamic: 1447-12-08 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -12686,7 +12686,7 @@ SUMMARY:आषाढः-04-10  \,कन्या-हस्तः🌛🌌  \
  4-06🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260526T055609
 DTEND;TZID=Asia/Calcutta:20260527T055604
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260526_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-05\, Islamic: 1447-12-09 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -12758,7 +12758,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–उदयः (प्राक्)
 DTSTART;VALUE=DATE:20260526
 DTEND;VALUE=DATE:20260527
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–उदयः(प्राक्)_2026-05-26T00:00:00+05:
  30
 DESCRIPTION:
@@ -12777,7 +12777,7 @@ SUMMARY:आषाढः-04-11  \,कन्या-चित्रा🌛🌌
  ः-04-07🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260527T055604
 DTEND;TZID=Asia/Calcutta:20260528T055601
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260527_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-06\, Islamic: 1447-12-10 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -12852,7 +12852,7 @@ SUMMARY:आषाढः-04-12  \,तुला-चित्रा🌛🌌  \
  4-08🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260528T055601
 DTEND;TZID=Asia/Calcutta:20260529T055558
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260528_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-07\, Islamic: 1447-12-11 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -12927,7 +12927,7 @@ SUMMARY:आषाढः-04-13  \,तुला-स्वाती🌛🌌  \
  4-09🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260529T055558
 DTEND;TZID=Asia/Calcutta:20260530T055556
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260529_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-08\, Islamic: 1447-12-12 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13002,7 +13002,7 @@ SUMMARY:आषाढः-04-14  \,तुला-विशाखा🌛🌌  \
  4-10🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260530T055556
 DTEND;TZID=Asia/Calcutta:20260531T055555
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260530_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-09\, Islamic: 1447-12-13 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13077,7 +13077,7 @@ SUMMARY:आषाढः-04-15  \,वृश्चिकः-अनूरा
  शुचिः-04-11🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260531T055555
 DTEND;TZID=Asia/Calcutta:20260601T055555
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260531_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-10\, Islamic: 1447-12-14 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13150,7 +13150,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20260531
 DTEND;VALUE=DATE:20260601
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-05-31T05:55:55.605067+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -13175,7 +13175,7 @@ SUMMARY:आषाढः-04-16  \,वृश्चिकः-ज्येष
  ,  शुचिः-04-12🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260601T055555
 DTEND;TZID=Asia/Calcutta:20260602T055555
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260601_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-11\, Islamic: 1447-12-15 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13249,7 +13249,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20260601
 DTEND;VALUE=DATE:20260602
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-06-01T05:55:55.298249+05:3
  0
@@ -13277,7 +13277,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20260601
 DTEND;VALUE=DATE:20260602
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-06-01T05:55:55.298249+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -13311,7 +13311,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20260601
 DTEND;VALUE=DATE:20260602
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-06-01T05:55:55.2982
  49+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -13335,7 +13335,7 @@ SUMMARY:आषाढः-04-17  \,धनुः-मूला🌛🌌  \,  व
  🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260602T055555
 DTEND;TZID=Asia/Calcutta:20260603T055557
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260602_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-12\, Islamic: 1447-12-16 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13409,7 +13409,7 @@ SUMMARY:आषाढः-04-18  \,धनुः-पूर्वाषाढ
  ुचिः-04-14🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260603T055557
 DTEND;TZID=Asia/Calcutta:20260604T055559
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260603_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-13\, Islamic: 1447-12-17 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13484,7 +13484,7 @@ SUMMARY:आषाढः-04-19  \,धनुः-उत्तराषाढ
  ुचिः-04-15🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260604T055559
 DTEND;TZID=Asia/Calcutta:20260605T055601
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260604_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-14\, Islamic: 1447-12-18 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13559,7 +13559,7 @@ SUMMARY:आषाढः-04-20  \,मकरः-श्रवणः🌛🌌  \
  4-16🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260605T055601
 DTEND;TZID=Asia/Calcutta:20260606T055605
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260605_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-15\, Islamic: 1447-12-19 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13633,7 +13633,7 @@ SUMMARY:आषाढः-04-21  \,मकरः-श्रवणः🌛🌌  \
  4-17🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260606T055605
 DTEND;TZID=Asia/Calcutta:20260607T055609
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260606_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-16\, Islamic: 1447-12-20 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13708,7 +13708,7 @@ SUMMARY:आषाढः-04-22  \,कुम्भः-श्रविष्
  शुचिः-04-18🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260607T055609
 DTEND;TZID=Asia/Calcutta:20260608T055615
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260607_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-17\, Islamic: 1447-12-21 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13783,7 +13783,7 @@ SUMMARY:आषाढः-04-23  \,कुम्भः-शतभिषक्
  चिः-04-19🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260608T055615
 DTEND;TZID=Asia/Calcutta:20260609T055620
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260608_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-18\, Islamic: 1447-12-22 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13861,7 +13861,7 @@ SUMMARY:आषाढः-04-24  \,मीनः-पूर्वप्रो
  लः
 DTSTART;TZID=Asia/Calcutta:20260609T055620
 DTEND;TZID=Asia/Calcutta:20260610T055627
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260609_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-19\, Islamic: 1447-12-23 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -13936,7 +13936,7 @@ SUMMARY:आषाढः-04-25  \,मीनः-उत्तरप्रो
  म्-02-27🌞🌌  \,  शुचिः-04-21🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260610T055627
 DTEND;TZID=Asia/Calcutta:20260611T055634
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260610_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-20\, Islamic: 1447-12-24 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -14012,7 +14012,7 @@ SUMMARY:आषाढः-04-26  \,मीनः-रेवती🌛🌌  \,
  चिः-04-22🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260611T055634
 DTEND;TZID=Asia/Calcutta:20260612T055642
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260611_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-21\, Islamic: 1447-12-25 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -14087,7 +14087,7 @@ SUMMARY:आषाढः-04-27  \,मेषः-अश्विनी🌛🌌
  शुचिः-04-23🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260612T055642
 DTEND;TZID=Asia/Calcutta:20260613T055650
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260612_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-22\, Islamic: 1447-12-26 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -14163,7 +14163,7 @@ SUMMARY:आषाढः-04-28  \,मेषः-कृत्तिका🌛
    शुचिः-04-24🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260613T055650
 DTEND;TZID=Asia/Calcutta:20260614T055700
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260613_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-23\, Islamic: 1447-12-27 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -14238,7 +14238,7 @@ SUMMARY:आषाढः-04-29  \,वृषभः-रोहिणी🌛🌌
  शुचिः-04-25🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260614T055700
 DTEND;TZID=Asia/Calcutta:20260615T055709
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260614_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-24\, Islamic: 1447-12-28 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- वृषभः\, तं- वैगासि\
@@ -14312,7 +14312,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20260614
 DTEND;VALUE=DATE:20260615
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-06-14T05:57:00.102967+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -14337,7 +14337,7 @@ SUMMARY:श्रावणः-05-01  \,वृषभः-मृगशीर
  म्-03-01🌞🌌  \,  शुचिः-04-26🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260615T055709
 DTEND;TZID=Asia/Calcutta:20260616T055720
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260615_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-25\, Islamic: 1447-12-29 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, 
@@ -14412,7 +14412,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20260615
 DTEND;VALUE=DATE:20260616
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-06-15T05:57:09.852180+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -14432,7 +14432,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20260615
 DTEND;VALUE=DATE:20260616
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-06-15T05:57:09.852180+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -14459,7 +14459,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20260615
 DTEND;VALUE=DATE:20260616
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-06-15T05:57:09.852180+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -14484,7 +14484,7 @@ SUMMARY:श्रावणः-05-02  \,मिथुनम्-आर्द
  ः
 DTSTART;TZID=Asia/Calcutta:20260616T055720
 DTEND;TZID=Asia/Calcutta:20260617T055731
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260616_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-26\, Islamic: 1447-12-30 Ḏū al-
  Ḥijjah\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, 
@@ -14560,7 +14560,7 @@ SUMMARY:श्रावणः-05-03  \,मिथुनम्-पुनर
  ः
 DTSTART;TZID=Asia/Calcutta:20260617T055731
 DTEND;TZID=Asia/Calcutta:20260618T055742
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260617_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-27\, Islamic: 1448-01-01 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -14636,7 +14636,7 @@ SUMMARY:श्रावणः-05-04  \,कर्कटः-पुष्य
  4🌞🌌  \,  शुचिः-04-29🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260618T055742
 DTEND;TZID=Asia/Calcutta:20260619T055754
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260618_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-28\, Islamic: 1448-01-02 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -14711,7 +14711,7 @@ SUMMARY:श्रावणः-05-05  \,कर्कटः-आश्रे
  3-05🌞🌌  \,  शुचिः-04-30🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260619T055754
 DTEND;TZID=Asia/Calcutta:20260620T055806
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260619_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-29\, Islamic: 1448-01-03 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -14786,7 +14786,7 @@ SUMMARY:श्रावणः-05-06  \,सिंहः-मघा🌛🌌  \
   शुचिः-04-31🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260620T055806
 DTEND;TZID=Asia/Calcutta:20260621T055819
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260620_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-30\, Islamic: 1448-01-04 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -14862,7 +14862,7 @@ SUMMARY:श्रावणः-05-07  \,सिंहः-पूर्वफ
  ः
 DTSTART;TZID=Asia/Calcutta:20260621T055819
 DTEND;TZID=Asia/Calcutta:20260622T055832
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260621_day_summary
 DESCRIPTION:- Indian civil date: 1948-03-31\, Islamic: 1448-01-05 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -14938,7 +14938,7 @@ SUMMARY:श्रावणः-05-08  \,कन्या-उत्तरफ
  ्षम्-03-08🌞🌌  \,  नभः-05-02🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260622T055832
 DTEND;TZID=Asia/Calcutta:20260623T055846
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260622_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-01\, Islamic: 1448-01-06 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -15014,7 +15014,7 @@ SUMMARY:श्रावणः-05-09  \,कन्या-हस्तः🌛
  नभः-05-03🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260623T055846
 DTEND;TZID=Asia/Calcutta:20260624T055900
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260623_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-02\, Islamic: 1448-01-07 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -15087,7 +15087,7 @@ BEGIN:VEVENT
 SUMMARY:तैत्तिरीय-उपाकर्म हस्ते
 DTSTART;VALUE=DATE:20260623
 DTEND;VALUE=DATE:20260624
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:तैत्तिरीय-उपाकर्महस्ते_2026-0
  6-23T05:58:46.136430+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -15112,7 +15112,7 @@ SUMMARY:श्रावणः-05-10  \,तुला-चित्रा🌛
  नभः-05-04🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260624T055900
 DTEND;TZID=Asia/Calcutta:20260625T055914
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260624_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-03\, Islamic: 1448-01-08 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -15186,7 +15186,7 @@ SUMMARY:श्रावणः-05-11  \,तुला-स्वाती🌛
  नभः-05-05🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260625T055914
 DTEND;TZID=Asia/Calcutta:20260626T055928
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260625_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-04\, Islamic: 1448-01-09 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -15260,7 +15260,7 @@ SUMMARY:श्रावणः-05-12  \,तुला-विशाखा🌛
  नभः-05-06🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260626T055928
 DTEND;TZID=Asia/Calcutta:20260627T055943
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260626_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-05\, Islamic: 1448-01-10 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -15335,7 +15335,7 @@ SUMMARY:श्रावणः-05-13  \,वृश्चिकः-अनू
  3🌞🌌  \,  नभः-05-07🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260627T055943
 DTEND;TZID=Asia/Calcutta:20260628T055958
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260627_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-06\, Islamic: 1448-01-11 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -15410,7 +15410,7 @@ SUMMARY:श्रावणः-05-14  \,वृश्चिकः-ज्य
  3-14🌞🌌  \,  नभः-05-08🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260628T055958
 DTEND;TZID=Asia/Calcutta:20260629T060014
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260628_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-07\, Islamic: 1448-01-12 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -15485,7 +15485,7 @@ SUMMARY:श्रावणः-05-15  \,धनुः-मूला🌛🌌  \
  ः-05-09🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260629T060014
 DTEND;TZID=Asia/Calcutta:20260630T060030
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260629_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-08\, Islamic: 1448-01-13 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -15558,7 +15558,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20260629
 DTEND;VALUE=DATE:20260630
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-06-29T06:00:14.417745+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -15581,7 +15581,7 @@ BEGIN:VEVENT
 SUMMARY:सर्प-बलि-प्रारम्भः
 DTSTART;VALUE=DATE:20260629
 DTEND;VALUE=DATE:20260630
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:सर्प-बलि-प्रारम्भः_2026-06-29T06:00:14.
  417745+05:30
 DESCRIPTION:Observed on Paurṇamāsī tithi of Śrāvaṇaḥ (lunar) mont
@@ -15606,7 +15606,7 @@ SUMMARY:श्रावण्युपवासः प्रायश्च
  ित्तार्थः
 DTSTART;VALUE=DATE:20260629
 DTEND;VALUE=DATE:20260630
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:श्रावण्युपवासःप्रायश्चि
  त्तार्थः_2026-06-29T06:00:14.417745+05:30
 DESCRIPTION:Observed on Paurṇamāsī tithi of Śrāvaṇaḥ (lunar) mont
@@ -15633,7 +15633,7 @@ BEGIN:VEVENT
 SUMMARY:यजुर्वेद-उपाकर्म
 DTSTART;VALUE=DATE:20260629
 DTEND;VALUE=DATE:20260630
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:यजुर्वेद-उपाकर्म_2026-06-29T06:00:14.4177
  45+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -15654,7 +15654,7 @@ BEGIN:VEVENT
 SUMMARY:शुक्ल-यजुर्वेद-उपाकर्म
 DTSTART;VALUE=DATE:20260629
 DTEND;VALUE=DATE:20260630
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शुक्ल-यजुर्वेद-उपाकर्म_2026-06-
  29T06:00:14.417745+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -15678,7 +15678,7 @@ SUMMARY:श्रावणः-05-16  \,धनुः-पूर्वाष
  🌞🌌  \,  नभः-05-10🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260630T060030
 DTEND;TZID=Asia/Calcutta:20260701T060045
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260630_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-09\, Islamic: 1448-01-14 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -15750,7 +15750,7 @@ SUMMARY:गुरोः वार्धक्य-प्रारम्भ
  ः
 DTSTART;TZID=Asia/Calcutta:20260701T021500
 DTEND;TZID=Asia/Calcutta:20260701T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:गुरोःवार्धक्य-प्रारम्भः_202
  6-07-01T02:15:00.960003+05:30
 DESCRIPTION:
@@ -15766,7 +15766,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20260630
 DTEND;VALUE=DATE:20260701
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-06-30T06:00:30.080424+05:3
  0
@@ -15794,7 +15794,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20260630
 DTEND;VALUE=DATE:20260701
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-06-30T06:00:30.080424+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -15829,7 +15829,7 @@ SUMMARY:सहस्रगायत्रीजपः प्रायश्
  चित्तार्थः
 DTSTART;VALUE=DATE:20260630
 DTEND;VALUE=DATE:20260701
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:सहस्रगायत्रीजपःप्रायश्च
  ित्तार्थः_2026-06-30T06:00:30.080424+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of Śrāvaṇaḥ (luna
@@ -15856,7 +15856,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20260630
 DTEND;VALUE=DATE:20260701
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-06-30T06:00:30.0804
  24+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -15880,7 +15880,7 @@ SUMMARY:श्रावणः-05-17  \,धनुः-पूर्वाष
  🌞🌌  \,  नभः-05-11🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260701T060045
 DTEND;TZID=Asia/Calcutta:20260702T060102
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260701_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-10\, Islamic: 1448-01-15 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -15956,7 +15956,7 @@ SUMMARY:श्रावणः-05-18  \,मकरः-उत्तराष
  🌞🌌  \,  नभः-05-12🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260702T060102
 DTEND;TZID=Asia/Calcutta:20260703T060118
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260702_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-11\, Islamic: 1448-01-16 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16031,7 +16031,7 @@ SUMMARY:श्रावणः-05-19  \,मकरः-श्रवणः🌛
  नभः-05-13🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260703T060118
 DTEND;TZID=Asia/Calcutta:20260704T060134
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260703_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-12\, Islamic: 1448-01-17 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16106,7 +16106,7 @@ SUMMARY:श्रावणः-05-20  \,कुम्भः-श्रवि
  0🌞🌌  \,  नभः-05-14🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260704T060134
 DTEND;TZID=Asia/Calcutta:20260705T060151
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260704_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-13\, Islamic: 1448-01-18 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16182,7 +16182,7 @@ SUMMARY:श्रावणः-05-21  \,कुम्भः-शतभिष
  🌌  \,  नभः-05-15🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260705T060151
 DTEND;TZID=Asia/Calcutta:20260706T060207
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260705_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-14\, Islamic: 1448-01-19 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16259,7 +16259,7 @@ SUMMARY:श्रावणः-05-22  \,कुम्भः-पूर्व
  ः
 DTSTART;TZID=Asia/Calcutta:20260706T060207
 DTEND;TZID=Asia/Calcutta:20260707T060224
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260706_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-15\, Islamic: 1448-01-20 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16334,7 +16334,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–अस्तमयः (प्रत्यक्)
 DTSTART;TZID=Asia/Calcutta:20260706T092759
 DTEND;TZID=Asia/Calcutta:20260707T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–अस्तमयः(प्रत्यक्)_2026-07-
  06T09:27:59.715331+05:30
 DESCRIPTION:
@@ -16352,7 +16352,7 @@ SUMMARY:श्रावणः-05-23  \,मीनः-उत्तरप्
  गलः
 DTSTART;TZID=Asia/Calcutta:20260707T060224
 DTEND;TZID=Asia/Calcutta:20260708T060241
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260707_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-16\, Islamic: 1448-01-21 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16428,7 +16428,7 @@ SUMMARY:श्रावणः-05-24  \,मीनः-रेवती🌛🌌
   नभः-05-18🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260708T060241
 DTEND;TZID=Asia/Calcutta:20260709T060257
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260708_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-17\, Islamic: 1448-01-22 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16504,7 +16504,7 @@ SUMMARY:श्रावणः-05-25  \,मेषः-अश्विनी
  🌌  \,  नभः-05-19🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260709T060257
 DTEND;TZID=Asia/Calcutta:20260710T060314
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260709_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-18\, Islamic: 1448-01-23 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16579,7 +16579,7 @@ SUMMARY:श्रावणः-05-26  \,मेषः-अपभरणी🌛
   \,  नभः-05-20🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260710T060314
 DTEND;TZID=Asia/Calcutta:20260711T060331
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260710_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-19\, Islamic: 1448-01-24 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16656,7 +16656,7 @@ SUMMARY:श्रावणः-05-27  \,वृषभः-कृत्ति
  7🌞🌌  \,  नभः-05-21🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260711T060331
 DTEND;TZID=Asia/Calcutta:20260712T060348
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260711_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-20\, Islamic: 1448-01-25 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16732,7 +16732,7 @@ SUMMARY:श्रावणः-05-28  \,वृषभः-रोहिणी
  🌌  \,  नभः-05-22🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260712T060348
 DTEND;TZID=Asia/Calcutta:20260713T060405
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260712_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-21\, Islamic: 1448-01-26 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16809,7 +16809,7 @@ SUMMARY:श्रावणः-05-29  \,मिथुनम्-आर्द
  3-29🌞🌌  \,  नभः-05-23🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260713T060405
 DTEND;TZID=Asia/Calcutta:20260714T060421
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260713_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-22\, Islamic: 1448-01-27 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16885,7 +16885,7 @@ SUMMARY:श्रावणः-05-30  \,मिथुनम्-पुनर
  ुः-03-30🌞🌌  \,  नभः-05-24🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260714T060421
 DTEND;TZID=Asia/Calcutta:20260715T060438
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260714_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-23\, Islamic: 1448-01-28 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -16959,7 +16959,7 @@ BEGIN:VEVENT
 SUMMARY:बोधायन-कात्यायन-इष्टिः
 DTSTART;VALUE=DATE:20260714
 DTEND;VALUE=DATE:20260715
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बोधायन-कात्यायन-इष्टिः_2026-07-
  14T06:04:21.784257+05:30
 DESCRIPTION:
@@ -16978,7 +16978,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20260714
 DTEND;VALUE=DATE:20260715
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-07-14T06:04:21.784257+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -17003,7 +17003,7 @@ SUMMARY:भाद्रपदः-06-01  \,कर्कटः-पुष्
  1🌞🌌  \,  नभः-05-25🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260715T060438
 DTEND;TZID=Asia/Calcutta:20260716T060454
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260715_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-24\, Islamic: 1448-01-29 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -17077,7 +17077,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20260715
 DTEND;VALUE=DATE:20260716
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-07-15T06:04:38.331019+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -17096,7 +17096,7 @@ BEGIN:VEVENT
 SUMMARY:गुरोः वार्धक्य-समापनम्
 DTSTART;TZID=Asia/Calcutta:20260716T021500
 DTEND;TZID=Asia/Calcutta:20260716T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:गुरोःवार्धक्य-समापनम्_2026-07-1
  6T02:15:00.960003+05:30
 DESCRIPTION:
@@ -17111,7 +17111,7 @@ BEGIN:VEVENT
 SUMMARY:गुरुः–अस्तमयः (प्रत्यक्)
 DTSTART;TZID=Asia/Calcutta:20260716T021500
 DTEND;TZID=Asia/Calcutta:20260716T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:गुरुः–अस्तमयः(प्रत्यक्)_2026-
  07-16T02:15:00.960003+05:30
 DESCRIPTION:
@@ -17127,7 +17127,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20260715
 DTEND;VALUE=DATE:20260716
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-07-15T06:04:38.331019+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -17154,7 +17154,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20260715
 DTEND;VALUE=DATE:20260716
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-07-15T06:04:38.331019+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -17178,7 +17178,7 @@ SUMMARY:भाद्रपदः-06-02  \,कर्कटः-आश्र
  3-32🌞🌌  \,  नभः-05-26🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260716T060454
 DTEND;TZID=Asia/Calcutta:20260717T060510
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260716_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-25\, Islamic: 1448-01-30 Al-Muḥa
  rram\, 🌌🌞: सं- मिथुनम्\, तं- आनि\, म- 
@@ -17255,7 +17255,7 @@ SUMMARY:भाद्रपदः-06-03  \,सिंहः-मघा🌛🌌
  नभः-05-27🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260717T060510
 DTEND;TZID=Asia/Calcutta:20260718T060527
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260717_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-26\, Islamic: 1448-02-01 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -17332,7 +17332,7 @@ SUMMARY:भाद्रपदः-06-04  \,सिंहः-पूर्व
  सुः-04-02🌞🌌  \,  नभः-05-28🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260718T060527
 DTEND;TZID=Asia/Calcutta:20260719T060542
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260718_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-27\, Islamic: 1448-02-02 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -17408,7 +17408,7 @@ SUMMARY:भाद्रपदः-06-05  \,कन्या-उत्तर
  सुः-04-03🌞🌌  \,  नभः-05-29🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260719T060542
 DTEND;TZID=Asia/Calcutta:20260720T060558
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260719_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-28\, Islamic: 1448-02-03 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -17484,7 +17484,7 @@ SUMMARY:भाद्रपदः-06-06  \,कन्या-हस्तः
    \,  नभः-05-30🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260720T060558
 DTEND;TZID=Asia/Calcutta:20260721T060613
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260720_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-29\, Islamic: 1448-02-04 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -17558,7 +17558,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–उदयः (प्राक्)
 DTSTART;VALUE=DATE:20260720
 DTEND;VALUE=DATE:20260721
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–उदयः(प्राक्)_2026-07-20T00:00:00+05:
  30
 DESCRIPTION:
@@ -17575,7 +17575,7 @@ BEGIN:VEVENT
 SUMMARY:सामवेद-उपाकर्म
 DTSTART;VALUE=DATE:20260720
 DTEND;VALUE=DATE:20260721
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:सामवेद-उपाकर्म_2026-07-20T06:05:58.573915+05:
  30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -17599,7 +17599,7 @@ SUMMARY:भाद्रपदः-06-07  \,कन्या-चित्र
  नभः-05-31🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260721T060613
 DTEND;TZID=Asia/Calcutta:20260722T060629
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260721_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-30\, Islamic: 1448-02-05 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -17675,7 +17675,7 @@ SUMMARY:भाद्रपदः-06-08  \,तुला-स्वाती
  भः-05-32🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260722T060629
 DTEND;TZID=Asia/Calcutta:20260723T060644
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260722_day_summary
 DESCRIPTION:- Indian civil date: 1948-04-31\, Islamic: 1448-02-06 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -17749,7 +17749,7 @@ SUMMARY:भाद्रपदः-06-09  \,तुला-विशाखा
  भस्यः-06-01🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260723T060644
 DTEND;TZID=Asia/Calcutta:20260724T060658
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260723_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-01\, Islamic: 1448-02-07 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -17825,7 +17825,7 @@ SUMMARY:भाद्रपदः-06-10  \,वृश्चिकः-अन
  🌞🌌  \,  नभस्यः-06-02🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260724T060658
 DTEND;TZID=Asia/Calcutta:20260725T060712
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260724_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-02\, Islamic: 1448-02-08 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -17901,7 +17901,7 @@ SUMMARY:भाद्रपदः-06-11  \,वृश्चिकः-ज्
  9🌞🌌  \,  नभस्यः-06-03🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260725T060712
 DTEND;TZID=Asia/Calcutta:20260726T060726
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260725_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-03\, Islamic: 1448-02-09 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -17976,7 +17976,7 @@ SUMMARY:भाद्रपदः-06-12  \,वृश्चिकः-ज्
  0🌞🌌  \,  नभस्यः-06-04🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260726T060726
 DTEND;TZID=Asia/Calcutta:20260727T060740
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260726_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-04\, Islamic: 1448-02-10 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18052,7 +18052,7 @@ SUMMARY:भाद्रपदः-06-13  \,धनुः-मूला🌛🌌
  ्यः-06-05🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260727T060740
 DTEND;TZID=Asia/Calcutta:20260728T060754
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260727_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-05\, Islamic: 1448-02-11 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18128,7 +18128,7 @@ SUMMARY:भाद्रपदः-06-14  \,धनुः-पूर्वा
  🌌  \,  नभस्यः-06-06🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260728T060754
 DTEND;TZID=Asia/Calcutta:20260729T060807
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260728_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-06\, Islamic: 1448-02-12 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18204,7 +18204,7 @@ SUMMARY:भाद्रपदः-06-15  \,मकरः-उत्तरा
  🌌  \,  नभस्यः-06-07🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260729T060807
 DTEND;TZID=Asia/Calcutta:20260730T060819
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260729_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-07\, Islamic: 1448-02-13 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18278,7 +18278,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20260729
 DTEND;VALUE=DATE:20260730
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-07-29T06:08:07.141715+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -18303,7 +18303,7 @@ SUMMARY:भाद्रपदः-06-16  \,मकरः-श्रवणः
  भस्यः-06-08🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260730T060819
 DTEND;TZID=Asia/Calcutta:20260731T060832
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260730_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-08\, Islamic: 1448-02-14 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18378,7 +18378,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20260730
 DTEND;VALUE=DATE:20260731
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-07-30T06:08:19.882020+05:3
  0
@@ -18406,7 +18406,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20260730
 DTEND;VALUE=DATE:20260731
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-07-30T06:08:19.882020+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -18440,7 +18440,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20260730
 DTEND;VALUE=DATE:20260731
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-07-30T06:08:19.8820
  20+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -18464,7 +18464,7 @@ SUMMARY:भाद्रपदः-06-17  \,मकरः-श्रविष
    \,  नभस्यः-06-09🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260731T060832
 DTEND;TZID=Asia/Calcutta:20260801T060844
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260731_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-09\, Islamic: 1448-02-15 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18540,7 +18540,7 @@ SUMMARY:भाद्रपदः-06-18  \,कुम्भः-शतभि
    \,  नभस्यः-06-10🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260801T060844
 DTEND;TZID=Asia/Calcutta:20260802T060856
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260801_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-10\, Islamic: 1448-02-16 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18617,7 +18617,7 @@ SUMMARY:भाद्रपदः-06-19  \,कुम्भः-पूर्
  ानुः
 DTSTART;TZID=Asia/Calcutta:20260802T060856
 DTEND;TZID=Asia/Calcutta:20260803T060907
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260802_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-11\, Islamic: 1448-02-17 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18695,7 +18695,7 @@ SUMMARY:भाद्रपदः-06-20  \,मीनः-उत्तरप
  ः
 DTSTART;TZID=Asia/Calcutta:20260803T060907
 DTEND;TZID=Asia/Calcutta:20260804T060918
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260803_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-12\, Islamic: 1448-02-18 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18771,7 +18771,7 @@ SUMMARY:भाद्रपदः-06-21  \,मीनः-रेवती🌛
  भस्यः-06-13🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260804T060918
 DTEND;TZID=Asia/Calcutta:20260805T060929
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260804_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-13\, Islamic: 1448-02-19 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18847,7 +18847,7 @@ SUMMARY:भाद्रपदः-06-22  \,मेषः-अश्विन
  ,  नभस्यः-06-14🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260805T060929
 DTEND;TZID=Asia/Calcutta:20260806T060939
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260805_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-14\, Islamic: 1448-02-20 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18923,7 +18923,7 @@ SUMMARY:भाद्रपदः-06-23  \,मेषः-अपभरणी
  नभस्यः-06-15🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260806T060939
 DTEND;TZID=Asia/Calcutta:20260807T060949
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260806_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-15\, Islamic: 1448-02-21 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -18999,7 +18999,7 @@ SUMMARY:भाद्रपदः-06-24  \,वृषभः-कृत्त
  🌌  \,  नभस्यः-06-16🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260807T060949
 DTEND;TZID=Asia/Calcutta:20260808T060959
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260807_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-16\, Islamic: 1448-02-22 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -19074,7 +19074,7 @@ SUMMARY:भाद्रपदः-06-25  \,वृषभः-रोहिण
  ,  नभस्यः-06-17🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260808T060959
 DTEND;TZID=Asia/Calcutta:20260809T061008
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260808_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-17\, Islamic: 1448-02-23 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -19151,7 +19151,7 @@ SUMMARY:भाद्रपदः-06-26  \,मिथुनम्-मृग
  ः
 DTSTART;TZID=Asia/Calcutta:20260809T061008
 DTEND;TZID=Asia/Calcutta:20260810T061017
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260809_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-18\, Islamic: 1448-02-24 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -19227,7 +19227,7 @@ SUMMARY:भाद्रपदः-06-27  \,मिथुनम्-आर्
  🌞🌌  \,  नभस्यः-06-19🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260810T061017
 DTEND;TZID=Asia/Calcutta:20260811T061025
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260810_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-19\, Islamic: 1448-02-25 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -19304,7 +19304,7 @@ SUMMARY:भाद्रपदः-06-29  \,कर्कटः-पुनर
  6🌞🌌  \,  नभस्यः-06-20🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260811T061025
 DTEND;TZID=Asia/Calcutta:20260812T061034
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260811_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-20\, Islamic: 1448-02-26 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -19380,7 +19380,7 @@ SUMMARY:भाद्रपदः-06-30  \,कर्कटः-पुष्
    \,  नभस्यः-06-21🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260812T061034
 DTEND;TZID=Asia/Calcutta:20260813T061041
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260812_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-21\, Islamic: 1448-02-27 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -19454,7 +19454,7 @@ BEGIN:VEVENT
 SUMMARY:गुरोः बाल्य-प्रारम्भः
 DTSTART;TZID=Asia/Calcutta:20260812T164429
 DTEND;TZID=Asia/Calcutta:20260813T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:गुरोःबाल्य-प्रारम्भः_2026-08-12T1
  6:44:29.757865+05:30
 DESCRIPTION:
@@ -19469,7 +19469,7 @@ BEGIN:VEVENT
 SUMMARY:गुरुः–उदयः (प्राक्)
 DTSTART;TZID=Asia/Calcutta:20260812T000000
 DTEND;TZID=Asia/Calcutta:20260812T164429
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:गुरुः–उदयः(प्राक्)_2026-08-12T00:00:00+
  05:30
 DESCRIPTION:
@@ -19484,7 +19484,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20260812
 DTEND;VALUE=DATE:20260813
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-08-12T06:10:34.024926+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -19509,7 +19509,7 @@ SUMMARY:आश्वयुजः-07-01  \,सिंहः-मघा🌛🌌
  स्यः-06-22🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260813T061041
 DTEND;TZID=Asia/Calcutta:20260814T061049
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260813_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-22\, Islamic: 1448-02-28 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -19583,7 +19583,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20260813
 DTEND;VALUE=DATE:20260814
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-08-13T06:10:41.842707+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -19603,7 +19603,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20260813
 DTEND;VALUE=DATE:20260814
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-08-13T06:10:41.842707+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -19630,7 +19630,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20260813
 DTEND;VALUE=DATE:20260814
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-08-13T06:10:41.842707+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -19655,7 +19655,7 @@ SUMMARY:आश्वयुजः-07-02  \,सिंहः-पूर्व
  रः
 DTSTART;TZID=Asia/Calcutta:20260814T061049
 DTEND;TZID=Asia/Calcutta:20260815T061056
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260814_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-23\, Islamic: 1448-02-29 Ṣafar\,
   🌌🌞: सं- कर्कटः\, तं- आडि\, म- कर्
@@ -19729,7 +19729,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–अस्तमयः (प्रत्यक्)
 DTSTART;TZID=Asia/Calcutta:20260815T011337
 DTEND;TZID=Asia/Calcutta:20260815T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–अस्तमयः(प्रत्यक्)_2026-08-
  15T01:13:37.614542+05:30
 DESCRIPTION:
@@ -19746,7 +19746,7 @@ SUMMARY:आश्वयुजः-07-03  \,सिंहः-उत्तर
  ा-04-30🌞🌌  \,  नभस्यः-06-24🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260815T061056
 DTEND;TZID=Asia/Calcutta:20260816T061103
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260815_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-24\, Islamic: 1448-03-01 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- कर्कटः\, तं- आडि
@@ -19821,7 +19821,7 @@ SUMMARY:ग्रह-युद्धः (★गुरुः-बुधः\,
  पुष्यः कर्कटः)
 DTSTART;VALUE=DATE:20260815
 DTEND;VALUE=DATE:20260816
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:ग्रह-युद्धः(★गुरुः-बुधः\,पु
  ष्यःकर्कटः)_2026-08-15T04:13:42.669433+05:30
 DESCRIPTION:Graha-yuddha (amshu-vimarda) between guruḥ and budhaḥ in ā
@@ -19853,7 +19853,7 @@ SUMMARY:आश्वयुजः-07-04  \,कन्या-हस्तः
  नभस्यः-06-25🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260816T061103
 DTEND;TZID=Asia/Calcutta:20260817T061109
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260816_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-25\, Islamic: 1448-03-02 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- कर्कटः\, तं- आडि
@@ -19929,7 +19929,7 @@ SUMMARY:आश्वयुजः-07-05  \,कन्या-चित्र
  नभस्यः-06-26🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260817T061109
 DTEND;TZID=Asia/Calcutta:20260818T061115
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260817_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-26\, Islamic: 1448-03-03 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20005,7 +20005,7 @@ SUMMARY:आश्वयुजः-07-06  \,तुला-स्वाती
  ः-06-27🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260818T061115
 DTEND;TZID=Asia/Calcutta:20260819T061120
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260818_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-27\, Islamic: 1448-03-04 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20080,7 +20080,7 @@ SUMMARY:आश्वयुजः-07-07  \,तुला-स्वाती
  ः-06-28🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260819T061120
 DTEND;TZID=Asia/Calcutta:20260820T061126
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260819_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-28\, Islamic: 1448-03-05 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20156,7 +20156,7 @@ SUMMARY:आश्वयुजः-07-08  \,वृश्चिकः-वि
  भस्यः-06-29🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260820T061126
 DTEND;TZID=Asia/Calcutta:20260821T061130
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260820_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-29\, Islamic: 1448-03-06 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20232,7 +20232,7 @@ SUMMARY:आश्वयुजः-07-09  \,वृश्चिकः-अन
  नभस्यः-06-30🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260821T061130
 DTEND;TZID=Asia/Calcutta:20260822T061135
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260821_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-30\, Islamic: 1448-03-07 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20308,7 +20308,7 @@ SUMMARY:आश्वयुजः-07-10  \,वृश्चिकः-ज्
  ,  नभस्यः-06-31🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260822T061135
 DTEND;TZID=Asia/Calcutta:20260823T061139
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260822_day_summary
 DESCRIPTION:- Indian civil date: 1948-05-31\, Islamic: 1448-03-08 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20384,7 +20384,7 @@ SUMMARY:आश्वयुजः-07-11  \,धनुः-मूला🌛🌌
    \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260823T061139
 DTEND;TZID=Asia/Calcutta:20260824T061143
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260823_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-01\, Islamic: 1448-03-09 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20459,7 +20459,7 @@ SUMMARY:आश्वयुजः-07-12  \,धनुः-पूर्वा
  षः-07-02🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260824T061143
 DTEND;TZID=Asia/Calcutta:20260825T061146
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260824_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-02\, Islamic: 1448-03-10 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20534,7 +20534,7 @@ SUMMARY:आश्वयुजः-07-13  \,मकरः-उत्तरा
  षः-07-03🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260825T061146
 DTEND;TZID=Asia/Calcutta:20260826T061150
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260825_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-03\, Islamic: 1448-03-11 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20610,7 +20610,7 @@ SUMMARY:आश्वयुजः-07-14  \,मकरः-श्रवणः
  🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260826T061150
 DTEND;TZID=Asia/Calcutta:20260827T061153
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260826_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-04\, Islamic: 1448-03-12 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20685,7 +20685,7 @@ SUMMARY:आश्वयुजः-07-15  \,मकरः-श्रविष
  ः-07-05🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260827T061153
 DTEND;TZID=Asia/Calcutta:20260828T061155
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260827_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-05\, Islamic: 1448-03-13 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20759,7 +20759,7 @@ BEGIN:VEVENT
 SUMMARY:गुरोः बाल्य-समापनम्
 DTSTART;TZID=Asia/Calcutta:20260827T164429
 DTEND;TZID=Asia/Calcutta:20260828T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:गुरोःबाल्य-समापनम्_2026-08-27T16:44:2
  9.757865+05:30
 DESCRIPTION:
@@ -20774,7 +20774,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20260827
 DTEND;VALUE=DATE:20260828
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-08-27T06:11:53.138478+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -20799,7 +20799,7 @@ SUMMARY:आश्वयुजः-07-16  \,कुम्भः-शतभि
  ः-07-06🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260828T061155
 DTEND;TZID=Asia/Calcutta:20260829T061158
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260828_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-06\, Islamic: 1448-03-14 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -20874,7 +20874,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20260828
 DTEND;VALUE=DATE:20260829
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-08-28T06:11:55.792094+05:3
  0
@@ -20902,7 +20902,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20260828
 DTEND;VALUE=DATE:20260829
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-08-28T06:11:55.792094+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -20936,7 +20936,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20260828
 DTEND;VALUE=DATE:20260829
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-08-28T06:11:55.7920
  94+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -20960,7 +20960,7 @@ SUMMARY:आश्वयुजः-07-17  \,कुम्भः-पूर्
  5-13🌞🌌  \,  इषः-07-07🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260829T061158
 DTEND;TZID=Asia/Calcutta:20260830T061200
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260829_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-07\, Islamic: 1448-03-15 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21037,7 +21037,7 @@ SUMMARY:आश्वयुजः-07-18  \,मीनः-उत्तरप
  🌞🌌  \,  इषः-07-08🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260830T061200
 DTEND;TZID=Asia/Calcutta:20260831T061202
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260830_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-08\, Islamic: 1448-03-16 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21113,7 +21113,7 @@ SUMMARY:आश्वयुजः-07-19  \,मीनः-रेवती🌛
  🌌  \,  इषः-07-09🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260831T061202
 DTEND;TZID=Asia/Calcutta:20260901T061203
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260831_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-09\, Islamic: 1448-03-17 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21189,7 +21189,7 @@ SUMMARY:आश्वयुजः-07-20  \,मेषः-अश्विन
  6🌞🌌  \,  इषः-07-10🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260901T061203
 DTEND;TZID=Asia/Calcutta:20260902T061205
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260901_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-10\, Islamic: 1448-03-18 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21265,7 +21265,7 @@ SUMMARY:आश्वयुजः-07-21  \,मेषः-अपभरणी
  🌞🌌  \,  इषः-07-11🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260902T061205
 DTEND;TZID=Asia/Calcutta:20260903T061206
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260902_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-11\, Islamic: 1448-03-19 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21342,7 +21342,7 @@ SUMMARY:आश्वयुजः-07-22  \,मेषः-कृत्ति
  5-18🌞🌌  \,  इषः-07-12🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260903T061206
 DTEND;TZID=Asia/Calcutta:20260904T061207
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260903_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-12\, Islamic: 1448-03-20 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21418,7 +21418,7 @@ SUMMARY:आश्वयुजः-07-23  \,वृषभः-रोहिण
  9🌞🌌  \,  इषः-07-13🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20260904T061207
 DTEND;TZID=Asia/Calcutta:20260905T061208
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260904_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-13\, Islamic: 1448-03-21 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21494,7 +21494,7 @@ SUMMARY:आश्वयुजः-07-24  \,वृषभः-मृगशी
  ुनी-05-20🌞🌌  \,  इषः-07-14🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260905T061208
 DTEND;TZID=Asia/Calcutta:20260906T061209
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260905_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-14\, Islamic: 1448-03-22 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21570,7 +21570,7 @@ SUMMARY:आश्वयुजः-07-25  \,मिथुनम्-आर्
  नी-05-21🌞🌌  \,  इषः-07-15🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260906T061209
 DTEND;TZID=Asia/Calcutta:20260907T061210
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260906_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-15\, Islamic: 1448-03-23 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21646,7 +21646,7 @@ SUMMARY:आश्वयुजः-07-26  \,मिथुनम्-पुन
  गुनी-05-22🌞🌌  \,  इषः-07-16🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260907T061210
 DTEND;TZID=Asia/Calcutta:20260908T061211
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260907_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-16\, Islamic: 1448-03-24 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21723,7 +21723,7 @@ SUMMARY:आश्वयुजः-07-27  \,कर्कटः-पुष्
  5-23🌞🌌  \,  इषः-07-17🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260908T061211
 DTEND;TZID=Asia/Calcutta:20260909T061211
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260908_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-17\, Islamic: 1448-03-25 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21799,7 +21799,7 @@ SUMMARY:आश्वयुजः-07-28  \,कर्कटः-आश्र
  ी-05-24🌞🌌  \,  इषः-07-18🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260909T061211
 DTEND;TZID=Asia/Calcutta:20260910T061212
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260909_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-18\, Islamic: 1448-03-26 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21875,7 +21875,7 @@ SUMMARY:आश्वयुजः-07-30  \,सिंहः-मघा🌛🌌
  \,  इषः-07-19🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20260910T061212
 DTEND;TZID=Asia/Calcutta:20260911T061212
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260910_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-19\, Islamic: 1448-03-27 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -21950,7 +21950,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20260910
 DTEND;VALUE=DATE:20260911
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-09-10T06:12:12.007335+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -21976,7 +21976,7 @@ SUMMARY:कार्त्तिकः-08-01  \,सिंहः-पूर
  ुक्रः
 DTSTART;TZID=Asia/Calcutta:20260911T061212
 DTEND;TZID=Asia/Calcutta:20260912T061212
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260911_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-20\, Islamic: 1448-03-28 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -22050,7 +22050,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20260911
 DTEND;VALUE=DATE:20260912
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-09-11T06:12:12.348995+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -22070,7 +22070,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20260911
 DTEND;VALUE=DATE:20260912
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-09-11T06:12:12.348995+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -22097,7 +22097,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20260911
 DTEND;VALUE=DATE:20260912
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-09-11T06:12:12.348995+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -22122,7 +22122,7 @@ SUMMARY:कार्त्तिकः-08-02  \,कन्या-उत्
  निः
 DTSTART;TZID=Asia/Calcutta:20260912T061212
 DTEND;TZID=Asia/Calcutta:20260913T061212
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260912_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-21\, Islamic: 1448-03-29 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -22198,7 +22198,7 @@ SUMMARY:कार्त्तिकः-08-03  \,कन्या-हस्
  5-28🌞🌌  \,  इषः-07-22🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260913T061212
 DTEND;TZID=Asia/Calcutta:20260914T061212
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260913_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-22\, Islamic: 1448-03-30 Rabīʿ a
  lʾ Awwal/Ūlā\, 🌌🌞: सं- सिंहः\, तं- आवणि
@@ -22272,7 +22272,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–उदयः (प्राक्)
 DTSTART;TZID=Asia/Calcutta:20260913T000000
 DTEND;TZID=Asia/Calcutta:20260913T102024
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–उदयः(प्राक्)_2026-09-13T00:00:00+05:
  30
 DESCRIPTION:
@@ -22288,7 +22288,7 @@ SUMMARY:कार्त्तिकः-08-04  \,तुला-चित्
  5-29🌞🌌  \,  इषः-07-23🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260914T061212
 DTEND;TZID=Asia/Calcutta:20260915T061213
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260914_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-23\, Islamic: 1448-04-01 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- सिंहः\, तं- आ
@@ -22363,7 +22363,7 @@ SUMMARY:कार्त्तिकः-08-05  \,तुला-स्वा
  5-30🌞🌌  \,  इषः-07-24🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260915T061213
 DTEND;TZID=Asia/Calcutta:20260916T061213
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260915_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-24\, Islamic: 1448-04-02 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- सिंहः\, तं- आ
@@ -22438,7 +22438,7 @@ SUMMARY:कार्त्तिकः-08-06  \,तुला-विशा
  5-31🌞🌌  \,  इषः-07-25🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260916T061213
 DTEND;TZID=Asia/Calcutta:20260917T061213
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260916_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-25\, Islamic: 1448-04-03 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- सिंहः\, तं- आ
@@ -22515,7 +22515,7 @@ SUMMARY:कार्त्तिकः-08-07  \,वृश्चिकः-
  ुः
 DTSTART;TZID=Asia/Calcutta:20260917T061213
 DTEND;TZID=Asia/Calcutta:20260918T061213
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260917_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-26\, Islamic: 1448-04-04 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -22592,7 +22592,7 @@ SUMMARY:कार्त्तिकः-08-08  \,वृश्चिकः-
  क्रः
 DTSTART;TZID=Asia/Calcutta:20260918T061213
 DTEND;TZID=Asia/Calcutta:20260919T061213
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260918_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-27\, Islamic: 1448-04-05 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -22668,7 +22668,7 @@ SUMMARY:कार्त्तिकः-08-09  \,धनुः-मूला
  🌞🌌  \,  इषः-07-28🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260919T061213
 DTEND;TZID=Asia/Calcutta:20260920T061213
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260919_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-28\, Islamic: 1448-04-06 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -22744,7 +22744,7 @@ SUMMARY:कार्त्तिकः-08-10  \,धनुः-पूर्
  ः
 DTSTART;TZID=Asia/Calcutta:20260920T061213
 DTEND;TZID=Asia/Calcutta:20260921T061214
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260920_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-29\, Islamic: 1448-04-07 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -22819,7 +22819,7 @@ SUMMARY:कार्त्तिकः-08-11  \,धनुः-उत्त
  गुनी-06-05🌞🌌  \,  इषः-07-30🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260921T061214
 DTEND;TZID=Asia/Calcutta:20260922T061214
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260921_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-30\, Islamic: 1448-04-08 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -22895,7 +22895,7 @@ SUMMARY:कार्त्तिकः-08-12  \,मकरः-उत्त
  लः
 DTSTART;TZID=Asia/Calcutta:20260922T061214
 DTEND;TZID=Asia/Calcutta:20260923T061214
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260922_day_summary
 DESCRIPTION:- Indian civil date: 1948-06-31\, Islamic: 1448-04-09 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -22970,7 +22970,7 @@ SUMMARY:कार्त्तिकः-08-13  \,मकरः-श्रव
  6-07🌞🌌  \,  ऊर्जः-08-01🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260923T061214
 DTEND;TZID=Asia/Calcutta:20260924T061215
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260923_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-01\, Islamic: 1448-04-10 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -23046,7 +23046,7 @@ SUMMARY:कार्त्तिकः-08-14  \,कुम्भः-श्
  ुरुः
 DTSTART;TZID=Asia/Calcutta:20260924T061215
 DTEND;TZID=Asia/Calcutta:20260925T061216
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260924_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-02\, Islamic: 1448-04-11 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -23122,7 +23122,7 @@ SUMMARY:कार्त्तिकः-08-15  \,कुम्भः-शत
  ्रः
 DTSTART;TZID=Asia/Calcutta:20260925T061216
 DTEND;TZID=Asia/Calcutta:20260926T061217
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260925_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-03\, Islamic: 1448-04-12 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -23198,7 +23198,7 @@ SUMMARY:कार्त्तिकः-08-16  \,मीनः-पूर्
  🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20260926T061217
 DTEND;TZID=Asia/Calcutta:20260927T061218
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260926_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-04\, Islamic: 1448-04-13 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -23273,7 +23273,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20260926
 DTEND;VALUE=DATE:20260927
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-09-26T06:12:17.127243+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -23299,7 +23299,7 @@ SUMMARY:कार्त्तिकः-08-17  \,मीनः-उत्त
  🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20260927T061218
 DTEND;TZID=Asia/Calcutta:20260928T061219
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260927_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-05\, Islamic: 1448-04-14 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -23374,7 +23374,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20260927
 DTEND;VALUE=DATE:20260928
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-09-27T06:12:18.172500+05:3
  0
@@ -23402,7 +23402,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20260927
 DTEND;VALUE=DATE:20260928
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-09-27T06:12:18.172500+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -23436,7 +23436,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20260927
 DTEND;VALUE=DATE:20260928
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-09-27T06:12:18.1725
  00+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -23460,7 +23460,7 @@ SUMMARY:कार्त्तिकः-08-18  \,मीनः-रेवत
  ्जः-08-06🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20260928T061219
 DTEND;TZID=Asia/Calcutta:20260929T061220
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260928_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-06\, Islamic: 1448-04-15 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -23535,7 +23535,7 @@ SUMMARY:कार्त्तिकः-08-19  \,मेषः-अश्व
  ऊर्जः-08-07🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20260929T061220
 DTEND;TZID=Asia/Calcutta:20260930T061222
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260929_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-07\, Islamic: 1448-04-16 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -23610,7 +23610,7 @@ SUMMARY:कार्त्तिकः-08-20  \,मेषः-अपभर
  र्जः-08-08🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20260930T061222
 DTEND;TZID=Asia/Calcutta:20261001T061224
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20260930_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-08\, Islamic: 1448-04-17 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -23686,7 +23686,7 @@ SUMMARY:कार्त्तिकः-08-21  \,वृषभः-रोह
  ऊर्जः-08-09🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261001T061224
 DTEND;TZID=Asia/Calcutta:20261002T061226
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261001_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-09\, Islamic: 1448-04-18 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -23761,7 +23761,7 @@ SUMMARY:कार्त्तिकः-08-22  \,वृषभः-मृग
  🌞🌌  \,  ऊर्जः-08-10🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261002T061226
 DTEND;TZID=Asia/Calcutta:20261003T061229
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261002_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-10\, Islamic: 1448-04-19 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -23836,7 +23836,7 @@ SUMMARY:कार्त्तिकः-08-23  \,मिथुनम्-आ
  🌌  \,  ऊर्जः-08-11🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261003T061229
 DTEND;TZID=Asia/Calcutta:20261004T061232
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261003_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-11\, Islamic: 1448-04-20 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -23911,7 +23911,7 @@ SUMMARY:शुक्रस्य वार्धक्य-प्रार
  म्भः
 DTSTART;TZID=Asia/Calcutta:20261003T235444
 DTEND;TZID=Asia/Calcutta:20261004T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शुक्रस्यवार्धक्य-प्रारम्
  भः_2026-10-03T23:54:44.210886+05:30
 DESCRIPTION:
@@ -23928,7 +23928,7 @@ SUMMARY:कार्त्तिकः-08-24  \,मिथुनम्-प
  8🌞🌌  \,  ऊर्जः-08-12🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261004T061232
 DTEND;TZID=Asia/Calcutta:20261005T061235
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261004_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-12\, Islamic: 1448-04-21 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -24003,7 +24003,7 @@ SUMMARY:कार्त्तिकः-08-25  \,कर्कटः-पु
  ,  ऊर्जः-08-13🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261005T061235
 DTEND;TZID=Asia/Calcutta:20261006T061239
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261005_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-13\, Islamic: 1448-04-22 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -24077,7 +24077,7 @@ SUMMARY:कार्त्तिकः-08-26  \,कर्कटः-आश
    \,  ऊर्जः-08-14🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261006T061239
 DTEND;TZID=Asia/Calcutta:20261007T061243
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261006_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-14\, Islamic: 1448-04-23 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -24152,7 +24152,7 @@ SUMMARY:कार्त्तिकः-08-27  \,सिंहः-मघा
  जः-08-15🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261007T061243
 DTEND;TZID=Asia/Calcutta:20261008T061247
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261007_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-15\, Islamic: 1448-04-24 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -24227,7 +24227,7 @@ SUMMARY:कार्त्तिकः-08-28  \,सिंहः-पूर
  6-22🌞🌌  \,  ऊर्जः-08-16🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261008T061247
 DTEND;TZID=Asia/Calcutta:20261009T061252
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261008_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-16\, Islamic: 1448-04-25 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -24303,7 +24303,7 @@ SUMMARY:कार्त्तिकः-08-29  \,कन्या-उत्
  6-23🌞🌌  \,  ऊर्जः-08-17🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261009T061252
 DTEND;TZID=Asia/Calcutta:20261010T061257
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261009_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-17\, Islamic: 1448-04-26 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -24378,7 +24378,7 @@ SUMMARY:कार्त्तिकः-08-30  \,कन्या-हस्
  र्जः-08-18🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261010T061257
 DTEND;TZID=Asia/Calcutta:20261011T061303
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261010_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-18\, Islamic: 1448-04-27 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -24452,7 +24452,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20261010
 DTEND;VALUE=DATE:20261011
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-10-10T06:12:57.439959+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -24477,7 +24477,7 @@ SUMMARY:मार्गशीर्षः-09-01  \,कन्या-चि
    \,  ऊर्जः-08-19🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261011T061303
 DTEND;TZID=Asia/Calcutta:20261012T061308
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261011_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-19\, Islamic: 1448-04-28 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -24551,7 +24551,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20261011
 DTEND;VALUE=DATE:20261012
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-10-11T06:13:03.001868+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -24571,7 +24571,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20261011
 DTEND;VALUE=DATE:20261012
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-10-11T06:13:03.001868+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -24598,7 +24598,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20261011
 DTEND;VALUE=DATE:20261012
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-10-11T06:13:03.001868+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -24622,7 +24622,7 @@ SUMMARY:मार्गशीर्षः-09-02  \,तुला-स्व
  ,  ऊर्जः-08-20🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261012T061308
 DTEND;TZID=Asia/Calcutta:20261013T061315
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261012_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-20\, Islamic: 1448-04-29 Rabīʿ a
  th-Thānī/ al-ʾĀkhir\, 🌌🌞: सं- कन्या\, तं- प
@@ -24697,7 +24697,7 @@ SUMMARY:मार्गशीर्षः-09-03  \,तुला-विश
  ,  ऊर्जः-08-21🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261013T061315
 DTEND;TZID=Asia/Calcutta:20261014T061322
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261013_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-21\, Islamic: 1448-05-01 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- कन्या\, तं- पुर
@@ -24772,7 +24772,7 @@ SUMMARY:मार्गशीर्षः-09-04  \,वृश्चिकः
  28🌞🌌  \,  ऊर्जः-08-22🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261014T061322
 DTEND;TZID=Asia/Calcutta:20261015T061329
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261014_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-22\, Islamic: 1448-05-02 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- कन्या\, तं- पुर
@@ -24847,7 +24847,7 @@ SUMMARY:मार्गशीर्षः-09-05  \,वृश्चिकः
  06-29🌞🌌  \,  ऊर्जः-08-23🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261015T061329
 DTEND;TZID=Asia/Calcutta:20261016T061337
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261015_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-23\, Islamic: 1448-05-03 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- कन्या\, तं- पुर
@@ -24922,7 +24922,7 @@ SUMMARY:मार्गशीर्षः-09-06  \,वृश्चिकः
  06-30🌞🌌  \,  ऊर्जः-08-24🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261016T061337
 DTEND;TZID=Asia/Calcutta:20261017T061345
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261016_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-24\, Islamic: 1448-05-04 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- कन्या\, तं- पुर
@@ -24997,7 +24997,7 @@ SUMMARY:मार्गशीर्षः-09-07  \,धनुः-मूल
  र्जः-08-25🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261017T061345
 DTEND;TZID=Asia/Calcutta:20261018T061354
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261017_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-25\, Islamic: 1448-05-05 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- कन्या\, तं- पुर
@@ -25071,7 +25071,7 @@ SUMMARY:मार्गशीर्षः-09-08  \,धनुः-पूर
  🌞🌌  \,  ऊर्जः-08-26🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261018T061354
 DTEND;TZID=Asia/Calcutta:20261019T061403
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261018_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-26\, Islamic: 1448-05-06 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -25146,7 +25146,7 @@ SUMMARY:शुक्रः–अस्तमयः (प्रत्यक
  ्)
 DTSTART;TZID=Asia/Calcutta:20261018T235444
 DTEND;TZID=Asia/Calcutta:20261019T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शुक्रः–अस्तमयः(प्रत्यक्)_20
  26-10-18T23:54:44.210886+05:30
 DESCRIPTION:
@@ -25162,7 +25162,7 @@ SUMMARY:शुक्रस्य वार्धक्य-समापन
  म्
 DTSTART;TZID=Asia/Calcutta:20261018T235444
 DTEND;TZID=Asia/Calcutta:20261019T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शुक्रस्यवार्धक्य-समापनम्_
  2026-10-18T23:54:44.210886+05:30
 DESCRIPTION:
@@ -25179,7 +25179,7 @@ SUMMARY:मार्गशीर्षः-09-09  \,मकरः-उत्
  🌞🌌  \,  ऊर्जः-08-27🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261019T061403
 DTEND;TZID=Asia/Calcutta:20261020T061413
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261019_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-27\, Islamic: 1448-05-07 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -25254,7 +25254,7 @@ SUMMARY:मार्गशीर्षः-09-10  \,मकरः-श्र
  ऊर्जः-08-28🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261020T061413
 DTEND;TZID=Asia/Calcutta:20261021T061423
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261020_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-28\, Islamic: 1448-05-08 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -25329,7 +25329,7 @@ SUMMARY:मार्गशीर्षः-09-11  \,मकरः-श्र
  🌌  \,  ऊर्जः-08-29🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261021T061423
 DTEND;TZID=Asia/Calcutta:20261022T061434
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261021_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-29\, Islamic: 1448-05-09 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -25405,7 +25405,7 @@ SUMMARY:मार्गशीर्षः-09-12  \,कुम्भः-श
  🌌  \,  ऊर्जः-08-30🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261022T061434
 DTEND;TZID=Asia/Calcutta:20261023T061446
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261022_day_summary
 DESCRIPTION:- Indian civil date: 1948-07-30\, Islamic: 1448-05-10 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -25482,7 +25482,7 @@ SUMMARY:मार्गशीर्षः-09-13  \,कुम्भः-प
  ्रः
 DTSTART;TZID=Asia/Calcutta:20261023T061446
 DTEND;TZID=Asia/Calcutta:20261024T061458
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261023_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-01\, Islamic: 1448-05-11 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -25559,7 +25559,7 @@ SUMMARY:मार्गशीर्षः-09-14  \,मीनः-उत्
  ्रा-07-07🌞🌌  \,  सहः-09-02🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261024T061458
 DTEND;TZID=Asia/Calcutta:20261025T061510
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261024_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-02\, Islamic: 1448-05-12 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -25635,7 +25635,7 @@ SUMMARY:मार्गशीर्षः-09-15  \,मीनः-रेव
  हः-09-03🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261025T061510
 DTEND;TZID=Asia/Calcutta:20261026T061523
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261025_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-03\, Islamic: 1448-05-13 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -25710,7 +25710,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20261025
 DTEND;VALUE=DATE:20261026
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-10-25T06:15:10.757683+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -25735,7 +25735,7 @@ SUMMARY:मार्गशीर्षः-09-16  \,मेषः-अश्
  ,  सहः-09-04🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261026T061523
 DTEND;TZID=Asia/Calcutta:20261027T061537
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261026_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-04\, Islamic: 1448-05-14 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -25808,7 +25808,7 @@ BEGIN:VEVENT
 SUMMARY:आग्रयण-होमः द्राविडेषु
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:आग्रयण-होमःद्राविडेषु_2026-10-2
  6T06:15:23.877226+05:30
 DESCRIPTION:Observed on Paurṇamāsī tithi of Tulā (sidereal solar) mont
@@ -25832,7 +25832,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-10-26T06:15:23.877226+05:3
  0
@@ -25860,7 +25860,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-10-26T06:15:23.877226+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -25894,7 +25894,7 @@ BEGIN:VEVENT
 SUMMARY:सर्प-बल्युत्सर्जनम्
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:सर्प-बल्युत्सर्जनम्_2026-10-26T06:1
  5:23.877226+05:30
 DESCRIPTION:Observed on Paurṇamāsī tithi of Mārgaśīrṣaḥ (lunar) 
@@ -25919,7 +25919,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-10-26T06:15:23.8772
  26+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -25943,7 +25943,7 @@ SUMMARY:मार्गशीर्षः-09-17  \,मेषः-अपभ
  सहः-09-05🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261027T061537
 DTEND;TZID=Asia/Calcutta:20261028T061551
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261027_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-05\, Islamic: 1448-05-15 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26020,7 +26020,7 @@ SUMMARY:मार्गशीर्षः-09-18  \,वृषभः-कृ
  🌌  \,  सहः-09-06🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261028T061551
 DTEND;TZID=Asia/Calcutta:20261029T061606
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261028_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-06\, Islamic: 1448-05-16 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26094,7 +26094,7 @@ BEGIN:VEVENT
 SUMMARY:शुक्रः–उदयः (प्राक्)
 DTSTART;TZID=Asia/Calcutta:20261028T000000
 DTEND;TZID=Asia/Calcutta:20261028T164743
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शुक्रः–उदयः(प्राक्)_2026-10-28T00:00:
  00+05:30
 DESCRIPTION:
@@ -26110,7 +26110,7 @@ SUMMARY:शुक्रस्य बाल्य-प्रारम्भ
  ः
 DTSTART;TZID=Asia/Calcutta:20261028T164743
 DTEND;TZID=Asia/Calcutta:20261029T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शुक्रस्यबाल्य-प्रारम्भः_202
  6-10-28T16:47:43.251244+05:30
 DESCRIPTION:
@@ -26127,7 +26127,7 @@ SUMMARY:मार्गशीर्षः-09-19  \,वृषभः-रो
  ,  सहः-09-07🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261029T061606
 DTEND;TZID=Asia/Calcutta:20261030T061622
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261029_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-07\, Islamic: 1448-05-17 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26203,7 +26203,7 @@ SUMMARY:मार्गशीर्षः-09-20  \,मिथुनम्-
  ी-07-13🌞🌌  \,  सहः-09-08🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261030T061622
 DTEND;TZID=Asia/Calcutta:20261031T061638
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261030_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-08\, Islamic: 1448-05-18 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26277,7 +26277,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–अस्तमयः (प्रत्यक्)
 DTSTART;TZID=Asia/Calcutta:20261030T142548
 DTEND;TZID=Asia/Calcutta:20261031T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–अस्तमयः(प्रत्यक्)_2026-10-
  30T14:25:48.709376+05:30
 DESCRIPTION:
@@ -26294,7 +26294,7 @@ SUMMARY:मार्गशीर्षः-09-21  \,मिथुनम्-
  🌞🌌  \,  सहः-09-09🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261031T061638
 DTEND;TZID=Asia/Calcutta:20261101T061655
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261031_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-09\, Islamic: 1448-05-19 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26371,7 +26371,7 @@ SUMMARY:मार्गशीर्षः-09-22  \,कर्कटः-प
    \,  सहः-09-10🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261101T061655
 DTEND;TZID=Asia/Calcutta:20261102T061713
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261101_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-10\, Islamic: 1448-05-20 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26447,7 +26447,7 @@ SUMMARY:मार्गशीर्षः-09-23  \,कर्कटः-आ
  🌌  \,  सहः-09-11🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261102T061713
 DTEND;TZID=Asia/Calcutta:20261103T061731
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261102_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-11\, Islamic: 1448-05-21 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26521,7 +26521,7 @@ BEGIN:VEVENT
 SUMMARY:शुक्रस्य बाल्य-समापनम्
 DTSTART;TZID=Asia/Calcutta:20261102T164743
 DTEND;TZID=Asia/Calcutta:20261103T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:शुक्रस्यबाल्य-समापनम्_2026-11-0
  2T16:47:43.251244+05:30
 DESCRIPTION:
@@ -26538,7 +26538,7 @@ SUMMARY:मार्गशीर्षः-09-24  \,सिंहः-मघ
  ः-09-12🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261103T061731
 DTEND;TZID=Asia/Calcutta:20261104T061749
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261103_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-12\, Islamic: 1448-05-22 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26613,7 +26613,7 @@ SUMMARY:मार्गशीर्षः-09-25  \,सिंहः-पू
  ी-07-18🌞🌌  \,  सहः-09-13🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261104T061749
 DTEND;TZID=Asia/Calcutta:20261105T061809
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261104_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-13\, Islamic: 1448-05-23 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26689,7 +26689,7 @@ SUMMARY:मार्गशीर्षः-09-26  \,सिंहः-उत
  ी-07-19🌞🌌  \,  सहः-09-14🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261105T061809
 DTEND;TZID=Asia/Calcutta:20261106T061829
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261105_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-14\, Islamic: 1448-05-24 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26766,7 +26766,7 @@ SUMMARY:मार्गशीर्षः-09-27  \,कन्या-हस
  सहः-09-15🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261106T061829
 DTEND;TZID=Asia/Calcutta:20261107T061850
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261106_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-15\, Islamic: 1448-05-25 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26842,7 +26842,7 @@ SUMMARY:मार्गशीर्षः-09-29  \,कन्या-चि
  ,  सहः-09-16🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261107T061850
 DTEND;TZID=Asia/Calcutta:20261108T061911
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261107_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-16\, Islamic: 1448-05-26 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26918,7 +26918,7 @@ SUMMARY:मार्गशीर्षः-09-30  \,तुला-स्व
  सहः-09-17🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261108T061911
 DTEND;TZID=Asia/Calcutta:20261109T061933
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261108_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-17\, Islamic: 1448-05-27 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -26993,7 +26993,7 @@ SUMMARY:मार्गशीर्षः-09-30  \,तुला-स्व
  सहः-09-18🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261109T061933
 DTEND;TZID=Asia/Calcutta:20261110T061956
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261109_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-18\, Islamic: 1448-05-28 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -27067,7 +27067,7 @@ BEGIN:VEVENT
 SUMMARY:आग्रयण-होमः द्राविडेषु
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:आग्रयण-होमःद्राविडेषु_2026-11-0
  9T06:19:33.518921+05:30
 DESCRIPTION:Observed on Amāvāsyā tithi of Tulā (sidereal solar) month (
@@ -27090,7 +27090,7 @@ BEGIN:VEVENT
 SUMMARY:बोधायन-कात्यायन-इष्टिः
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बोधायन-कात्यायन-इष्टिः_2026-11-
  09T06:19:33.518921+05:30
 DESCRIPTION:
@@ -27109,7 +27109,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-11-09T06:19:33.518921+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -27134,7 +27134,7 @@ SUMMARY:पौषः-10-01  \,वृश्चिकः-विशाखा
  -09-19🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261110T061956
 DTEND;TZID=Asia/Calcutta:20261111T062019
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261110_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-19\, Islamic: 1448-05-29 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -27208,7 +27208,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–उदयः (प्राक्)
 DTSTART;TZID=Asia/Calcutta:20261110T000000
 DTEND;TZID=Asia/Calcutta:20261110T072437
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–उदयः(प्राक्)_2026-11-10T00:00:00+05:
  30
 DESCRIPTION:
@@ -27222,7 +27222,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-11-10T06:19:56.100251+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -27242,7 +27242,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-11-10T06:19:56.100251+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -27269,7 +27269,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-11-10T06:19:56.100251+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -27293,7 +27293,7 @@ SUMMARY:पौषः-10-02  \,वृश्चिकः-अनूराध
  ः-09-20🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261111T062019
 DTEND;TZID=Asia/Calcutta:20261112T062043
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261111_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-20\, Islamic: 1448-05-30 Jumādā 
  al-ʾAwwal/ʾŪlā\, 🌌🌞: सं- तुला\, तं- ऐप्प
@@ -27369,7 +27369,7 @@ SUMMARY:पौषः-10-03  \,वृश्चिकः-ज्येष्
  हः-09-21🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261112T062043
 DTEND;TZID=Asia/Calcutta:20261113T062107
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261112_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-21\, Islamic: 1448-06-01 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- तुला\, तं- 
@@ -27444,7 +27444,7 @@ SUMMARY:पौषः-10-04  \,धनुः-मूला🌛🌌  \,  तु
  शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261113T062107
 DTEND;TZID=Asia/Calcutta:20261114T062132
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261113_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-22\, Islamic: 1448-06-02 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- तुला\, तं- 
@@ -27518,7 +27518,7 @@ SUMMARY:पौषः-10-05  \,धनुः-पूर्वाषाढा
  -09-23🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261114T062132
 DTEND;TZID=Asia/Calcutta:20261115T062157
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261114_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-23\, Islamic: 1448-06-03 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- तुला\, तं- 
@@ -27593,7 +27593,7 @@ SUMMARY:पौषः-10-06  \,मकरः-उत्तराषाढा
  -09-24🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261115T062157
 DTEND;TZID=Asia/Calcutta:20261116T062223
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261115_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-24\, Islamic: 1448-06-04 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- तुला\, तं- 
@@ -27667,7 +27667,7 @@ SUMMARY:पौषः-10-07  \,मकरः-श्रवणः🌛🌌  \,
    \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261116T062223
 DTEND;TZID=Asia/Calcutta:20261117T062250
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261116_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-25\, Islamic: 1448-06-05 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- तुला\, तं- 
@@ -27742,7 +27742,7 @@ SUMMARY:पौषः-10-08  \,मकरः-श्रविष्ठा🌛
  सहः-09-26🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261117T062250
 DTEND;TZID=Asia/Calcutta:20261118T062317
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261117_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-26\, Islamic: 1448-06-06 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -27818,7 +27818,7 @@ SUMMARY:पौषः-10-09  \,कुम्भः-शतभिषक्🌛
  सहः-09-27🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261118T062317
 DTEND;TZID=Asia/Calcutta:20261119T062345
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261118_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-27\, Islamic: 1448-06-07 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -27893,7 +27893,7 @@ SUMMARY:पौषः-10-10  \,कुम्भः-पूर्वप्र
  खा-08-03🌞🌌  \,  सहः-09-28🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261119T062345
 DTEND;TZID=Asia/Calcutta:20261120T062413
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261119_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-28\, Islamic: 1448-06-08 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -27969,7 +27969,7 @@ SUMMARY:पौषः-10-11  \,मीनः-पूर्वप्रोष
  ा-08-04🌞🌌  \,  सहः-09-29🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261120T062413
 DTEND;TZID=Asia/Calcutta:20261121T062441
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261120_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-29\, Islamic: 1448-06-09 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -28045,7 +28045,7 @@ SUMMARY:पौषः-10-12  \,मीनः-उत्तरप्रोष
  ा-08-05🌞🌌  \,  सहः-09-30🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261121T062441
 DTEND;TZID=Asia/Calcutta:20261122T062510
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261121_day_summary
 DESCRIPTION:- Indian civil date: 1948-08-30\, Islamic: 1448-06-10 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -28123,7 +28123,7 @@ SUMMARY:पौषः-10-13  \,मेषः-अश्विनी🌛🌌  \
  हस्यः-10-01🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261122T062510
 DTEND;TZID=Asia/Calcutta:20261123T062539
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261122_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-01\, Islamic: 1448-06-11 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -28199,7 +28199,7 @@ SUMMARY:पौषः-10-14  \,मेषः-अपभरणी🌛🌌  \,
  स्यः-10-02🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261123T062539
 DTEND;TZID=Asia/Calcutta:20261124T062609
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261123_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-02\, Islamic: 1448-06-12 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -28274,7 +28274,7 @@ SUMMARY:पौषः-10-15  \,मेषः-कृत्तिका🌛🌌
  सहस्यः-10-03🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261124T062609
 DTEND;TZID=Asia/Calcutta:20261125T062639
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261124_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-03\, Islamic: 1448-06-13 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -28347,7 +28347,7 @@ BEGIN:VEVENT
 SUMMARY:आग्रयण-होमः द्राविडेषु
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:आग्रयण-होमःद्राविडेषु_2026-11-2
  4T06:26:09.762598+05:30
 DESCRIPTION:Observed on Paurṇamāsī tithi of Vr̥ścikaḥ (sidereal sol
@@ -28371,7 +28371,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-11-24T06:26:09.762598+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -28395,7 +28395,7 @@ SUMMARY:तैत्तिरीय-उत्सर्गः पौर्
  णमास्याम्
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:तैत्तिरीय-उत्सर्गःपौर्णम
  ास्याम्_2026-11-24T06:26:09.762598+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -28420,7 +28420,7 @@ SUMMARY:पौषः-10-16  \,वृषभः-रोहिणी🌛🌌  \
  हस्यः-10-04🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261125T062639
 DTEND;TZID=Asia/Calcutta:20261126T062710
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261125_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-04\, Islamic: 1448-06-14 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -28495,7 +28495,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-11-25T06:26:39.970038+05:3
  0
@@ -28523,7 +28523,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-11-25T06:26:39.970038+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -28557,7 +28557,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-11-25T06:26:39.9700
  38+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -28580,7 +28580,7 @@ SUMMARY:तैत्तिरीय-उत्सर्गो रोहि
  ण्याम्
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:तैत्तिरीय-उत्सर्गोरोहिण्
  याम्_2026-11-25T06:26:39.970038+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -28605,7 +28605,7 @@ SUMMARY:पौषः-10-17  \,वृषभः-मृगशीर्षम
  🌌  \,  सहस्यः-10-05🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261126T062710
 DTEND;TZID=Asia/Calcutta:20261127T062741
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261126_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-05\, Islamic: 1448-06-15 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -28681,7 +28681,7 @@ SUMMARY:पौषः-10-18  \,मिथुनम्-आर्द्रा
    \,  सहस्यः-10-06🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261127T062741
 DTEND;TZID=Asia/Calcutta:20261128T062812
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261127_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-06\, Islamic: 1448-06-16 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -28756,7 +28756,7 @@ SUMMARY:पौषः-10-19  \,मिथुनम्-पुनर्वस
  🌞🌌  \,  सहस्यः-10-07🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261128T062812
 DTEND;TZID=Asia/Calcutta:20261129T062844
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261128_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-07\, Islamic: 1448-06-17 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -28833,7 +28833,7 @@ SUMMARY:पौषः-10-20  \,कर्कटः-पुष्यः🌛🌌
  सहस्यः-10-08🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261129T062844
 DTEND;TZID=Asia/Calcutta:20261130T062916
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261129_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-08\, Islamic: 1448-06-18 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -28909,7 +28909,7 @@ SUMMARY:पौषः-10-21  \,कर्कटः-आश्रेषा🌛
    सहस्यः-10-09🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261130T062916
 DTEND;TZID=Asia/Calcutta:20261201T062948
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261130_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-09\, Islamic: 1448-06-19 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -28985,7 +28985,7 @@ SUMMARY:पौषः-10-22  \,सिंहः-मघा🌛🌌  \,  वृ
  यः-10-10🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261201T062948
 DTEND;TZID=Asia/Calcutta:20261202T063021
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261201_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-10\, Islamic: 1448-06-20 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -29061,7 +29061,7 @@ SUMMARY:पौषः-10-23  \,सिंहः-पूर्वफल्ग
  6🌞🌌  \,  सहस्यः-10-11🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261202T063021
 DTEND;TZID=Asia/Calcutta:20261203T063053
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261202_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-11\, Islamic: 1448-06-21 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -29138,7 +29138,7 @@ SUMMARY:पौषः-10-24  \,कन्या-उत्तरफल्ग
  7🌞🌌  \,  सहस्यः-10-12🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261203T063053
 DTEND;TZID=Asia/Calcutta:20261204T063126
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261203_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-12\, Islamic: 1448-06-22 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -29214,7 +29214,7 @@ SUMMARY:पौषः-10-25  \,कन्या-हस्तः🌛🌌  \,
  हस्यः-10-13🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261204T063126
 DTEND;TZID=Asia/Calcutta:20261205T063159
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261204_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-13\, Islamic: 1448-06-23 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -29290,7 +29290,7 @@ SUMMARY:पौषः-10-26  \,तुला-चित्रा🌛🌌  \,
  हस्यः-10-14🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261205T063159
 DTEND;TZID=Asia/Calcutta:20261206T063232
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261205_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-14\, Islamic: 1448-06-24 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -29366,7 +29366,7 @@ SUMMARY:पौषः-10-27  \,तुला-स्वाती🌛🌌  \,
  हस्यः-10-15🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261206T063232
 DTEND;TZID=Asia/Calcutta:20261207T063305
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261206_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-15\, Islamic: 1448-06-25 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -29442,7 +29442,7 @@ SUMMARY:पौषः-10-29  \,तुला-विशाखा🌛🌌  \,
  हस्यः-10-16🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261207T063305
 DTEND;TZID=Asia/Calcutta:20261208T063339
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261207_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-16\, Islamic: 1448-06-26 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -29518,7 +29518,7 @@ SUMMARY:पौषः-10-30  \,वृश्चिकः-अनूराध
  🌞🌌  \,  सहस्यः-10-17🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261208T063339
 DTEND;TZID=Asia/Calcutta:20261209T063412
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261208_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-17\, Islamic: 1448-06-27 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -29593,7 +29593,7 @@ BEGIN:VEVENT
 SUMMARY:आग्रयण-होमः द्राविडेषु
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:आग्रयण-होमःद्राविडेषु_2026-12-0
  8T06:33:39.155051+05:30
 DESCRIPTION:Observed on Amāvāsyā tithi of Vr̥ścikaḥ (sidereal solar)
@@ -29617,7 +29617,7 @@ SUMMARY:पार्वणव्रतम् अमावास्याय
  ाम्
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्अमावास्याया
  म्_2026-12-08T06:33:39.155051+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -29642,7 +29642,7 @@ SUMMARY:माघः-11-01  \,वृश्चिकः-ज्येष्
  3🌞🌌  \,  सहस्यः-10-18🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261209T063412
 DTEND;TZID=Asia/Calcutta:20261210T063445
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261209_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-18\, Islamic: 1448-06-28 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -29716,7 +29716,7 @@ BEGIN:VEVENT
 SUMMARY:बुधः–अस्तमयः (प्रत्यक्)
 DTSTART;TZID=Asia/Calcutta:20261209T180656
 DTEND;TZID=Asia/Calcutta:20261210T000000
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:बुधः–अस्तमयः(प्रत्यक्)_2026-12-
  09T18:06:56.463603+05:30
 DESCRIPTION:
@@ -29731,7 +29731,7 @@ BEGIN:VEVENT
 SUMMARY:दर्शेष्टिः
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्शेष्टिः_2026-12-09T06:34:12.408944+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
  vāhṇaḥ/puurvaviddha).<br/><br/>## Details<br/>- [Adyatithi page](http
@@ -29751,7 +29751,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः दर्शे
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःदर्शे_2026-12-09T06:34:12.408944+05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -29778,7 +29778,7 @@ BEGIN:VEVENT
 SUMMARY:दर्श-स्थालीपाकः
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:दर्श-स्थालीपाकः_2026-12-09T06:34:12.408944+
  05:30
 DESCRIPTION:Observed on Śukla-Prathamā tithi of every (lunar) month (Pūr
@@ -29802,7 +29802,7 @@ SUMMARY:माघः-11-02  \,धनुः-मूला🌛🌌  \,  वृ
  ्यः-10-19🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261210T063445
 DTEND;TZID=Asia/Calcutta:20261211T063518
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261210_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-19\, Islamic: 1448-06-29 Jumādā 
  ath-Thāniyah/ al-ʾĀkhirah\, 🌌🌞: सं- वृश्चिकः\
@@ -29878,7 +29878,7 @@ SUMMARY:माघः-11-03  \,धनुः-पूर्वाषाढा
  🌌  \,  सहस्यः-10-20🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261211T063518
 DTEND;TZID=Asia/Calcutta:20261212T063551
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261211_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-20\, Islamic: 1448-07-01 Rajab\, 
  🌌🌞: सं- वृश्चिकः\, तं- कार्त्त
@@ -29954,7 +29954,7 @@ SUMMARY:माघः-11-04  \,धनुः-उत्तराषाढा
  🌌  \,  सहस्यः-10-21🌞🪐  \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261212T063551
 DTEND;TZID=Asia/Calcutta:20261213T063624
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261212_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-21\, Islamic: 1448-07-02 Rajab\, 
  🌌🌞: सं- वृश्चिकः\, तं- कार्त्त
@@ -30030,7 +30030,7 @@ SUMMARY:माघः-11-05  \,मकरः-श्रवणः🌛🌌  \,
  हस्यः-10-22🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261213T063624
 DTEND;TZID=Asia/Calcutta:20261214T063657
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261213_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-22\, Islamic: 1448-07-03 Rajab\, 
  🌌🌞: सं- वृश्चिकः\, तं- कार्त्त
@@ -30105,7 +30105,7 @@ SUMMARY:माघः-11-06  \,मकरः-श्रवणः🌛🌌  \,
  हस्यः-10-23🌞🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261214T063657
 DTEND;TZID=Asia/Calcutta:20261215T063729
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261214_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-23\, Islamic: 1448-07-04 Rajab\, 
  🌌🌞: सं- वृश्चिकः\, तं- कार्त्त
@@ -30181,7 +30181,7 @@ SUMMARY:माघः-11-07  \,कुम्भः-श्रविष्ठ
  🌞🌌  \,  सहस्यः-10-24🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261215T063729
 DTEND;TZID=Asia/Calcutta:20261216T063802
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261215_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-24\, Islamic: 1448-07-05 Rajab\, 
  🌌🌞: सं- वृश्चिकः\, तं- कार्त्त
@@ -30257,7 +30257,7 @@ SUMMARY:माघः-11-08  \,कुम्भः-शतभिषक्🌛
  स्यः-10-25🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261216T063802
 DTEND;TZID=Asia/Calcutta:20261217T063834
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261216_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-25\, Islamic: 1448-07-06 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -30333,7 +30333,7 @@ SUMMARY:माघः-11-09  \,कुम्भः-पूर्वप्र
    \,  सहस्यः-10-26🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261217T063834
 DTEND;TZID=Asia/Calcutta:20261218T063905
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261217_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-26\, Islamic: 1448-07-07 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -30409,7 +30409,7 @@ SUMMARY:माघः-11-10  \,मीनः-उत्तरप्रोष
  सहस्यः-10-27🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261218T063905
 DTEND;TZID=Asia/Calcutta:20261219T063936
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261218_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-27\, Islamic: 1448-07-08 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -30484,7 +30484,7 @@ SUMMARY:माघः-11-11  \,मीनः-रेवती🌛🌌  \,  ध
    \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261219T063936
 DTEND;TZID=Asia/Calcutta:20261220T064007
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261219_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-28\, Islamic: 1448-07-09 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -30559,7 +30559,7 @@ SUMMARY:माघः-11-12  \,मेषः-अश्विनी🌛🌌  \
  🌞🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261220T064007
 DTEND;TZID=Asia/Calcutta:20261221T064038
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261220_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-29\, Islamic: 1448-07-10 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -30634,7 +30634,7 @@ SUMMARY:माघः-11-13  \,मेषः-अपभरणी🌛🌌  \,
  🪐  \, सोमः
 DTSTART;TZID=Asia/Calcutta:20261221T064038
 DTEND;TZID=Asia/Calcutta:20261222T064107
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261221_day_summary
 DESCRIPTION:- Indian civil date: 1948-09-30\, Islamic: 1448-07-11 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -30710,7 +30710,7 @@ SUMMARY:माघः-11-14  \,वृषभः-कृत्तिका🌛
  🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261222T064107
 DTEND;TZID=Asia/Calcutta:20261223T064137
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261222_day_summary
 DESCRIPTION:- Indian civil date: 1948-10-01\, Islamic: 1448-07-12 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -30785,7 +30785,7 @@ SUMMARY:माघः-11-15  \,वृषभः-रोहिणी🌛🌌  \
  , बुधः
 DTSTART;TZID=Asia/Calcutta:20261223T064137
 DTEND;TZID=Asia/Calcutta:20261224T064206
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261223_day_summary
 DESCRIPTION:- Indian civil date: 1948-10-02\, Islamic: 1448-07-13 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -30859,7 +30859,7 @@ SUMMARY:पार्वणव्रतम् पूर्णिमाया
  म्
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वणव्रतम्पूर्णिमायाम
  ्_2026-12-23T06:41:37.298826+05:30
 DESCRIPTION:## Details<br/>- [Adyatithi page](https://jyotisham.github.io/a
@@ -30884,7 +30884,7 @@ SUMMARY:माघः-11-16  \,मिथुनम्-आर्द्रा
  🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261224T064206
 DTEND;TZID=Asia/Calcutta:20261225T064234
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261224_day_summary
 DESCRIPTION:- Indian civil date: 1948-10-03\, Islamic: 1448-07-14 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -30959,7 +30959,7 @@ SUMMARY:पार्वण-प्रायश्चित्तावका
  शः पौर्णमास्याम्
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पार्वण-प्रायश्चित्तावकाश
  ःपौर्णमास्याम्_2026-12-24T06:42:06.162399+05:3
  0
@@ -30987,7 +30987,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्णमासेष्टिः
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्णमासेष्टिः_2026-12-24T06:42:06.162399+0
  5:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -31021,7 +31021,7 @@ BEGIN:VEVENT
 SUMMARY:पूर्ण-स्थालीपाकः
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:पूर्ण-स्थालीपाकः_2026-12-24T06:42:06.1623
  99+05:30
 DESCRIPTION:Observed on Kr̥ṣṇa-Prathamā tithi of every (lunar) month 
@@ -31045,7 +31045,7 @@ SUMMARY:माघः-11-17  \,मिथुनम्-पुनर्वस
  -11-04🌞🪐  \, शुक्रः
 DTSTART;TZID=Asia/Calcutta:20261225T064234
 DTEND;TZID=Asia/Calcutta:20261226T064302
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261225_day_summary
 DESCRIPTION:- Indian civil date: 1948-10-04\, Islamic: 1448-07-15 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -31121,7 +31121,7 @@ SUMMARY:माघः-11-18  \,कर्कटः-पुष्यः🌛🌌
    \, शनिः
 DTSTART;TZID=Asia/Calcutta:20261226T064302
 DTEND;TZID=Asia/Calcutta:20261227T064329
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261226_day_summary
 DESCRIPTION:- Indian civil date: 1948-10-05\, Islamic: 1448-07-16 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -31196,7 +31196,7 @@ SUMMARY:माघः-11-19  \,कर्कटः-आश्रेषा🌛
  🪐  \, भानुः
 DTSTART;TZID=Asia/Calcutta:20261227T064329
 DTEND;TZID=Asia/Calcutta:20261228T064355
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261227_day_summary
 DESCRIPTION:- Indian civil date: 1948-10-06\, Islamic: 1448-07-17 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -31271,7 +31271,7 @@ SUMMARY:माघः-11-20  \,सिंहः-मघा🌛🌌  \,  धन
  मः
 DTSTART;TZID=Asia/Calcutta:20261228T064355
 DTEND;TZID=Asia/Calcutta:20261229T064421
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261228_day_summary
 DESCRIPTION:- Indian civil date: 1948-10-07\, Islamic: 1448-07-18 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -31346,7 +31346,7 @@ SUMMARY:माघः-11-21  \,सिंहः-पूर्वफल्ग
  ः-11-08🌞🪐  \, मङ्गलः
 DTSTART;TZID=Asia/Calcutta:20261229T064421
 DTEND;TZID=Asia/Calcutta:20261230T064446
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261229_day_summary
 DESCRIPTION:- Indian civil date: 1948-10-08\, Islamic: 1448-07-19 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -31422,7 +31422,7 @@ SUMMARY:माघः-11-22  \,कन्या-उत्तरफल्ग
  🌞🌌  \,  तपः-11-09🌞🪐  \, बुधः
 DTSTART;TZID=Asia/Calcutta:20261230T064446
 DTEND;TZID=Asia/Calcutta:20261231T064510
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261230_day_summary
 DESCRIPTION:- Indian civil date: 1948-10-09\, Islamic: 1448-07-20 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध
@@ -31497,7 +31497,7 @@ SUMMARY:माघः-11-23  \,कन्या-हस्तः🌛🌌  \,
  1-10🌞🪐  \, गुरुः
 DTSTART;TZID=Asia/Calcutta:20261231T064510
 DTEND;TZID=Asia/Calcutta:20270101T064534
-DTSTAMP:20261224T132933Z
+DTSTAMP:20261226T222243Z
 UID:20261231_day_summary
 DESCRIPTION:- Indian civil date: 1948-10-10\, Islamic: 1448-07-21 Rajab\, 
  🌌🌞: सं- धनुः\, तं- मार्गऴि\, म- ध

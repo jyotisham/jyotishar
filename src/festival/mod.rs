@@ -13,6 +13,7 @@ pub mod rules;
 pub mod solar;
 pub mod tithi;
 pub mod vaara;
+pub mod validate;
 
 pub use common::*;
 pub use ecliptic::{assign_ecliptic, assign_ecliptic_post_clear};
@@ -26,3 +27,4 @@ pub use rules::*;
 pub use solar::assign_solar;
 pub use tithi::assign_tithi;
 pub use vaara::assign_vaara;
+pub use validate::*;

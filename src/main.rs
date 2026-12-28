@@ -12,6 +12,8 @@
 //!       --start 2019 --end 2019 --output-dir DIR
 //!       [--rules-dir DIR ...] [--kernel PATH] [--overwrite]
 //!       (writes .ics + .details.toml.gz + .tsv per year)
+//!   jyotishar validate-rules --rules-dir DIR
+//!       [--xatra-later-min N] [--require-xatra-later]
 
 use std::process::ExitCode;
 
@@ -31,6 +33,15 @@ fn fmt_local(jd_utc: f64, offset_hours: f64) -> String {
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if !args.is_empty() && args[0] == "validate-rules" {
+        return match jyotishar::festival::run_validate_rules(&args[1..]) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(e) => {
+                eprintln!("validate-rules failed: {e}");
+                ExitCode::from(1)
+            }
+        };
+    }
     if !args.is_empty() && args[0] == "generate-detailed" {
         return match generation::run_generate_detailed(&args[1..]) {
             Ok(()) => ExitCode::SUCCESS,

@@ -16,7 +16,12 @@ name: Generate panchAngas
 
 on:
   schedule:
-    - cron: '0 20 31 10 *'
+    # Generate next year's calendars a week in advance (Dec 25 + 7d = Jan 1).
+    # Daily Dec 25-31 retries automatically if a scheduled run is dropped;
+    # Jan 1-7 acts as an extra safety net. Scheduled runs skip in seconds
+    # once all target files exist on generated-output.
+    - cron: '15 1 25-31 12 *'
+    - cron: '15 1 1-7 1 *'
   workflow_dispatch:
     inputs:
       year:
@@ -27,6 +32,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: publish-generated-output
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -36,19 +45,60 @@ jobs:
           submodules: false
           fetch-depth: 1
 
-      - name: Get target year
-        id: date
-        if: "${{ github.event.inputs.year == '' }}"
+      - name: Resolve target year and check if scheduled run can skip
+        id: target
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_YEAR: ${{ github.event.inputs.year }}
         run: |
-          echo "year=$(date +'%Y' --date='+1 year')" >> $GITHUB_OUTPUT
+          set -euo pipefail
+          if [ -n "$INPUT_YEAR" ]; then
+            YEAR="$INPUT_YEAR"
+          else
+            YEAR=$(date -u +'%Y' --date='+7 days')
+          fi
+          echo "year=$YEAR" >> "$GITHUB_OUTPUT"
+          SKIP=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            Y4=$(printf "%04d" "$YEAR")
+            C=$(printf "%02d00s" $((YEAR / 100)))
+            D=$(printf "%03d0s" $((YEAR / 10)))
+            AMA="MULTI_NEW_MOON_SIDEREAL_MONTH_ADHIKA_AMAANTA__CHITRA_AT_180"
+            KAUND="SOLSTICE_POST_DARK_10_ADHIKA__CHITRA_AT_180"
+            ALL_EXIST=true
+            for PAIR in \
+              "Chennai/$AMA" \
+              "sahakAra%20nagar%2C%20bengaLUru/$AMA" \
+              "sahakAra%20nagar%2C%20bengaLUru/$KAUND" \
+              "Dallas/$AMA"
+            do
+              CITY_ENC="${PAIR%%/*}"
+              SYS="${PAIR#*/}"
+              FILES=$(gh api "repos/${{ github.repository }}/contents/${CITY_ENC}/${SYS}/gregorian/${C}/${D}?ref=generated-output" --jq '.[].name' 2>/dev/null || true)
+              if ! printf '%s\n' "$FILES" | grep -qx "${Y4}.details.toml.gz" || \
+                 ! printf '%s\n' "$FILES" | grep -qx "${Y4}.ics" || \
+                 ! printf '%s\n' "$FILES" | grep -qx "${Y4}.tsv"; then
+                ALL_EXIST=false
+                break
+              fi
+            done
+            if [ "$ALL_EXIST" = "true" ]; then
+              SKIP=true
+              echo "All outputs for $Y4 already exist on generated-output; skipping scheduled run."
+            fi
+          fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
 
       - name: Set up Rust
+        if: steps.target.outputs.skip != 'true'
         uses: dtolnay/rust-toolchain@stable
 
       - name: Cache Rust build
+        if: steps.target.outputs.skip != 'true'
         uses: Swatinem/rust-cache@v2
 
       - name: Checkout festival data (adyatithi content branch)
+        if: steps.target.outputs.skip != 'true'
         uses: actions/checkout@v7
         with:
           repository: jyotisham/adyatithi
@@ -57,17 +107,20 @@ jobs:
           fetch-depth: 1
 
       - name: Build jyotishar
+        if: steps.target.outputs.skip != 'true'
         run: cargo build --release
 
       - name: Fetch packed DE441 kernel (grahachAra)
+        if: steps.target.outputs.skip != 'true'
         run: |
           mkdir -p ~/.cache/jyotisha
           curl -fsSL -o ~/.cache/jyotisha/de441_helio_packed.npz \
             https://github.com/jyotisham/grahachAra/releases/download/v0.1.0/de441_helio_packed.npz
 
       - name: Regenerate calendars
+        if: steps.target.outputs.skip != 'true'
         env:
-          YEAR: ${{ steps.date.outputs.year }}${{ github.event.inputs.year }}
+          YEAR: ${{ steps.target.outputs.year }}
           RULES: festival-data
         run: |
           set -euo pipefail
@@ -100,7 +153,7 @@ jobs:
 
       - name: Deploy generated ICS/TSV/details to generated-output
         uses: peaceiris/actions-gh-pages@v4
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.event_name != 'pull_request' && steps.target.outputs.skip != 'true' }}
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./site-output

@@ -306,15 +306,20 @@
   const SYS_PURNIMANTA = "MULTI_NEW_MOON_SIDEREAL_MONTH_ADHIKA_PURNIMANTA__CHITRA_AT_180";
   const SYS_FULL_MOON = "MULTI_FULL_MOON_SIDEREAL_MONTH_ADHIKA__CHITRA_AT_180";
   const SYS_KAUNDINYAYANA = "SOLSTICE_POST_DARK_10_ADHIKA__CHITRA_AT_180";
+  const _now = new Date();
+  const AUTO_MAX_YEAR = (_now.getUTCMonth() === 11 && _now.getUTCDate() >= 25)
+    ? _now.getUTCFullYear() + 1
+    : Math.max(2027, _now.getUTCFullYear());
+
   const LOCATIONS = [
     { slug: "Ujjain", label: "Ujjain", system: SYS_AMAANTA, preset: "amaanta", sysShort: "Am\u0101nta", start: 200, end: 1299 },
     { slug: "Hampi", label: "Hampi", system: SYS_AMAANTA, preset: "amaanta", sysShort: "Am\u0101nta", start: 1300, end: 1624 },
     { slug: "Pune", label: "Pune", system: SYS_AMAANTA, preset: "amaanta", sysShort: "Am\u0101nta", start: 1625, end: 1849 },
     { slug: "Mysore", label: "Mysore", system: SYS_AMAANTA, preset: "amaanta", sysShort: "Am\u0101nta", start: 1730, end: 1949 },
-    { slug: "sahakAra-nagar-bengaLUru", label: "Bengaluru", system: SYS_AMAANTA, preset: "amaanta", sysShort: "Am\u0101nta", start: 1950, end: 2026 },
-    { slug: "sahakAra-nagar-bengaLUru", label: "Bengaluru", system: SYS_KAUNDINYAYANA, preset: "kaundinyayana", sysShort: "Kau\u1e47\u1e0diny\u0101yana", start: 2010, end: 2026 },
-    { slug: "Chennai", label: "Chennai", system: SYS_AMAANTA, preset: "amaanta", sysShort: "Am\u0101nta", start: 2023, end: 2026 },
-    { slug: "Dallas", label: "Dallas", system: SYS_AMAANTA, preset: "amaanta", sysShort: "Am\u0101nta", start: 2026, end: 2026 },
+    { slug: "sahakAra-nagar-bengaLUru", label: "Bengaluru", system: SYS_AMAANTA, preset: "amaanta", sysShort: "Am\u0101nta", start: 1950, end: AUTO_MAX_YEAR },
+    { slug: "sahakAra-nagar-bengaLUru", label: "Bengaluru", system: SYS_KAUNDINYAYANA, preset: "kaundinyayana", sysShort: "Kau\u1e47\u1e0diny\u0101yana", start: 2010, end: AUTO_MAX_YEAR },
+    { slug: "Chennai", label: "Chennai", system: SYS_AMAANTA, preset: "amaanta", sysShort: "Am\u0101nta", start: 2023, end: AUTO_MAX_YEAR },
+    { slug: "Dallas", label: "Dallas", system: SYS_AMAANTA, preset: "amaanta", sysShort: "Am\u0101nta", start: 2026, end: AUTO_MAX_YEAR },
     { slug: "Ujjain", label: "Ujjain", system: SYS_PURNIMANTA, preset: "purnimanta", sysShort: "P\u016br\u1e47im\u0101nta", start: 200, end: 923 },
     { slug: "Delhi", label: "Delhi", system: SYS_PURNIMANTA, preset: "purnimanta", sysShort: "P\u016br\u1e47im\u0101nta", start: 924, end: 2049 },
     { slug: "Delhi", label: "Delhi", system: SYS_AMAANTA, preset: "amaanta", sysShort: "Am\u0101nta", start: 850, end: 1250 },
@@ -943,7 +948,7 @@
       }
       const token = (tokenInput && tokenInput.value.trim()) || "";
       if (!token) {
-        setStatus("Paste a GitHub token first (needs Actions write on jyotisham/jyotisha). It stays in this browser only.", true);
+        setStatus("Paste a GitHub token first (needs Actions write on jyotisham/jyotishar). It stays in this browser only.", true);
         return;
       }
       try {

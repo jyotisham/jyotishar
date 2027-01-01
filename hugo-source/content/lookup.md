@@ -394,10 +394,10 @@ Sunrise tithi only (default matches any tithi touched that day)
 | `Hampi` | `..._ADHIKA_AMAANTA__CHITRA_AT_180` | `1300..1624` | — | Vijayanagara / Deccan amānta |
 | `Pune` | `..._ADHIKA_AMAANTA__CHITRA_AT_180` | `1625..1849` | — | Maratha / Deccan amānta (continues directly from Hampi) |
 | `Mysore` | `..._ADHIKA_AMAANTA__CHITRA_AT_180` | `1730..1949` | — | Includes `lunar_month_tipu` & `lunar_year (maudUdI)` in `1740..1809`; note `1730/1850/1910` recorded `सौम्यः` (#43) as `बुधः` (check Pune/Delhi) |
-| `sahakAra nagar, bengaLUru` | `..._ADHIKA_AMAANTA__CHITRA_AT_180` | `1950..2026` | `2020..2026` | Modern amānta (South) |
-| `sahakAra nagar, bengaLUru` | `SOLSTICE_POST_DARK_10_ADHIKA__CHITRA_AT_180` | `2010..2026` | `2020..2026` | Kauṇḍinyāyana / ārtava-cāndra |
-| `Chennai` | `..._ADHIKA_AMAANTA__CHITRA_AT_180` | `2023..2026` | `2020..2021, 2023..2026` | Modern amānta (Tamil/South) |
-| `Dallas` | `..._ADHIKA_AMAANTA__CHITRA_AT_180` | `2026` | `2026` | US timezone |
+| `sahakAra nagar, bengaLUru` | `..._ADHIKA_AMAANTA__CHITRA_AT_180` | `1950..2027+` | `2020..2027+` | Modern amānta (South, auto-generated Dec 25) |
+| `sahakAra nagar, bengaLUru` | `SOLSTICE_POST_DARK_10_ADHIKA__CHITRA_AT_180` | `2010..2027+` | `2020..2027+` | Kauṇḍinyāyana / ārtava-cāndra (auto-generated Dec 25) |
+| `Chennai` | `..._ADHIKA_AMAANTA__CHITRA_AT_180` | `2023..2027+` | `2020..2021, 2023..2027+` | Modern amānta (Tamil/South, auto-generated Dec 25) |
+| `Dallas` | `..._ADHIKA_AMAANTA__CHITRA_AT_180` | `2026..2027+` | `2026..2027+` | US timezone (auto-generated Dec 25) |
 | `Delhi` | `..._ADHIKA_AMAANTA__CHITRA_AT_180` | `850..1250` (missing `1149`) | — | Early medieval amānta |
 | `Delhi` | `..._ADHIKA_PURNIMANTA__CHITRA_AT_180` | `924..2049` | — | North Indian pūrṇimānta (has `lunar_year (vikrama)` throughout) |
 | `Delhi` | `MULTI_FULL_MOON_SIDEREAL_MONTH_ADHIKA__CHITRA_AT_180` | `850..2099` | — | Full-moon adhika variant |

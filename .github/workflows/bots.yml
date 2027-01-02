@@ -6,10 +6,9 @@ name: Bots
 
 on:
   schedule:
-    - cron: '0 1 * * *'
-      # minute (0 - 59) hour (0 - 23) day of the month (1 - 31) month (1 - 12) day of the week (0 - 6) UTC
-      # Above should be 6:30 AM IST, but for some reason, it is actuall 8:30AM IST. TODO??
-      # https://github.com/github/feedback/discussions/13454
+    - cron: '17 1 * * *'
+      # 01:17 UTC = 06:47 AM IST (off :00 to avoid GitHub's top-of-hour cron backlog,
+      # though GitHub Actions still delays scheduled runs under load).
   workflow_dispatch:
     inputs:
       date:
